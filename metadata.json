@@ -1,0 +1,6 @@
+{
+  "name": "Matemática y Física",
+  "description": "Escuela Profesional de Matemática y Física. Plataforma universitaria de clase mundial con diseño minimalista premium, animaciones cinematográficas, paneles administrativos y más.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

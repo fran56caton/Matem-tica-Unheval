@@ -1,0 +1,143 @@
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Target, Lightbulb, GraduationCap } from 'lucide-react';
+
+export function About() {
+  const [activeTab, setActiveTab] = useState<'mission' | 'vision'>('mission');
+
+  return (
+    <section id="nosotros" className="py-24 bg-white border-b border-gray-200">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+        <div className="flex flex-col lg:flex-row gap-16 items-center">
+          
+          <div className="w-full lg:w-1/2">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <span className="text-[#990000] font-bold text-sm tracking-widest uppercase mb-4 block">
+                Historia y Legado
+              </span>
+              <h2 className="text-4xl md:text-6xl font-serif font-medium text-[#00205B] mb-8 leading-tight">
+                Misión y Visión Institucional
+              </h2>
+              
+              <p className="text-gray-600 mb-10 text-lg leading-relaxed font-light border-l-4 border-[#990000] pl-6">
+                Descubre los principios fundamentales que guían nuestro compromiso con la excelencia académica y la formación de líderes en ciencia y tecnología. Forjamos el futuro a través de la educación.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                <button 
+                  onClick={() => setActiveTab('mission')}
+                  className={`flex items-center justify-center gap-3 px-8 py-4 rounded-sm border-2 transition-all duration-300 font-bold uppercase tracking-wide text-sm ${
+                    activeTab === 'mission' 
+                      ? 'bg-[#00205B] text-white border-[#00205B] shadow-lg' 
+                      : 'bg-transparent text-[#00205B] border-[#00205B] hover:bg-[#00205B]/5'
+                  }`}
+                >
+                  <Target className="w-5 h-5" />
+                  Nuestra Misión
+                </button>
+                
+                <button 
+                  onClick={() => setActiveTab('vision')}
+                  className={`flex items-center justify-center gap-3 px-8 py-4 rounded-sm border-2 transition-all duration-300 font-bold uppercase tracking-wide text-sm ${
+                    activeTab === 'vision' 
+                      ? 'bg-[#00205B] text-white border-[#00205B] shadow-lg' 
+                      : 'bg-transparent text-[#00205B] border-[#00205B] hover:bg-[#00205B]/5'
+                  }`}
+                >
+                  <Lightbulb className="w-5 h-5" />
+                  Nuestra Visión
+                </button>
+              </div>
+
+              <div className="min-h-[160px]">
+                <AnimatePresence mode="wait">
+                  {activeTab === 'mission' && (
+                    <motion.div
+                      key="mission"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.3 }}
+                      className="p-8 bg-gray-50 border border-gray-200 rounded-sm shadow-inner"
+                    >
+                      <p className="text-gray-700 leading-relaxed text-lg">
+                        Nuestra misión es formar profesionales y científicos altamente competitivos en Matemáticas y Física, con un sólido compromiso ético y social. Buscamos liderar la investigación científica y tecnológica a nivel internacional, aportando soluciones innovadoras a los desafíos de la sociedad.
+                      </p>
+                    </motion.div>
+                  )}
+                  {activeTab === 'vision' && (
+                    <motion.div
+                      key="vision"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.3 }}
+                      className="p-8 bg-gray-50 border border-gray-200 rounded-sm shadow-inner"
+                    >
+                      <p className="text-gray-700 leading-relaxed text-lg">
+                        Visualizamos un futuro donde nuestras investigaciones sean el pilar del desarrollo tecnológico, siendo reconocidos mundialmente por nuestra excelencia académica, la calidad de nuestros egresados y nuestras contribuciones fundamentales a la ciencia universal.
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          </div>
+          
+          <div className="w-full lg:w-1/2 relative mt-12 lg:mt-0">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="relative z-10 w-full aspect-[4/3] rounded-sm overflow-hidden bg-gray-100 shadow-2xl group"
+            >
+              <img 
+                src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80&w=1200" 
+                alt="Campus Universitario" 
+                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#00205B]/80 via-transparent to-transparent opacity-80" />
+              
+              <div className="absolute bottom-0 left-0 right-0 p-8 flex justify-between items-end">
+                <div>
+                  <h4 className="text-white font-serif font-bold text-3xl mb-2">Fundación</h4>
+                  <p className="text-gray-200 text-sm tracking-widest uppercase">Más de 50 años de excelencia</p>
+                </div>
+                <div className="text-5xl font-bold text-[#ffcc00] font-serif">
+                  1970
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Decorative elements behind the image */}
+            <div className="absolute -top-6 -right-6 w-3/4 h-3/4 border-4 border-[#00205B]/10 z-0 hidden lg:block rounded-sm" />
+            <div className="absolute -bottom-6 -left-6 w-1/2 h-1/2 bg-[#990000]/10 z-0 hidden lg:block rounded-sm" />
+            
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="absolute -bottom-10 right-4 lg:-right-10 bg-white p-6 shadow-xl rounded-sm border-l-4 border-[#990000] z-20 max-w-[250px]"
+            >
+              <div className="flex items-center gap-4 mb-3">
+                <div className="bg-[#00205B] text-white p-3 rounded-full">
+                  <GraduationCap className="w-6 h-6" />
+                </div>
+                <div className="text-2xl font-bold text-[#00205B]">15k+</div>
+              </div>
+              <p className="text-gray-600 text-sm font-medium">Egresados transformando el mundo</p>
+            </motion.div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
