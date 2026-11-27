@@ -79,8 +79,8 @@ export function Header() {
       <header
         className={cn(
           'w-full z-50 transition-all duration-300',
-          isHomePage ? 'relative' : 'fixed top-0',
-          isScrolled ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200' : 'bg-[#101d29] border-b border-white/20'
+          isHomePage ? 'absolute inset-x-0 top-0 school-home-header' : 'fixed top-0',
+          isScrolled ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200' : isHomePage ? 'border-b border-white/20' : 'bg-[#101d29] border-b border-white/20'
         )}
       >
         <div className="max-w-[1600px] mx-auto">

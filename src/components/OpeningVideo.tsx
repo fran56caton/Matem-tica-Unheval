@@ -1,43 +1,77 @@
-import { Play, Square } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { museumMedia } from './MuseumEntrance';
 
-const videoId = 'jFfFZlb3lz4';
+// The aerial shot begins after the animated faculty insignia.
+const coverStart = 7;
+
+function playCover(video: HTMLVideoElement) {
+  if (video.ended || video.currentTime < coverStart) video.currentTime = coverStart;
+  return video.play();
+}
 
 export function OpeningVideo() {
-  const player = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  const [stopped, setStopped] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const playbackPreference = useRef<boolean | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [hasFrame, setHasFrame] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
-    if (!player.current) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
-        setVisible(true);
-        observer.disconnect();
+    const video = videoRef.current;
+    if (!video) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+
+    function syncPlayback() {
+      const wantsPlayback = playbackPreference.current ?? !reducedMotion.matches;
+      if (visible && wantsPlayback) {
+        playCover(video).catch(() => { /* The manual play button remains available. */ });
+      } else {
+        video.pause();
       }
-    }, { threshold: 0.55 });
-    observer.observe(player.current);
-    return () => observer.disconnect();
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+      syncPlayback();
+    }, { threshold: 0.35 });
+    observer.observe(video);
+    reducedMotion.addEventListener('change', syncPlayback);
+    return () => {
+      observer.disconnect();
+      reducedMotion.removeEventListener('change', syncPlayback);
+      video.pause();
+    };
   }, []);
 
+  function togglePlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+    playbackPreference.current = video.paused;
+    if (video.paused) {
+      playCover(video).catch(() => setPlaying(false));
+    } else {
+      video.pause();
+    }
+  }
+
   return (
-    <div className="school-opening">
-      <div className="school-opening__player" id="portada-video" ref={player}>
-        {visible && !stopped ? <iframe
-          title="Matemática y Física · Video de presentación"
-          src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&controls=0&loop=1&playlist=${videoId}&rel=0`}
-          allow="autoplay; encrypted-media; fullscreen"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-        /> : <img src={`${museumMedia}congreso.webp`} alt="" />}
-      </div>
-      <button type="button" className="school-opening__toggle" aria-controls="portada-video"
-        onClick={() => { setVisible(true); setStopped(visible && !stopped); }}>
-        {visible && !stopped
-          ? <><Square size={13} aria-hidden="true" /> Detener video</>
-          : <><Play size={14} aria-hidden="true" /> Reproducir video</>}
-      </button>
-    </div>
+    <>
+      <video ref={videoRef} id="portada-video" className="school-hero__video" data-ready={hasFrame} src="/portada-matematica-y-fisica.mp4"
+        poster="/portada-matematica-y-fisica.webp" aria-hidden="true" muted playsInline preload="none"
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+        onSeeking={event => {
+          if (event.currentTarget.currentTime < coverStart + 0.15) setHasFrame(false);
+        }}
+        onTimeUpdate={event => {
+          if (!hasFrame && !event.currentTarget.seeking && event.currentTarget.currentTime > coverStart + 0.15) setHasFrame(true);
+        }}
+        onEnded={event => playCover(event.currentTarget).catch(() => setPlaying(false))}
+        onError={() => setUnavailable(true)} />
+      {!unavailable && <button type="button" className="school-hero__playback" aria-controls="portada-video"
+        aria-label={playing ? 'Pausar video de portada' : 'Reproducir video de portada'} onClick={togglePlayback}>
+        {playing ? <Pause size={20} aria-hidden="true" /> : <Play size={20} aria-hidden="true" />}
+      </button>}
+    </>
   );
 }

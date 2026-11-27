@@ -5,6 +5,11 @@ import { cn } from '../lib/utils';
 
 const slides = [
   {
+    id: 8,
+    image: "/museo/recorrido/media/congreso.webp",
+    title: "XI Congreso sobre la Enseñanza de la Matemática · Huancayo",
+  },
+  {
     id: 1,
     image: "/museo/recorrido/media/docentes-equipo.webp",
     title: "Deporte y Comunidad",
@@ -40,14 +45,9 @@ const slides = [
     title: "Momentos Especiales",
   },
   {
-    id: 8,
-    image: "/museo/recorrido/media/congreso.webp",
-    title: "Actividades Académicas",
-  },
-  {
     id: 9,
-    image: "/museo/recorrido/media/congreso.webp",
-    title: "Presentaciones y Exposiciones",
+    image: "/museo/recorrido/media/clase-de-matematica-y-fisica.webp",
+    title: "Vida en el aula",
   },
   {
     id: 10,

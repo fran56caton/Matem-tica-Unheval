@@ -1,37 +1,8 @@
 @import "tailwindcss";
 
-.school-opening {
-  position: relative;
-  background: #060c12;
-  color: var(--school-ivory);
+.school-home-header {
+  background: linear-gradient(180deg, #07111de8, #07111d80);
 }
-.school-opening__player {
-  position: relative;
-  width: 100%;
-  height: max(208px, min(56.25vw, calc(100svh - 150px)));
-}
-.school-opening__player :is(iframe, img, video) {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-.school-opening__player :is(img, video) { object-fit: cover; object-position: center 48%; }
-.school-opening__toggle {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 36px;
-  margin-left: auto;
-  padding-inline: 16px;
-  background: transparent;
-  color: #cbd5de;
-  font-size: .75rem;
-  cursor: pointer;
-}
-.school-opening__toggle:hover { color: var(--school-gold); }
 
 .school-hero,
 .museum-entrance {
@@ -42,12 +13,51 @@
   background: var(--memory-ink);
 }
 
+.school-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--school-navy) url("/portada-matematica-y-fisica.webp") center / cover no-repeat;
+}
+.school-hero__video,
+.school-hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.school-hero__video { z-index: -2; object-fit: cover; object-position: center; visibility: hidden; pointer-events: none; }
+.school-hero__video[data-ready="true"] { visibility: visible; }
+.school-hero::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(0deg, #07111df5, #07111dd1 23%, #07111d45 58%, #07111d0d 82%),
+    linear-gradient(90deg, #07111d95, transparent 76%);
+}
 .school-hero__content {
-  max-width: 1500px;
+  width: min(100%, 1600px);
   margin-inline: auto;
-  padding: clamp(30px, 4.5vw, 68px) clamp(24px, 6vw, 96px) clamp(42px, 6vw, 83px);
+  padding: 148px clamp(24px, 6vw, 96px) clamp(86px, 12vh, 126px);
 }
 .school-hero__content h1 { max-width: 16ch; }
+.school-hero__playback {
+  position: absolute;
+  right: max(clamp(18px, 4vw, 58px), env(safe-area-inset-right));
+  bottom: max(19px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #fff3e099;
+  border-radius: 50%;
+  background: #101d29ba;
+  color: var(--school-ivory);
+  cursor: pointer;
+}
+.school-hero__playback:hover { background: var(--school-ivory); color: var(--school-navy); }
 
 @keyframes memory-cover-in {
   from { opacity: .8; transform: scale(1.035); }
@@ -104,6 +114,7 @@
 .school-hero a:hover,
 .museum-entrance a:hover { text-decoration: underline; text-underline-offset: .23em; }
 .school-hero a:focus-visible,
+.school-hero button:focus-visible,
 .museum-entrance a:focus-visible { outline: 2px solid var(--memory-gold); outline-offset: 4px; }
 
 .museum-entrance {
@@ -287,7 +298,9 @@
 .school-promotions :focus-visible { outline: 2px solid #205a8d; outline-offset: 3px; }
 
 @media (max-width: 767px) {
-  .school-opening__player { height: max(208px, 56.25vw); }
+  .school-hero::before { background: linear-gradient(0deg, #07111df5, #07111dd9 27%, #07111d62 62%, #07111d12 86%); }
+  .school-hero__content { padding-top: 104px; padding-bottom: 84px; }
+  .school-hero h1 { font-size: clamp(3.5rem, 13vw, 5.4rem); }
   .school-promotions { padding-top: 96px; }
   .museum-entrance { padding-top: 66px; grid-template-columns: minmax(0, 1fr); }
   .museum-entrance__cover { grid-column: 1; min-height: 0; aspect-ratio: 1.6; }
