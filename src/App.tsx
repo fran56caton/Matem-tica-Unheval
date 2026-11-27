@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Hero } from './components/Hero';
+import { OpeningVideo } from './components/OpeningVideo';
 import { Gallery } from './components/Gallery';
 import { Highlights } from './components/Highlights';
 import { CampusLife } from './components/CampusLife';
@@ -45,6 +46,9 @@ function ScrollToHash() {
 }
 
 function PublicApp() {
+  const { hash } = useLocation();
+  if (hash === '#recuerdos') return <Navigate to="/museo#recuerdos" replace />;
+
   return (
     <main className="min-h-screen bg-white text-black overflow-x-hidden selection:bg-blue-500/30 relative">
       
@@ -69,12 +73,12 @@ function PublicApp() {
       </div>
 
       <Header />
+      <OpeningVideo />
       <Hero />
       <About />
       <CampusLife />
       <Gallery />
       <Eventos />
-      <Recuerdos />
       <Highlights />
       <Dashboard />
       <Footer />
@@ -124,6 +128,7 @@ function MuseumPage() {
       <Header />
       <main>
         <MuseumEntrance />
+        <Recuerdos />
         <Museum />
       </main>
       <Footer />

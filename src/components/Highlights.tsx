@@ -81,8 +81,8 @@ export function Highlights() {
               <p className="text-gray-600 text-lg leading-relaxed">
                 {featured.description}
               </p>
-              <a className="mt-4 inline-flex w-fit items-center gap-2 font-bold text-[#00205B] underline underline-offset-4" href="#pasacalle-aniversario">
-                Ver el video del pasacalle <ArrowUpRight size={16} aria-hidden="true" />
+              <a className="mt-4 inline-flex w-fit items-center gap-2 font-bold text-[#00205B] underline underline-offset-4" href={`${museumPath}#pieza=pasacalle`}>
+                Ver el pasacalle en el museo <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </div>
           </article>

@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { museumPath } from './MuseumEntrance';
+import { museumMedia, museumPath } from './MuseumEntrance';
 
 const events = [
   {
@@ -36,24 +36,16 @@ export function Eventos() {
           </p>
         </div>
 
-        <div className="mb-16" id="pasacalle-aniversario">
-          <div className="relative w-full aspect-video bg-[#00205B] overflow-hidden group">
-            <video 
-              controls 
-              playsInline
-              preload="metadata"
-              poster="/museo/recorrido/media/aniversario-facultad.webp"
-              className="w-full h-full object-cover"
-            >
-              <source src="/video.mp4" type="video/mp4" />
-              Tu navegador no soporta el formato de video.
-            </video>
-          </div>
-          <div className="mt-4">
-            <h3 className="text-2xl font-serif text-gray-900 mb-2">Video Destacado: Pasacalle por el 65 aniversario de la Facultad de Ciencias de la Educación</h3>
-            <p className="text-gray-600">Mira el resumen de esta gran celebración y conoce más sobre nuestra comunidad universitaria.</p>
-          </div>
-        </div>
+        <figure className="mb-16" id="pasacalle-aniversario">
+          <img className="block w-full aspect-[2/1] object-cover object-center"
+            src={`${museumMedia}aniversario-facultad.webp`}
+            alt="La delegación de Matemática y Física sostiene su estandarte durante el pasacalle"
+            loading="lazy" decoding="async" />
+          <figcaption className="mt-4">
+            <h3 className="text-3xl font-serif text-gray-900 mb-2">La carrera en el 65.º aniversario de la facultad</h3>
+            <p className="text-gray-600">La delegación de Matemática y Física llevó el estandarte de la escuela durante el pasacalle.</p>
+          </figcaption>
+        </figure>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           {events.map((event) => (
