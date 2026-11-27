@@ -10,6 +10,7 @@ import { Dashboard } from './components/Dashboard';
 import { Curriculum } from './components/Curriculum';
 import { Research } from './components/Research';
 import { Museum } from './components/Museum';
+import { MuseumEntrance } from './components/MuseumEntrance';
 import { Footer } from './components/Footer';
 import { AdminLayout } from './components/admin/AdminLayout';
 import { AdminDashboard } from './components/admin/AdminDashboard';
@@ -23,21 +24,22 @@ import { PerfilObjetivos } from './components/PerfilObjetivos';
 import { Promociones } from './components/Promociones';
 
 function ScrollToHash() {
-  const { hash } = useLocation();
+  const { hash, pathname } = useLocation();
 
   useEffect(() => {
     if (hash) {
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         const id = hash.replace('#', '');
         const element = document.getElementById(id);
         if (element) {
           element.scrollIntoView({ behavior: 'smooth' });
         }
       }, 100);
+      return () => clearTimeout(timer);
     } else {
       window.scrollTo(0, 0);
     }
-  }, [hash]);
+  }, [hash, pathname]);
 
   return null;
 }
@@ -117,11 +119,12 @@ function ResearchPage() {
 
 function MuseumPage() {
   return (
-    <div className="min-h-screen bg-white text-black overflow-x-hidden relative">
+    <div className="min-h-screen bg-[#101d29] text-black overflow-x-hidden relative">
       <Header />
-      <div className="pt-20">
+      <main>
+        <MuseumEntrance />
         <Museum />
-      </div>
+      </main>
       <Footer />
     </div>
   );

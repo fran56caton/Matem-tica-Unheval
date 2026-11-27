@@ -2,10 +2,33 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
+import type { Connect, Plugin } from 'vite';
+
+function museumDirectory(): Plugin {
+  const serveIndex: Connect.NextHandleFunction = (request, response, next) => {
+    const url = request.url || '';
+    const [pathname, query] = url.split(/\?(.*)/s, 2);
+    if (pathname === '/museo/recorrido') {
+      response.writeHead(308, { Location: `/museo/recorrido/${query ? `?${query}` : ''}` });
+      response.end();
+      return;
+    }
+    if (pathname === '/museo/recorrido/') {
+      request.url = url.replace('/museo/recorrido/', '/museo/recorrido/index.html');
+    }
+    next();
+  };
+
+  return {
+    name: 'museum-directory',
+    configureServer(server) { server.middlewares.use(serveIndex); },
+    configurePreviewServer(server) { server.middlewares.use(serveIndex); },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [museumDirectory(), react(), tailwindcss()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Infinity as InfinityIcon, ChevronDown, Search, ArrowLeft } from 'lucide-react';
 import { cn } from '../lib/utils';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -10,7 +10,6 @@ export function Header() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
   const location = useLocation();
-  const navigate = useNavigate();
   const isHomePage = location.pathname === '/';
 
   useEffect(() => {
@@ -24,10 +23,10 @@ export function Header() {
   const navLinks = [
     { 
       name: 'ACADEMIA', 
-      href: '/#academia', 
+      href: '/#nosotros',
       items: [
-        { label: 'Pregrado', href: '/#academia' }, 
-        { label: 'Posgrado', href: '/#academia' }, 
+        { label: 'Pregrado', href: '/malla-curricular' },
+        { label: 'Posgrado', href: '/#recursos' },
         { label: 'Malla Curricular', href: '/malla-curricular' }
       ] 
     },
@@ -77,7 +76,7 @@ export function Header() {
       <header
         className={cn(
           'fixed top-0 w-full z-50 transition-all duration-300',
-          isScrolled ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200' : 'bg-transparent border-b border-white/20'
+          isScrolled ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200' : isHomePage ? 'bg-[#101d29]/88 border-b border-white/20' : 'bg-[#101d29] border-b border-white/20'
         )}
       >
         <div className="max-w-[1600px] mx-auto">
@@ -85,16 +84,16 @@ export function Header() {
           <div className="px-6 lg:px-12 py-2 flex items-center justify-between">
             <div className="flex items-center gap-6">
               {!isHomePage && (
-                <button
-                  onClick={() => navigate(-1)}
+                <Link
+                  to="/"
                   className={cn(
-                    "flex items-center gap-2 text-sm font-bold tracking-wider transition-colors mr-2",
+                    "hidden sm:flex items-center gap-2 text-sm font-bold tracking-wider transition-colors mr-2",
                     isScrolled ? "text-gray-900 hover:text-[#990000]" : "text-white hover:text-gray-300"
                   )}
                 >
                   <ArrowLeft className="w-5 h-5" />
                   VOLVER
-                </button>
+                </Link>
               )}
               {/* Logo area */}
               <Link to="/" className="flex items-center gap-4 group">
@@ -117,13 +116,11 @@ export function Header() {
               "hidden md:flex items-center gap-8 text-sm font-bold tracking-wider transition-colors",
               isScrolled ? "text-gray-900" : "text-white"
             )}>
-              <button className={cn("transition-colors", isScrolled ? "hover:text-blue-700" : "hover:text-gray-300")}>
+              <a aria-label="Buscar en el archivo del museo" href="/museo/recorrido/#archivo" className={cn("transition-colors", isScrolled ? "hover:text-blue-700" : "hover:text-gray-300")}>
                 <Search className="w-5 h-5" />
-              </button>
-              
-              <div className={cn("flex items-center gap-2 cursor-pointer transition-colors", isScrolled ? "hover:text-blue-700" : "hover:text-gray-300")}>
-                RECURSOS <ChevronDown className="w-4 h-4" />
-              </div>
+              </a>
+              <Link to="/museo" className="transition-colors hover:underline underline-offset-4">MUSEO DIGITAL</Link>
+              <Link to="/#recursos" className="transition-colors hover:underline underline-offset-4">RECURSOS</Link>
 
               <Link 
                 to="/admin" 
@@ -136,6 +133,8 @@ export function Header() {
             {/* Mobile menu button */}
             <button
               className={cn("md:hidden", isScrolled ? "text-gray-900" : "text-white")}
+              aria-label="Abrir menú"
+              aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(true)}
             >
               <Menu className="w-8 h-8" />
@@ -154,6 +153,10 @@ export function Header() {
                     className="relative group"
                     onMouseEnter={() => setActiveDropdown(link.name)}
                     onMouseLeave={() => setActiveDropdown(null)}
+                    onFocus={() => setActiveDropdown(link.name)}
+                    onBlur={event => {
+                      if (!event.currentTarget.contains(event.relatedTarget)) setActiveDropdown(null);
+                    }}
                   >
                     <Link
                       to={link.href}
@@ -225,6 +228,7 @@ export function Header() {
           >
             <button
               className="absolute top-8 right-8 text-white p-2"
+              aria-label="Cerrar menú"
               onClick={() => setMobileMenuOpen(false)}
             >
               <X className="w-8 h-8" />

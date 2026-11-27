@@ -1,8 +1,11 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, Calendar } from 'lucide-react';
+import { museumMedia, museumPath } from './MuseumEntrance';
 
-const years = Array.from({ length: 2026 - 1995 + 1 }, (_, i) => 2026 - i);
+const years = [...Array.from({ length: 2026 - 1995 + 1 }, (_, i) => 2026 - i), 1992];
+const documentedYears = new Set([1992, 1996, 1998, 1999, 2000, 2006, 2008, 2021, 2024, 2025]);
+const memoryLinks = ['#promociones', '#archivo', '', '#campus-actividades', '#archivo', '#promociones'];
 
 const facebookImages = [
   "https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=2070&auto=format&fit=crop",
@@ -17,7 +20,9 @@ const getPromotionData = (year: number) => {
   // Use specific images for requested years, fallback to default facebook images
   let mainImage = facebookImages[(year + 0) % facebookImages.length];
   
-  if (year === 2006) {
+  if ([1992, 2000, 2008].includes(year)) {
+    mainImage = `${museumMedia}promo-${year}.webp`;
+  } else if (year === 2006) {
     mainImage = "/2006.jpg"; // Path for uploaded image 2006
   } else if (year === 1999) {
     mainImage = "/1999.jpg"; // Path for uploaded image 1999
@@ -100,6 +105,7 @@ export function Promociones() {
             <motion.img
               key={currentSlide}
               src={slideshowImages[currentSlide]}
+              alt={currentSlide === 0 && documentedYears.has(selectedYear) ? `Fotografía de la promoción ${selectedYear}` : 'Imagen de referencia'}
               initial={{ opacity: 0, scale: 1.05 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
@@ -114,6 +120,7 @@ export function Promociones() {
             {slideshowImages.map((_, idx) => (
               <button 
                 key={idx}
+                aria-label={`Ver imagen ${idx + 1}`}
                 onClick={() => setCurrentSlide(idx)}
                 className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${currentSlide === idx ? 'bg-[#e2f146] w-8' : 'bg-white/50 hover:bg-white/80'}`}
               />
@@ -198,8 +205,11 @@ export function Promociones() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {data.map((item, index) => (
-              <motion.div
+              <motion.a
                 key={`${selectedYear}-${index}`}
+                href={index === 0 && documentedYears.has(selectedYear)
+                  ? `${museumPath}#pieza=promo-${selectedYear}`
+                  : index === 2 ? '/investigacion' : `${museumPath}${memoryLinks[index]}`}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
@@ -208,7 +218,7 @@ export function Promociones() {
               >
                 <img 
                   src={item.image} 
-                  alt={item.title} 
+                  alt=""
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
                 />
                 
@@ -225,7 +235,7 @@ export function Promociones() {
                     <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
                   </span>
                 </div>
-              </motion.div>
+              </motion.a>
             ))}
           </AnimatePresence>
         </div>

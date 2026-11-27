@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { museumPath } from './MuseumEntrance';
 
 const events = [
   {
@@ -39,6 +40,9 @@ export function Eventos() {
           <div className="relative w-full aspect-video bg-[#00205B] overflow-hidden group">
             <video 
               controls 
+              playsInline
+              preload="metadata"
+              poster="/museo/recorrido/media/pasacalle.webp"
               className="w-full h-full object-cover"
             >
               <source src="/video.mp4" type="video/mp4" />
@@ -53,7 +57,7 @@ export function Eventos() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           {events.map((event) => (
-            <a key={event.id} href={`#evento-${event.id}`} className="group block cursor-pointer">
+            <article key={event.id} className="group block">
               <div className="relative overflow-hidden mb-6 bg-gray-200 aspect-[4/3]">
                 <img 
                   src={event.image} 
@@ -69,13 +73,13 @@ export function Eventos() {
                   {event.title}
                 </h3>
               </div>
-            </a>
+            </article>
           ))}
         </div>
         
         <div className="mt-16 flex justify-end">
-          <a href="#todos-los-eventos" className="inline-flex items-center gap-2 text-blue-700 font-semibold hover:text-blue-500 transition-colors group">
-            Ver todos los eventos
+          <a href={`${museumPath}#campus-actividades`} className="inline-flex items-center gap-2 text-blue-700 font-semibold hover:text-blue-500 transition-colors group">
+            Explorar actividades en el museo
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </a>
         </div>

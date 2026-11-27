@@ -27,17 +27,17 @@ const helpSections = [
   {
     title: "INVOLÚCRATE EN DEPORTES",
     description: "La vida estudiantil tiene cientos de formas de involucrarse a través de clubes, organizaciones, eventos y programas deportivos que coinciden con tus intereses y pasiones.",
-    image: "https://scontent-lim1-1.xx.fbcdn.net/v/t39.30808-6/646526020_122101878627213890_8416953622465299128_n.jpg?stp=dst-jpg_tt6&cstp=mx1280x575&ctp=s1280x575&_nc_cat=101&ccb=1-7&_nc_sid=127cfc&_nc_ohc=jrocKBHsZ-IQ7kNvwHjTFqf&_nc_oc=Adrm4qTUQ0-2KTck2BKGxmRCZdhSoEzj0GtsKvEnel6a50oN5M_3yD7ICSLaA7mrF_tgOMeAQqIPOfDTxMa1BVJh&_nc_zt=23&_nc_ht=scontent-lim1-1.xx&_nc_gid=SjigosILkFD7ovvouI6gVg&_nc_ss=7b2a8&oh=00_AQAMDHSBmesV-KZVdYY0EFCDIp4IUS4CwTGHpfD2a0in7Q&oe=6A4E348B"
+    image: "/museo/recorrido/media/docentes-equipo.webp"
   },
   {
     title: "MANTENTE SANO",
     description: "Los sentimientos de estrés o preocupación pueden ser comunes a medida que experimentas crecimiento y desafíos. Ofrecemos muchos recursos para apoyar tu salud emocional, física y espiritual.",
-    image: "https://scontent-lim1-1.xx.fbcdn.net/v/t39.30808-6/645288690_122101634943213890_5934325580144690217_n.jpg?stp=dst-jpg_tt6&cstp=mx1600x1200&ctp=s1600x1200&_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_ohc=pNXuNI04-NMQ7kNvwFi2n9S&_nc_oc=Adr3GIThEeYoYnSRX9bk-V_tvcfNxzci-m5gRfpPJjd8DVJBKYLMiGoaj7E6ZI7qMsEz5QZ2WVB5MglnQJ9yIYqv&_nc_zt=23&_nc_ht=scontent-lim1-1.xx&_nc_gid=Sifi2s-dNSuclGwWIEEAmw&_nc_ss=7b2a8&oh=00_AQC67uOO31VyZujHEmOaCSeFwI0E8hF5ohBZ23wYeO1ifQ&oe=6A4E4E4F"
+    image: "/museo/recorrido/media/fulbito.webp"
   },
   {
     title: "ENCUENTRA APOYO",
     description: "Cuando las cosas se pongan difíciles, tenemos las herramientas, la comunidad y el cuidado para ayudar. Explora los diferentes servicios disponibles para los estudiantes, incluyendo herramientas de estudio y apoyo.",
-    image: "https://scontent-lim1-1.xx.fbcdn.net/v/t39.30808-6/646346834_122101878723213890_4963322209749567768_n.jpg?stp=dst-jpg_tt6&cstp=mx1600x719&ctp=s1600x719&_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_ohc=-4lCZsINN2gQ7kNvwFK4_iH&_nc_oc=Adp1EDCV7JHQe6WYbNaIHUPCAtIEJHxHCZMkz_EJs1MaQBpuP3AsuyLTE61z08JG9ncs5SNQ3pcgr42D00lAEbR9&_nc_zt=23&_nc_ht=scontent-lim1-1.xx&_nc_gid=iiMm9NVAIllRDnRyE9VX8g&_nc_ss=7b2a8&oh=00_AQBjvKeeG4i80pYfdAR24-WLjm7ppfgO_qBDZbGSR5cuFg&oe=6A4E30B8"
+    image: "/museo/recorrido/media/cachimbeada.webp"
   }
 ];
 
@@ -45,19 +45,19 @@ const sportsAchievements = [
   {
     title: "Primer Puesto en Básquet",
     description: "Nuestra selección se coronó campeona indiscutible en el torneo universitario, demostrando garra, trabajo en equipo y una técnica insuperable en la cancha.",
-    image: "https://scontent-lim1-1.xx.fbcdn.net/v/t39.30808-6/645288690_122101634943213890_5934325580144690217_n.jpg?stp=dst-jpg_tt6&cstp=mx1600x1200&ctp=s1600x1200&_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_ohc=pNXuNI04-NMQ7kNvwFi2n9S&_nc_oc=Adr3GIThEeYoYnSRX9bk-V_tvcfNxzci-m5gRfpPJjd8DVJBKYLMiGoaj7E6ZI7qMsEz5QZ2WVB5MglnQJ9yIYqv&_nc_zt=23&_nc_ht=scontent-lim1-1.xx&_nc_gid=Sifi2s-dNSuclGwWIEEAmw&_nc_ss=7b2a8&oh=00_AQC67uOO31VyZujHEmOaCSeFwI0E8hF5ohBZ23wYeO1ifQ&oe=6A4E4E4F",
+    image: "/museo/recorrido/media/docentes-equipo.webp",
     color: "from-orange-500 to-red-600"
   },
   {
     title: "Subcampeón en Fútbol",
     description: "El equipo de fútbol alcanzó el subcampeonato en la exigente liga nacional, destacando por su compromiso deportivo, estrategia y pasión.",
-    image: "https://scontent-lim1-1.xx.fbcdn.net/v/t39.30808-6/646526020_122101878627213890_8416953622465299128_n.jpg?stp=dst-jpg_tt6&cstp=mx1280x575&ctp=s1280x575&_nc_cat=101&ccb=1-7&_nc_sid=127cfc&_nc_ohc=jrocKBHsZ-IQ7kNvwHjTFqf&_nc_oc=Adrm4qTUQ0-2KTck2BKGxmRCZdhSoEzj0GtsKvEnel6a50oN5M_3yD7ICSLaA7mrF_tgOMeAQqIPOfDTxMa1BVJh&_nc_zt=23&_nc_ht=scontent-lim1-1.xx&_nc_gid=IAak5Gga2_pypr_sef9FeQ&_nc_ss=7b2a8&oh=00_AQCIJYAohK9nN4n7YVkc3FWOLwAJLqAHIb5uk-ABAlGXCQ&oe=6A4E348B",
+    image: "/museo/recorrido/media/fulbito.webp",
     color: "from-emerald-500 to-green-700"
   },
   {
     title: "Atletismo Destacado",
     description: "Múltiples medallas de oro y plata en diversas disciplinas de atletismo, reflejando la dedicación y el alto rendimiento de nuestros estudiantes atletas.",
-    image: "https://scontent-lim1-1.xx.fbcdn.net/v/t39.30808-6/646346834_122101878723213890_4963322209749567768_n.jpg?stp=dst-jpg_tt6&cstp=mx1600x719&ctp=s1600x719&_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_ohc=-4lCZsINN2gQ7kNvwFK4_iH&_nc_oc=Adp1EDCV7JHQe6WYbNaIHUPCAtIEJHxHCZMkz_EJs1MaQBpuP3AsuyLTE61z08JG9ncs5SNQ3pcgr42D00lAEbR9&_nc_zt=23&_nc_ht=scontent-lim1-1.xx&_nc_gid=iiMm9NVAIllRDnRyE9VX8g&_nc_ss=7b2a8&oh=00_AQBjvKeeG4i80pYfdAR24-WLjm7ppfgO_qBDZbGSR5cuFg&oe=6A4E30B8",
+    image: "/museo/recorrido/media/atletismo.webp",
     color: "from-blue-500 to-[#00205B]"
   }
 ];

@@ -6,7 +6,7 @@ const cards = [
   { title: "Deportes y Laboratorios", href: "/laboratorios", image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=800", bannerPosition: "top" },
   { title: "Plana Docente", href: "/plana-docente", image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800", bannerPosition: "top" },
   { title: "Investigación", href: "/investigacion", image: "https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&q=80&w=800", bannerPosition: "bottom" },
-  { title: "Museo Digital", href: "/museo", image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=800", bannerPosition: "bottom" },
+  { title: "Museo Digital", href: "/museo", image: "/museo/recorrido/media/desfile.webp", bannerPosition: "bottom" },
   { title: "Biblioteca", href: "/biblioteca", image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=800", bannerPosition: "bottom" },
 ];
 

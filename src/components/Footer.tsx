@@ -36,7 +36,7 @@ export function Footer() {
                 <path d="M12 2v20M17 5l-10 14M22 12H2M19 17L5 7" />
               </svg>
             </div>
-            <a href="#admision" className="inline-flex items-center gap-2 bg-[#bf5700] text-white px-6 py-3 font-bold hover:bg-[#994600] transition-colors rounded-sm">
+            <a id="admision" href="https://admision.unheval.edu.pe/" className="inline-flex items-center gap-2 bg-[#bf5700] text-white px-6 py-3 font-bold hover:bg-[#994600] transition-colors rounded-sm">
               Empieza contigo <ChevronRight className="w-4 h-4" />
             </a>
           </div>

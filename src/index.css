@@ -1,7 +1,144 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+.school-hero,
+.museum-entrance {
+  --memory-ink: var(--school-navy);
+  --memory-paper: var(--school-ivory);
+  --memory-gold: var(--school-gold);
+  color: var(--memory-paper);
+  background: var(--memory-ink);
+}
+
+.school-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: min(870px, 97svh);
+  overflow: hidden;
+  padding: clamp(140px, 22vh, 230px) clamp(24px, 6vw, 110px) clamp(70px, 12vh, 125px);
+}
+
+.school-hero__image,
+.school-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.school-hero__image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 58% 43%;
+  animation: memory-cover-in 850ms cubic-bezier(.2, .75, .22, 1) both;
+}
+
+.school-hero::after {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(0deg, #0d1823 0%, #0d1823d9 28%, #0d18232b 72%, #0d1823b5 100%),
+    linear-gradient(90deg, #0d1823a8, transparent 74%);
+}
+
+@keyframes memory-cover-in {
+  from { opacity: .8; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.school-hero h1,
+.museum-entrance h1 {
+  font-family: var(--school-serif);
+  font-size: clamp(4rem, 8.5vw, 7.75rem);
+  line-height: .92;
+  letter-spacing: -.025em;
+  color: var(--memory-paper);
+}
+
+.school-hero h1 em,
+.museum-entrance h1 em { color: var(--memory-gold); }
+
+.school-hero p,
+.museum-entrance p {
+  max-width: 49ch;
+  color: #e0e7e6;
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  line-height: 1.6;
+  margin-block: 22px 26px;
+}
+
+.memory-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.memory-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 46px;
+  padding: 10px 15px;
+  border: 1px solid #fff3e08c;
+  border-radius: 5px;
+  background: #101d293d;
+  color: var(--memory-paper);
+  font-size: .88rem;
+  font-weight: 700;
+  transition: border-color 180ms, background 180ms, color 180ms;
+}
+.memory-action:hover { color: #101d29; background: #fff3e0; }
+.memory-action--primary { color: #101d29; background: var(--memory-gold); border-color: var(--memory-gold); }
+
+.school-hero__video,
+.school-hero__credit,
+.museum-entrance__collection {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-underline-offset: .28em;
+}
+.school-hero__video { margin-top: 8px; font-size: .83rem; }
+.school-hero__credit { position: absolute; right: clamp(24px, 6vw, 110px); bottom: 13px; font-size: .73rem; }
+.school-hero a:hover,
+.museum-entrance a:hover { text-decoration: underline; text-underline-offset: .23em; }
+.school-hero a:focus-visible,
+.museum-entrance a:focus-visible { outline: 2px solid var(--memory-gold); outline-offset: 4px; }
+
+.museum-entrance {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  border-bottom: 1px solid #fff3e04d;
+  padding-top: 128px;
+}
+.museum-entrance__cover { position: relative; grid-column: 2; grid-row: 1; min-height: 570px; overflow: hidden; }
+.museum-entrance__cover img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center; animation: memory-cover-in 850ms cubic-bezier(.2, .75, .22, 1) both; }
+.museum-entrance__cover figcaption { position: absolute; right: 0; bottom: 0; background: #101d29e8; padding: 10px 14px; font-size: .73rem; }
+.museum-entrance__content { grid-column: 1; grid-row: 1; padding: clamp(32px, 6vw, 90px) clamp(24px, 5.5vw, 95px); }
+.museum-entrance h1 { font-size: clamp(3.7rem, 6.85vw, 6.25rem); max-width: 11ch; }
+.museum-entrance h1 em { display: block; }
+.museum-entrance__filmstrip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; max-width: 450px; margin-top: 32px; }
+.museum-entrance__filmstrip img { width: 100%; height: auto; aspect-ratio: 1.62; object-fit: cover; }
+.museum-entrance__filmstrip a { display: grid; align-content: start; gap: 7px; font-size: .76rem; line-height: 1.3; }
+.museum-entrance__collection { margin-top: 18px; font-size: .83rem; color: var(--memory-gold); }
+#coleccion-historica, #admision, #nosotros, #recursos { scroll-margin-top: 140px; }
+
+@media (max-width: 767px) {
+  .school-hero { min-height: min(720px, 94svh); padding-bottom: 62px; }
+  .school-hero__image { object-position: 53% 42%; }
+  .school-hero__credit { left: 24px; right: 20px; bottom: 4px; }
+  .museum-entrance { padding-top: 66px; grid-template-columns: minmax(0, 1fr); }
+  .museum-entrance__cover { grid-column: 1; min-height: 0; aspect-ratio: 1.6; }
+  .museum-entrance__content { grid-row: 2; }
+  #coleccion-historica, #admision, #nosotros, #recursos { scroll-margin-top: 78px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .school-hero__image, .museum-entrance__cover img { animation: none; }
+  .memory-action { transition: none; }
+}
+
+@theme inline {
+  --font-sans: var(--school-sans);
+  --font-serif: var(--school-serif);
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }

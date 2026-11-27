@@ -81,7 +81,7 @@ export function Faculty() {
                 iD
               </a>
               <a href={docente.links.scholar} className="flex items-center gap-1 px-2 py-1 border border-gray-200 rounded hover:bg-gray-50 transition-colors">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Google_Scholar_logo.svg/512px-Google_Scholar_logo.svg.png" alt="Google Scholar" className="w-3 h-3" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Scholar_logo.svg" alt="Google Scholar" className="w-3 h-3" />
                 <span className="text-[10px] text-blue-600">Google Scholar</span>
               </a>
             </div>

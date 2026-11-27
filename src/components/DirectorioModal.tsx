@@ -25,7 +25,7 @@ const teachersList = [
   },
   {
     name: "Mag. Dionicio R. Fernandez Santa Cruz",
-    image: "https://images.unsplash.com/photo-1504257432389-523431e5f252?auto=format&fit=crop&q=80&w=400",
+    image: "/museo/recorrido/media/logo-escuela.webp",
   },
   {
     name: "Mag. Joel Cipriano Tarazona Bardales",

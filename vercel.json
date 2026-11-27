@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/museo/recorrido", "destination": "/museo/recorrido/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/museo/recorrido/", "destination": "/museo/recorrido/index.html" },
+    { "source": "/:page(malla-curricular|plana-docente|investigacion|museo|laboratorios|biblioteca|autoridades-estudiantiles|perfil-objetivos|promociones|admin)/", "destination": "/index.html" },
+    { "source": "/:page(malla-curricular|plana-docente|investigacion|museo|laboratorios|biblioteca|autoridades-estudiantiles|perfil-objetivos|promociones|admin)", "destination": "/index.html" }
+  ]
+}

@@ -1,0 +1,24 @@
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('fonts/instrument-serif-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url('fonts/manrope-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+:root {
+  --school-serif: "Instrument Serif", Georgia, serif;
+  --school-sans: Manrope, system-ui, sans-serif;
+  --school-navy: #101d29;
+  --school-ivory: #fff3e0;
+  --school-gold: #f9cf89;
+}
