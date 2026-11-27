@@ -36,13 +36,13 @@ export function Eventos() {
           </p>
         </div>
 
-        <div className="mb-16">
+        <div className="mb-16" id="pasacalle-aniversario">
           <div className="relative w-full aspect-video bg-[#00205B] overflow-hidden group">
             <video 
               controls 
               playsInline
               preload="metadata"
-              poster="/museo/recorrido/media/pasacalle.webp"
+              poster="/museo/recorrido/media/aniversario-facultad.webp"
               className="w-full h-full object-cover"
             >
               <source src="/video.mp4" type="video/mp4" />

@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Hero } from './components/Hero';
 import { Gallery } from './components/Gallery';
@@ -12,10 +12,10 @@ import { Research } from './components/Research';
 import { Museum } from './components/Museum';
 import { MuseumEntrance } from './components/MuseumEntrance';
 import { Footer } from './components/Footer';
-import { AdminLayout } from './components/admin/AdminLayout';
-import { AdminDashboard } from './components/admin/AdminDashboard';
+import { IntranetLogin } from './components/IntranetLogin';
 import { Docentes } from './components/Docentes';
 import { Eventos } from './components/Eventos';
+import { Recuerdos } from './components/Recuerdos';
 import { Laboratorios } from './components/Laboratorios';
 import { Biblioteca } from './components/Biblioteca';
 import { AutoridadesEstudiantiles } from './components/AutoridadesEstudiantiles';
@@ -50,7 +50,7 @@ function PublicApp() {
       
       {/* Floating Social Bar */}
       <div className="fixed right-0 top-1/2 -translate-y-1/2 z-[100] flex flex-col gap-[1px]">
-        <a href="#" className="w-10 h-10 bg-[#3b5998] flex items-center justify-center hover:w-12 transition-all duration-300 rounded-l-md group relative">
+        <a href="https://www.facebook.com/profile.php?id=61586416705231" aria-label="Facebook de Matemática y Física" className="w-10 h-10 bg-[#3b5998] flex items-center justify-center hover:w-12 transition-all duration-300 rounded-l-md group relative">
           <span className="absolute right-full mr-2 top-1/2 -translate-y-1/2 bg-[#3b5998] text-white text-xs px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none shadow-md font-medium">Facebook</span>
           <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fillRule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clipRule="evenodd" /></svg>
         </a>
@@ -74,6 +74,7 @@ function PublicApp() {
       <CampusLife />
       <Gallery />
       <Eventos />
+      <Recuerdos />
       <Highlights />
       <Dashboard />
       <Footer />
@@ -199,9 +200,8 @@ export default function App() {
         <Route path="/autoridades-estudiantiles" element={<AutoridadesEstudiantilesPage />} />
         <Route path="/perfil-objetivos" element={<PerfilObjetivosPage />} />
         <Route path="/promociones" element={<PromocionesPage />} />
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminDashboard />} />
-        </Route>
+        <Route path="/intranet" element={<IntranetLogin />} />
+        <Route path="/admin/*" element={<Navigate to="/intranet" replace />} />
       </Routes>
     </BrowserRouter>
   );

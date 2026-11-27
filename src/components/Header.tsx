@@ -55,6 +55,7 @@ export function Header() {
         { label: 'Laboratorios y Deportes', href: '/laboratorios' }, 
         { label: 'Biblioteca', href: '/biblioteca' }, 
         { label: 'Museo Digital', href: '/museo' },
+        { label: 'Recuerdos y danzas', href: '/#recuerdos' },
         { label: 'Autoridades Estudiantiles', href: '/autoridades-estudiantiles' },
         { label: 'Promociones', href: '/promociones' }
       ] 
@@ -123,7 +124,7 @@ export function Header() {
               <Link to="/#recursos" className="transition-colors hover:underline underline-offset-4">RECURSOS</Link>
 
               <Link 
-                to="/admin" 
+                to="/intranet"
                 className="bg-[#990000] text-white px-8 py-3 hover:bg-[#7a0000] transition-colors uppercase tracking-widest ml-2 text-sm font-bold"
               >
                 INTRANET
@@ -270,7 +271,7 @@ export function Header() {
                 transition={{ delay: navLinks.length * 0.1 }}
               >
                 <Link 
-                  to="/admin" 
+                  to="/intranet"
                   onClick={() => setMobileMenuOpen(false)}
                   className="inline-block bg-[#990000] text-white px-8 py-4 font-bold uppercase tracking-widest text-sm"
                 >

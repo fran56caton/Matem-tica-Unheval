@@ -1,13 +1,13 @@
-import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+import { museumMedia, museumPath } from './MuseumEntrance';
 
 const articles = [
   {
     id: 1,
     category: "ANIVERSARIO",
-    title: "Celebramos el 65º Aniversario de la Escuela Profesional de Matemática y Física",
-    date: "15 de Agosto, 2026",
-    description: "Conmemoramos más de seis décadas de excelencia académica, investigación pionera y formación de profesionales que transforman la ciencia y la educación en nuestro país.",
-    image: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=2070&auto=format&fit=crop",
+    title: "Celebramos el 65.º aniversario de la Facultad de Ciencias de la Educación",
+    description: "La delegación de Matemática y Física llevó el estandarte de la escuela durante el pasacalle conmemorativo.",
+    image: `${museumMedia}aniversario-facultad.webp`,
     featured: true
   },
   {
@@ -62,29 +62,30 @@ export function Highlights() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           {/* Featured Article */}
-          <div className="lg:col-span-6 flex flex-col group cursor-pointer">
-            <div className="overflow-hidden relative w-full aspect-[4/3] mb-8 rounded-sm shadow-md">
+          <article className="lg:col-span-6 flex flex-col group">
+            <a href={`${museumPath}#pieza=aniversario-facultad`} className="block overflow-hidden relative w-full aspect-[16/9] mb-5 rounded-sm" aria-label="Abrir la foto del pasacalle de aniversario">
               <img 
                 src={featured.image} 
-                alt={featured.title} 
+                alt="Estudiantes de Matemática y Física con su estandarte durante el pasacalle"
+                loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
               />
               <div className="absolute top-4 left-4 bg-[#990000] text-white text-xs font-bold px-3 py-1 uppercase tracking-wider">
                 {featured.category}
               </div>
-            </div>
+            </a>
             <div className="flex flex-col px-2">
-              <span className="text-gray-500 font-mono text-sm mb-3">
-                {featured.date}
-              </span>
               <h3 className="text-[#00205B] font-serif text-3xl md:text-4xl leading-tight mb-4 group-hover:text-blue-800 transition-colors">
                 {featured.title}
               </h3>
               <p className="text-gray-600 text-lg leading-relaxed">
                 {featured.description}
               </p>
+              <a className="mt-4 inline-flex w-fit items-center gap-2 font-bold text-[#00205B] underline underline-offset-4" href="#pasacalle-aniversario">
+                Ver el video del pasacalle <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
             </div>
-          </div>
+          </article>
 
           {/* Grid Articles */}
           <div className="lg:col-span-6 flex flex-col gap-8">

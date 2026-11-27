@@ -10,7 +10,7 @@ export function Footer() {
           <h3 className="text-[#bf5700] font-bold text-lg mb-6">Conecta con EPMF</h3>
           
           <div className="flex gap-4 mb-12">
-            <a href="#" className="w-10 h-10 rounded bg-gray-500 text-white flex items-center justify-center hover:bg-blue-600 transition-colors">
+            <a href="https://www.facebook.com/profile.php?id=61586416705231" aria-label="Facebook de Matemática y Física" className="w-10 h-10 rounded bg-gray-500 text-white flex items-center justify-center hover:bg-blue-600 transition-colors">
               <Facebook className="w-5 h-5 fill-current" />
             </a>
             <a href="#" className="w-10 h-10 rounded bg-gray-500 text-white flex items-center justify-center hover:bg-black transition-colors">
@@ -27,17 +27,16 @@ export function Footer() {
             </a>
           </div>
 
-          <div className="relative">
+          <div id="admision">
             <h2 className="text-3xl font-display font-black text-[#bf5700] uppercase tracking-wide mb-4">
-              El futuro de la ciencia
+              Admisión
             </h2>
-            <div className="absolute -top-6 right-8 text-yellow-400">
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M12 2v20M17 5l-10 14M22 12H2M19 17L5 7" />
-              </svg>
-            </div>
-            <a id="admision" href="https://admision.unheval.edu.pe/" className="inline-flex items-center gap-2 bg-[#bf5700] text-white px-6 py-3 font-bold hover:bg-[#994600] transition-colors rounded-sm">
-              Empieza contigo <ChevronRight className="w-4 h-4" />
+            <p className="mb-4 text-sm leading-relaxed">Consulta las fechas, modalidades y requisitos de ingreso en los documentos oficiales de la UNHEVAL.</p>
+            <a href="https://www.gob.pe/institucion/unheval/normas-legales/7971415-1524-2026-unheval" className="inline-flex items-center gap-2 bg-[#994600] text-white px-5 py-3 font-bold hover:bg-[#783700] transition-colors rounded-sm">
+              Cronograma de admisión 2027 <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a href="https://www.gob.pe/institucion/unheval/informes-publicaciones/8295345-reglamento-general-de-admision-pregrado-posgrado-y-segundas-especialidades-profesionales-de-la-unheval-v-1" className="mt-4 block text-sm font-bold text-[#783700] underline underline-offset-4">
+              Modalidades y requisitos
             </a>
           </div>
         </div>
