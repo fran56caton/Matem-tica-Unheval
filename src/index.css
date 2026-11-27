@@ -1,30 +1,37 @@
 @import "tailwindcss";
 
 .school-opening {
-  padding: 132px clamp(16px, 4vw, 72px) 14px;
-  background: var(--school-navy);
+  position: relative;
+  background: #060c12;
   color: var(--school-ivory);
 }
 .school-opening__player {
   position: relative;
-  width: min(100%, 1280px, calc((100svh - 200px) * 16 / 9));
-  min-width: min(100%, 360px);
-  min-height: 215px;
-  aspect-ratio: 16 / 9;
-  margin-inline: auto;
-  background: #080f16;
+  width: 100%;
+  height: max(208px, min(56.25vw, calc(100svh - 150px)));
 }
-.school-opening__player iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
-.school-opening__links {
+.school-opening__player :is(iframe, img, video) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.school-opening__player :is(img, video) { object-fit: cover; object-position: center 48%; }
+.school-opening__toggle {
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0 clamp(18px, 4vw, 46px);
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  margin-left: auto;
+  padding-inline: 16px;
+  background: transparent;
+  color: #cbd5de;
+  font-size: .75rem;
+  cursor: pointer;
 }
-.school-opening__links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .84rem; }
-.school-opening__links a:first-child { color: var(--school-gold); font-weight: 800; }
-.school-opening__links a:hover { text-decoration: underline; text-underline-offset: .25em; }
-.school-opening__links a:focus-visible { outline: 2px solid var(--school-gold); outline-offset: 2px; }
+.school-opening__toggle:hover { color: var(--school-gold); }
 
 .school-hero,
 .museum-entrance {
@@ -35,38 +42,12 @@
   background: var(--memory-ink);
 }
 
-.school-hero {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: end;
-  min-height: min(870px, 97svh);
-  overflow: hidden;
-  padding: clamp(140px, 22vh, 230px) clamp(24px, 6vw, 110px) clamp(70px, 12vh, 125px);
+.school-hero__content {
+  max-width: 1500px;
+  margin-inline: auto;
+  padding: clamp(30px, 4.5vw, 68px) clamp(24px, 6vw, 96px) clamp(42px, 6vw, 83px);
 }
-
-.school-hero__image,
-.school-hero::after {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.school-hero__image {
-  z-index: -2;
-  object-fit: cover;
-  object-position: 58% 43%;
-  animation: memory-cover-in 850ms cubic-bezier(.2, .75, .22, 1) both;
-}
-
-.school-hero::after {
-  z-index: -1;
-  content: "";
-  background: linear-gradient(0deg, #0d1823 0%, #0d1823d9 28%, #0d18232b 72%, #0d1823b5 100%),
-    linear-gradient(90deg, #0d1823a8, transparent 74%);
-}
+.school-hero__content h1 { max-width: 16ch; }
 
 @keyframes memory-cover-in {
   from { opacity: .8; transform: scale(1.035); }
@@ -113,7 +94,6 @@
 .memory-action:hover { color: #101d29; background: #fff3e0; }
 .memory-action--primary { color: #101d29; background: var(--memory-gold); border-color: var(--memory-gold); }
 
-.school-hero__credit,
 .museum-entrance__collection {
   display: inline-flex;
   align-items: center;
@@ -121,7 +101,6 @@
   min-height: 44px;
   text-underline-offset: .28em;
 }
-.school-hero__credit { position: absolute; right: clamp(24px, 6vw, 110px); bottom: 13px; font-size: .73rem; }
 .school-hero a:hover,
 .museum-entrance a:hover { text-decoration: underline; text-underline-offset: .23em; }
 .school-hero a:focus-visible,
@@ -308,12 +287,8 @@
 .school-promotions :focus-visible { outline: 2px solid #205a8d; outline-offset: 3px; }
 
 @media (max-width: 767px) {
-  .school-opening { padding-top: 76px; }
-  .school-opening__player { width: 100%; }
+  .school-opening__player { height: max(208px, 56.25vw); }
   .school-promotions { padding-top: 96px; }
-  .school-hero { min-height: min(720px, 94svh); padding-bottom: 62px; }
-  .school-hero__image { object-position: 53% 42%; }
-  .school-hero__credit { left: 24px; right: 20px; bottom: 4px; }
   .museum-entrance { padding-top: 66px; grid-template-columns: minmax(0, 1fr); }
   .museum-entrance__cover { grid-column: 1; min-height: 0; aspect-ratio: 1.6; }
   .museum-entrance__content { grid-row: 2; }
@@ -324,7 +299,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .school-hero__image, .museum-entrance__cover img { animation: none; }
+  .museum-entrance__cover img { animation: none; }
   .memory-action { transition: none; }
   .school-memories__photos img { transition: none; }
 }

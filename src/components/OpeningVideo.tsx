@@ -1,41 +1,43 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { Play, Square } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { museumMedia } from './MuseumEntrance';
 
 const videoId = 'jFfFZlb3lz4';
-const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
 
 export function OpeningVideo() {
   const player = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const [stopped, setStopped] = useState(false);
 
   useEffect(() => {
     if (!player.current) return;
-    // Keep the introduction silent and unloaded when opening a link to a lower section.
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
         setVisible(true);
         observer.disconnect();
       }
-    }, { threshold: 0.5 });
+    }, { threshold: 0.55 });
     observer.observe(player.current);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section className="school-opening" aria-label="Video de presentación">
-      <div className="school-opening__player" ref={player}>
-        {visible && <iframe
+    <div className="school-opening">
+      <div className="school-opening__player" id="portada-video" ref={player}>
+        {visible && !stopped ? <iframe
           title="Matemática y Física · Video de presentación"
-          src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&rel=0`}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&controls=0&loop=1&playlist=${videoId}&rel=0`}
+          allow="autoplay; encrypted-media; fullscreen"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
-        />}
+        /> : <img src={`${museumMedia}congreso.webp`} alt="" />}
       </div>
-      <div className="school-opening__links">
-        <a href="#portada">Continuar a la portada <ArrowDown size={17} aria-hidden="true" /></a>
-        <a href={watchUrl} target="_blank" rel="noopener noreferrer">Ver en YouTube <ArrowUpRight size={16} aria-hidden="true" /></a>
-      </div>
-    </section>
+      <button type="button" className="school-opening__toggle" aria-controls="portada-video"
+        onClick={() => { setVisible(true); setStopped(visible && !stopped); }}>
+        {visible && !stopped
+          ? <><Square size={13} aria-hidden="true" /> Detener video</>
+          : <><Play size={14} aria-hidden="true" /> Reproducir video</>}
+      </button>
+    </div>
   );
 }

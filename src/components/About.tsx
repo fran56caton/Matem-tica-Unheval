@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Target, Lightbulb, GraduationCap } from 'lucide-react';
+import { museumMedia } from './MuseumEntrance';
 
 export function About() {
   const [activeTab, setActiveTab] = useState<'mission' | 'vision'>('mission');
@@ -98,8 +99,9 @@ export function About() {
               className="relative z-10 w-full aspect-[4/3] rounded-sm overflow-hidden bg-gray-100 shadow-2xl group"
             >
               <img 
-                src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80&w=1200" 
-                alt="Campus Universitario" 
+                src={`${museumMedia}congreso.webp`}
+                alt="Delegación de Matemática y Física en el XI Congreso sobre la Enseñanza de la Matemática"
+                loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#00205B]/80 via-transparent to-transparent opacity-80" />

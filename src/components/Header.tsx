@@ -13,12 +13,14 @@ export function Header() {
   const isHomePage = location.pathname === '/';
 
   useEffect(() => {
+    if (isHomePage) return;
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [isHomePage]);
 
   const navLinks = [
     { 
@@ -76,8 +78,9 @@ export function Header() {
     <>
       <header
         className={cn(
-          'fixed top-0 w-full z-50 transition-all duration-300',
-          isScrolled ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200' : isHomePage ? 'bg-[#101d29]/88 border-b border-white/20' : 'bg-[#101d29] border-b border-white/20'
+          'w-full z-50 transition-all duration-300',
+          isHomePage ? 'relative' : 'fixed top-0',
+          isScrolled ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200' : 'bg-[#101d29] border-b border-white/20'
         )}
       >
         <div className="max-w-[1600px] mx-auto">
