@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 // The aerial shot begins after the animated faculty insignia.
 const coverStart = 7;
-const coverVideo = `/portada-matematica-y-fisica.mp4#t=${coverStart}`;
+const coverVideo = `/portada-matematica-y-fisica.mp4?v=2#t=${coverStart}`;
 
 function playCover(video: HTMLVideoElement) {
   if (video.ended || video.currentTime < coverStart) video.currentTime = coverStart;
