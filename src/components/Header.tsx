@@ -4,7 +4,7 @@ import { Menu, X, Infinity as InfinityIcon, ChevronDown, Search, ArrowLeft } fro
 import { cn } from '../lib/utils';
 import { Link, useLocation } from 'react-router-dom';
 
-export function Header() {
+export function Header({ sticky = false }: { sticky?: boolean } = {}) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -29,7 +29,9 @@ export function Header() {
       items: [
         { label: 'Pregrado', href: '/malla-curricular' },
         { label: 'Posgrado', href: '/#recursos' },
-        { label: 'Malla Curricular', href: '/malla-curricular' }
+        { label: 'Malla Curricular', href: '/malla-curricular' },
+        { label: 'Perfiles y Objetivos', href: '/perfil-objetivos' },
+        { label: 'Documentos', href: '/documentos' }
       ] 
     },
     { 
@@ -79,7 +81,7 @@ export function Header() {
       <header
         className={cn(
           'w-full z-50 transition-all duration-300',
-          isHomePage ? 'absolute inset-x-0 top-0 school-home-header' : 'fixed top-0',
+          isHomePage ? 'absolute inset-x-0 top-0 school-home-header' : sticky ? 'sticky top-0' : 'fixed top-0',
           isScrolled ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200' : isHomePage ? 'border-b border-white/20' : 'bg-[#101d29] border-b border-white/20'
         )}
       >
@@ -107,7 +109,8 @@ export function Header() {
                     alt="Logo Matemática y Física" 
                     className={cn(
                       "w-auto group-hover:scale-105 transition-transform object-contain",
-                      isScrolled ? "h-12 drop-shadow-sm" : "h-12 md:h-16 drop-shadow-[0_0_12px_rgba(255,255,255,0.6)]"
+                      !isScrolled || sticky ? "h-12 md:h-16" : "h-12",
+                      isScrolled ? "drop-shadow-sm" : "drop-shadow-[0_0_12px_rgba(255,255,255,0.6)]"
                     )}
                     referrerPolicy="no-referrer"
                   />

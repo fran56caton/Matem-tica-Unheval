@@ -6,7 +6,7 @@
   ],
   "rewrites": [
     { "source": "/museo/recorrido/", "destination": "/museo/recorrido/index.html" },
-    { "source": "/:page(malla-curricular|plana-docente|investigacion|museo|laboratorios|biblioteca|autoridades-estudiantiles|perfil-objetivos|promociones|intranet)/", "destination": "/index.html" },
-    { "source": "/:page(malla-curricular|plana-docente|investigacion|museo|laboratorios|biblioteca|autoridades-estudiantiles|perfil-objetivos|promociones|intranet)", "destination": "/index.html" }
+    { "source": "/:page(malla-curricular|documentos|plana-docente|investigacion|museo|laboratorios|biblioteca|autoridades-estudiantiles|perfil-objetivos|promociones|intranet)/", "destination": "/index.html" },
+    { "source": "/:page(malla-curricular|documentos|plana-docente|investigacion|museo|laboratorios|biblioteca|autoridades-estudiantiles|perfil-objetivos|promociones|intranet)", "destination": "/index.html" }
   ]
 }

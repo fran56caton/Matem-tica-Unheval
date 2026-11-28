@@ -8,6 +8,7 @@ import { Header } from './components/Header';
 import { About } from './components/About';
 import { Dashboard } from './components/Dashboard';
 import { Curriculum } from './components/Curriculum';
+import { AcademicDocuments } from './components/AcademicDocuments';
 import { Research } from './components/Research';
 import { Museum } from './components/Museum';
 import { MuseumEntrance } from './components/MuseumEntrance';
@@ -64,13 +65,11 @@ function PublicApp() {
   );
 }
 
-function CurriculumPage() {
+function AcademicPage({ page: Page }: { page: typeof Curriculum }) {
   return (
-    <div className="min-h-screen bg-white text-black overflow-x-hidden relative">
-      <Header />
-      <div className="pt-20">
-        <Curriculum />
-      </div>
+    <div className="min-h-screen bg-white text-black overflow-x-clip relative">
+      <Header sticky />
+      <Page />
       <Footer />
     </div>
   );
@@ -148,16 +147,6 @@ function AutoridadesEstudiantilesPage() {
   );
 }
 
-function PerfilObjetivosPage() {
-  return (
-    <div className="min-h-screen bg-white text-black overflow-x-hidden relative">
-      <Header />
-      <PerfilObjetivos />
-      <Footer />
-    </div>
-  );
-}
-
 function PromocionesPage() {
   return (
     <div className="min-h-screen bg-white text-black overflow-x-hidden relative">
@@ -174,14 +163,15 @@ export default function App() {
       <ScrollToHash />
       <Routes>
         <Route path="/" element={<PublicApp />} />
-        <Route path="/malla-curricular" element={<CurriculumPage />} />
+        <Route path="/malla-curricular" element={<AcademicPage page={Curriculum} />} />
+        <Route path="/documentos" element={<AcademicPage page={AcademicDocuments} />} />
         <Route path="/plana-docente" element={<DocentesPage />} />
         <Route path="/investigacion" element={<ResearchPage />} />
         <Route path="/museo" element={<MuseumPage />} />
         <Route path="/laboratorios" element={<LaboratoriosPage />} />
         <Route path="/biblioteca" element={<BibliotecaPage />} />
         <Route path="/autoridades-estudiantiles" element={<AutoridadesEstudiantilesPage />} />
-        <Route path="/perfil-objetivos" element={<PerfilObjetivosPage />} />
+        <Route path="/perfil-objetivos" element={<AcademicPage page={PerfilObjetivos} />} />
         <Route path="/promociones" element={<PromocionesPage />} />
         <Route path="/intranet" element={<IntranetLogin />} />
         <Route path="/admin/*" element={<Navigate to="/intranet" replace />} />

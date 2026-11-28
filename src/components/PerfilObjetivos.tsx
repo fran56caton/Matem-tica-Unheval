@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronRight, GraduationCap, Target, Users } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { schoolSource } from '../lib/academicDocuments';
+import { AcademicSection } from './AcademicSection';
 
 const ingresoData = [
   "Propicia la vida en democracia a partir del reconocimiento de sus derechos y deberes y de la comprensión de los procesos históricos y sociales de nuestro país y del mundo.",
@@ -36,191 +36,65 @@ const egresoEspecialidad = [
 ];
 
 const objetivosData = [
-  "OA.01. Fortalecer la formación académica integral del estudiante de la Carrera Profesional de Matemática y Física.",
-  "OA.02. Fortalecer la investigación científica, desarrollo tecnológico, innovación y emprendimiento en la comunidad universitaria de la Carrera Profesional de Matemática y Física.",
-  "OA.03. Promover las actividades de extensión socio cultural, proyección social y medio ambiente en la comunidad universitaria de la Carrera Profesional de Matemática y Física."
+  { code: "OA.01", description: "Fortalecer la formación académica integral del estudiante de la Carrera Profesional de Matemática y Física." },
+  { code: "OA.02", description: "Fortalecer la investigación científica, desarrollo tecnológico, innovación y emprendimiento en la comunidad universitaria de la Carrera Profesional de Matemática y Física." },
+  { code: "OA.03", description: "Promover las actividades de extensión socio cultural, proyección social y medio ambiente en la comunidad universitaria de la Carrera Profesional de Matemática y Física." }
 ];
 
 export function PerfilObjetivos() {
-  const [activeSection, setActiveSection] = useState<'ingreso' | 'egreso' | 'objetivos'>('ingreso');
-
-  const menuItems = [
-    { id: 'ingreso', label: 'Perfil de Ingreso' },
-    { id: 'egreso', label: 'Perfil de Egreso' },
-    { id: 'objetivos', label: 'Objetivos Académicos' }
-  ] as const;
-
   return (
-    <div className="bg-white min-h-screen pt-32 pb-24">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 flex flex-col md:flex-row gap-12 lg:gap-20">
-        
-        {/* Left Sidebar Menu */}
-        <div className="w-full md:w-1/4 flex-shrink-0">
-          <div className="sticky top-32">
-            <h3 className="text-[#990000] font-bold text-sm tracking-widest uppercase mb-6 pl-4">
-              Nuestra Identidad
-            </h3>
-            <nav className="flex flex-col border-l border-gray-200">
-              {menuItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveSection(item.id)}
-                  className={`text-left px-4 py-4 flex items-center justify-between transition-colors border-l-2 -ml-[1px] ${
-                    activeSection === item.id 
-                      ? 'border-[#990000] text-[#00205B] font-bold bg-gray-50' 
-                      : 'border-transparent text-gray-600 hover:text-[#00205B] hover:bg-gray-50'
-                  }`}
-                >
-                  <span className="text-lg font-serif">{item.label}</span>
-                  <ChevronRight className={`w-4 h-4 transition-transform ${activeSection === item.id ? 'text-[#990000]' : 'opacity-0'}`} />
-                </button>
+    <AcademicSection
+      title="Perfiles y objetivos"
+      description="Conoce los objetivos de formación de la Escuela, las características del ingresante y las competencias del egresado."
+    >
+      <nav aria-label="Apartados de perfiles y objetivos" className="academic__jumps">
+        <a href="#objetivos">Objetivos académicos</a>
+        <a href="#ingreso">Perfil de ingreso</a>
+        <a href="#egreso">Perfil de egreso</a>
+      </nav>
+
+      <section id="objetivos" className="academic__block" aria-labelledby="objetivos-title">
+        <h2 id="objetivos-title">Objetivos académicos</h2>
+        <ol className="academic__objectives">
+          {objetivosData.map(({ code, description }) => (
+            <li key={code}>
+              <span className="academic__code">{code}</span>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="ingreso" className="academic__block" aria-labelledby="ingreso-title">
+        <h2 id="ingreso-title">Perfil de ingreso</h2>
+        <ul className="academic__profile-list">
+          {ingresoData.map((attribute) => <li key={attribute}>{attribute}</li>)}
+        </ul>
+      </section>
+
+      <section id="egreso" className="academic__block" aria-labelledby="egreso-title">
+        <h2 id="egreso-title">Perfil de egreso</h2>
+        {[
+          { title: 'Competencias específicas', items: egresoEspecificas },
+          { title: 'Competencias de especialidad', items: egresoEspecialidad },
+        ].map(({ title, items }) => (
+          <div className="academic__competencies" key={title}>
+            <h3 className="academic__subheading">{title}</h3>
+            <ul>
+              {items.map(({ title: name, description }) => (
+                <li key={name}>
+                  <h4>{name}</h4>
+                  <p>{description}</p>
+                </li>
               ))}
-            </nav>
+            </ul>
           </div>
-        </div>
+        ))}
+      </section>
 
-        {/* Right Content Area */}
-        <div className="w-full md:w-3/4 min-h-[600px]">
-          <AnimatePresence mode="wait">
-            
-            {activeSection === 'ingreso' && (
-              <motion.div
-                key="ingreso"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.3 }}
-                className="flex flex-col"
-              >
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="bg-blue-100 p-3 rounded-full text-[#00205B]">
-                    <Users className="w-8 h-8" />
-                  </div>
-                  <h1 className="text-4xl md:text-5xl font-serif text-[#00205B] font-medium">
-                    Perfil de Ingreso
-                  </h1>
-                </div>
-                <div className="w-16 h-1 bg-[#990000] mb-8"></div>
-                
-                <p className="text-gray-600 text-lg mb-10 leading-relaxed max-w-4xl">
-                  El estudiante que ingresa a la Escuela Profesional de Matemática y Física debe reunir las siguientes características, conocimientos y aptitudes:
-                </p>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  {ingresoData.map((item, index) => (
-                    <div key={index} className="flex items-start gap-4">
-                      <div className="mt-1 flex-shrink-0 text-[#990000]">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M13 5L20 12L13 19M5 5L12 12L5 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                      </div>
-                      <p className="text-gray-700 leading-relaxed font-light">{item}</p>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-
-            {activeSection === 'egreso' && (
-              <motion.div
-                key="egreso"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.3 }}
-                className="flex flex-col"
-              >
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="bg-green-100 p-3 rounded-full text-green-700">
-                    <GraduationCap className="w-8 h-8" />
-                  </div>
-                  <h1 className="text-4xl md:text-5xl font-serif text-[#00205B] font-medium">
-                    Perfil de Egreso
-                  </h1>
-                </div>
-                <div className="w-16 h-1 bg-[#990000] mb-10"></div>
-
-                <div className="mb-12">
-                  <h2 className="text-[#00205B] font-bold text-lg tracking-widest uppercase mb-8 border-b border-gray-200 pb-2">
-                    Competencias Específicas
-                  </h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {egresoEspecificas.map((comp, index) => (
-                      <div key={index} className="bg-gray-50 p-6 rounded-sm border border-gray-100">
-                        <div className="flex items-start gap-3 mb-3">
-                          <div className="mt-1 flex-shrink-0 text-[#990000]">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M13 5L20 12L13 19M5 5L12 12L5 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                            </svg>
-                          </div>
-                          <h3 className="font-bold text-gray-900">{comp.title}</h3>
-                        </div>
-                        <p className="text-gray-600 leading-relaxed font-light pl-8">{comp.description}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h2 className="text-[#00205B] font-bold text-lg tracking-widest uppercase mb-8 border-b border-gray-200 pb-2">
-                    Competencias de Especialidad
-                  </h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {egresoEspecialidad.map((comp, index) => (
-                      <div key={index} className="bg-gray-50 p-6 rounded-sm border border-gray-100">
-                        <div className="flex items-start gap-3 mb-3">
-                          <div className="mt-1 flex-shrink-0 text-[#990000]">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M13 5L20 12L13 19M5 5L12 12L5 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                            </svg>
-                          </div>
-                          <h3 className="font-bold text-gray-900">{comp.title}</h3>
-                        </div>
-                        <p className="text-gray-600 leading-relaxed font-light pl-8">{comp.description}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            )}
-
-            {activeSection === 'objetivos' && (
-              <motion.div
-                key="objetivos"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.3 }}
-                className="flex flex-col"
-              >
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="bg-amber-100 p-3 rounded-full text-amber-700">
-                    <Target className="w-8 h-8" />
-                  </div>
-                  <h1 className="text-4xl md:text-5xl font-serif text-[#00205B] font-medium">
-                    Objetivos Académicos
-                  </h1>
-                </div>
-                <div className="w-16 h-1 bg-[#990000] mb-10"></div>
-                
-                <div className="space-y-6">
-                  {objetivosData.map((obj, index) => (
-                    <div key={index} className="flex items-start gap-4 p-6 bg-white border border-gray-200 shadow-sm rounded-sm hover:shadow-md transition-shadow">
-                      <div className="mt-1 flex-shrink-0 text-[#990000]">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M13 5L20 12L13 19M5 5L12 12L5 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                      </div>
-                      <p className="text-gray-700 leading-relaxed text-lg">{obj}</p>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-
-          </AnimatePresence>
-        </div>
-      </div>
-    </div>
+      <p className="academic__source">
+        <a href={schoolSource} target="_blank" rel="noreferrer">Página oficial de la Escuela <ArrowUpRight size={15} aria-hidden="true" /></a>
+      </p>
+    </AcademicSection>
   );
 }
