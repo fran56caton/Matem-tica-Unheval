@@ -61,7 +61,13 @@ export function OpeningVideo() {
           if (event.currentTarget.currentTime < coverStart + 0.15) setHasFrame(false);
         }}
         onTimeUpdate={event => {
-          if (!hasFrame && !event.currentTarget.seeking && event.currentTarget.currentTime > coverStart + 0.15) setHasFrame(true);
+          const video = event.currentTarget;
+          if (video.seeking) return;
+          if (!video.paused && video.duration - video.currentTime <= 0.3) {
+            video.currentTime = coverStart;
+          } else if (!hasFrame && video.currentTime > coverStart + 0.15) {
+            setHasFrame(true);
+          }
         }}
         onEnded={event => playCover(event.currentTarget).catch(() => setPlaying(false))}
         onError={() => setUnavailable(true)} />
