@@ -12,6 +12,7 @@ import { AcademicDocuments } from './components/AcademicDocuments';
 import { Research } from './components/Research';
 import { Museum } from './components/Museum';
 import { MuseumEntrance } from './components/MuseumEntrance';
+import { MuseumHighlights } from './components/MuseumHighlights';
 import { Footer } from './components/Footer';
 import { IntranetLogin } from './components/IntranetLogin';
 import { Docentes } from './components/Docentes';
@@ -105,6 +106,7 @@ function MuseumPage() {
       <Header />
       <main>
         <MuseumEntrance />
+        <MuseumHighlights />
         <Recuerdos />
         <Museum />
       </main>

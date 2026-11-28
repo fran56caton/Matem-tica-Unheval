@@ -32,6 +32,7 @@ export function MuseumEntrance() {
           ))}
         </div>
         <div className="museum-entrance__sections">
+          <a className="museum-entrance__collection" href="#recuerdos-destacados">Nuevos recuerdos <ArrowDown aria-hidden="true" size={16} /></a>
           <a className="museum-entrance__collection" href="#recuerdos">Recuerdos y danzas <ArrowDown aria-hidden="true" size={16} /></a>
           <a className="museum-entrance__collection" href="#coleccion-historica">Colección histórica <ArrowDown aria-hidden="true" size={16} /></a>
         </div>

@@ -8,6 +8,7 @@ const referenceReplacements = new Map(originalPieces
   .filter(piece => piece.reference && illustratedCollections.has(piece.collection))
   .map(piece => [piece.id, contributions.find(item => item.collection === piece.collection)]));
 const eventDateFormat = new Intl.DateTimeFormat('es-PE', { dateStyle: 'long', timeZone: 'UTC' });
+const isVideo = piece => Boolean(piece.video || piece.facebookVideo);
 const $ = id => document.getElementById(id);
 const campus = window.museumCampus;
 const byPiece = new Map(pieces.map(piece => [piece.id, piece]));
@@ -399,7 +400,7 @@ function addArchivePage() {
   for (const piece of next) {
     const control = button('archive-card');
     control.dataset.piece = piece.id;
-    const tag = piece.reference ? 'Imagen de referencia' : piece.video ? '▶ Video' : '';
+    const tag = piece.reference ? 'Imagen de referencia' : isVideo(piece) ? '▶ Video' : '';
     control.append(cardImage(piece, tag, piece.reference ? 'play-tag reference-mark' : 'play-tag'), element('span', 'mono', piece.collection), element('strong', '', piece.title));
     archiveGrid.append(control);
     revealImages(control);
@@ -414,7 +415,7 @@ function renderArchive() {
   archiveResults = pieces.filter(piece => {
     if (onlySaved && !saved.has(piece.id)) return false;
     if (collection.value && collection.value !== piece.collection) return false;
-    if (format.value && format.value !== (piece.video ? 'video' : 'foto')) return false;
+    if (format.value && format.value !== (isVideo(piece) ? 'video' : 'foto')) return false;
     const searchable = normalize([piece.title, piece.description, piece.collection, piece.year, piece.eventDate, byRoom.get(piece.room).title].join(' '));
     return words.every(word => searchable.includes(word));
   });
@@ -940,7 +941,7 @@ function renderPiece(direction = 0) {
     eventDate.dateTime = piece.eventDate;
     eventDate.textContent = eventDateFormat.format(new Date(piece.eventDate));
   }
-  const type = piece.reference ? 'Imagen de referencia' : piece.video ? 'Video' : 'Imagen';
+  const type = piece.reference ? 'Imagen de referencia' : isVideo(piece) ? 'Video' : 'Imagen';
   $('piece-position').textContent = `${type} · ${viewerIndex + 1} de ${viewerItems.length}`;
   const source = $('piece-source');
   source.textContent = piece.source;
@@ -969,10 +970,20 @@ function renderPiece(direction = 0) {
       story.append(control);
     }
   }
-  zoom.hidden = !!piece.video;
+  zoom.hidden = isVideo(piece);
   zoom.setAttribute('aria-pressed', 'false');
   zoom.textContent = 'Ampliar foto';
-  if (piece.video) {
+  if (piece.facebookVideo) {
+    const player = element('iframe', 'piece-facebook-player');
+    const url = new URL('https://www.facebook.com/plugins/video.php');
+    const playerWidth = Math.min(560, document.documentElement.clientWidth - 24);
+    url.search = new URLSearchParams({ href: piece.url, show_text: 'false', width: String(playerWidth) });
+    player.src = url.href;
+    player.title = piece.title;
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    pieceMedia.append(player);
+  } else if (piece.video) {
     const video = element('video');
     video.controls = true;
     video.playsInline = true;

@@ -193,7 +193,7 @@ window.mountMuseumAlbum = ({
     const items = collections.get(name);
     if (!items?.length) continue;
     const cover = items.find(piece => piece.id === coverId && !piece.reference)
-      ?? items.find(piece => !piece.reference && !piece.video) ?? items[0];
+      ?? items.find(piece => !piece.reference && !piece.video && !piece.facebookVideo) ?? items[0];
     const control = button('campus-activity');
     const media = make('span', 'campus-activity-photo');
     media.style.backgroundImage = 'url(' + JSON.stringify(cover.thumb) + ')';
