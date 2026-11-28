@@ -20,10 +20,9 @@
   align-items: end;
   min-height: 100vh;
   min-height: 100svh;
-  background: var(--school-navy) url("/portada-matematica-y-fisica.webp") center / cover no-repeat;
+  background: var(--school-navy) url("/portada-matematica-y-fisica.webp?v=3") center / cover no-repeat;
 }
 .school-hero__video,
-.school-hero__poster,
 .school-hero::before {
   position: absolute;
   inset: 0;
@@ -31,7 +30,6 @@
   height: 100%;
 }
 .school-hero__video { z-index: -3; object-fit: cover; object-position: center; pointer-events: none; }
-.school-hero__poster { z-index: -2; background: url("/portada-matematica-y-fisica.webp") center / cover no-repeat; pointer-events: none; }
 .school-hero::before {
   content: "";
   z-index: -1;

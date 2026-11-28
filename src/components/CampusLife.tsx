@@ -22,6 +22,7 @@ export function CampusLife() {
               <iframe
                 className="absolute inset-0 w-full h-full"
                 src="https://www.youtube.com/embed/LcdBQ3XUAr0?rel=0&modestbranding=1"
+                loading="lazy"
                 title="Campus Life Video 1"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
@@ -31,6 +32,7 @@ export function CampusLife() {
               <iframe
                 className="absolute inset-0 w-full h-full"
                 src="https://www.youtube.com/embed/AolT2p6u23U?rel=0&modestbranding=1"
+                loading="lazy"
                 title="Campus Life Video 2"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen

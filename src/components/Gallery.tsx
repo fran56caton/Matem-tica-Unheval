@@ -167,7 +167,7 @@ export function Gallery() {
                 if (position === 'right') nextSlide();
               }}
             >
-              <img src={slide.image} alt={slide.title} className="w-full h-full object-cover shadow-2xl" />
+              <img src={slide.image} alt={slide.title} loading="lazy" decoding="async" className="w-full h-full object-cover shadow-2xl" />
               
               <div 
                 className={cn(

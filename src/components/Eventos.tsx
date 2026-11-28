@@ -37,13 +37,13 @@ export function Eventos() {
         </div>
 
         <figure className="mb-16" id="pasacalle-aniversario">
-          <img className="block w-full aspect-[2/1] object-cover object-center"
-            src={`${museumMedia}aniversario-facultad.webp`}
-            alt="La delegación de Matemática y Física sostiene su estandarte durante el pasacalle"
+          <img className="block w-full aspect-[4/3] md:aspect-[2/1] object-cover object-[center_60%]"
+            src={`${museumMedia}desfile.webp`}
+            alt="Estudiantes de Matemática y Física posan con su estandarte en un desfile en Huánuco"
             loading="lazy" decoding="async" />
           <figcaption className="mt-4">
             <h3 className="text-3xl font-serif text-gray-900 mb-2">La carrera en el 65.º aniversario de la facultad</h3>
-            <p className="text-gray-600">La delegación de Matemática y Física llevó el estandarte de la escuela durante el pasacalle.</p>
+            <p className="text-gray-600">La Escuela de Matemática y Física participó en el pasacalle conmemorativo. En la foto, la delegación de la carrera en un desfile en Huánuco.</p>
           </figcaption>
         </figure>
 
@@ -54,6 +54,7 @@ export function Eventos() {
                 <img 
                   src={event.image} 
                   alt={event.title}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
