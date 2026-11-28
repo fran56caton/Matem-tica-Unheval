@@ -141,6 +141,10 @@
 .academic__profile-list li, .academic__competencies li { background: white; border: 1px solid var(--academic-rule); padding: clamp(15px, 2vw, 23px); }
 .academic__competencies + .academic__competencies { margin-top: 24px; }
 
+@media (min-width: 1000px) {
+  .academic__cycles { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+}
+
 @media (max-width: 900px) {
   .academic__document { grid-template-columns: auto minmax(0, 1fr); align-items: start; row-gap: 0; }
   .academic__document .academic__actions { grid-column: 2; }

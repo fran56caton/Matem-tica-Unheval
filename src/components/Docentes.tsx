@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { DirectorioModal } from './DirectorioModal';
 
 const teachers = [
@@ -131,13 +132,13 @@ export function Docentes() {
             </h2>
             
             <div className="pl-6 md:pl-10 border-l-8 border-[#66b3ff] py-4 relative">
-              <p className="text-2xl md:text-3xl text-blue-900 font-serif italic leading-relaxed mb-8">
-                "Nuestra misión es formar profesionales de excelencia, capaces de entender y transformar el mundo a través del rigor matemático y la innovación física, dejando una huella imborrable en nuestra sociedad."
-              </p>
               <div className="mt-8">
                 <p className="text-[#00205B] font-bold text-xl">Dr. Agustín Rufino Rojas Flores</p>
                 <p className="text-gray-600 font-medium mt-1 uppercase tracking-wide text-sm">Director de la Escuela Profesional de Matemática y Física</p>
               </div>
+              <Link to="/#nosotros" className="inline-flex min-h-11 items-center mt-3 text-sm font-bold text-[#00205B] underline underline-offset-4">
+                Consultar la misión y la visión
+              </Link>
             </div>
             
             <div className="mt-12 text-gray-600">

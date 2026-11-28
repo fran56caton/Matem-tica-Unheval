@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Target, Lightbulb, GraduationCap } from 'lucide-react';
 import { museumMedia } from './MuseumEntrance';
+import { curriculumPdf } from '../lib/academicDocuments';
 
 export function About() {
   const [activeTab, setActiveTab] = useState<'mission' | 'vision'>('mission');
@@ -22,15 +23,18 @@ export function About() {
                 Historia y Legado
               </span>
               <h2 className="text-4xl md:text-6xl font-serif font-medium text-[#00205B] mb-8 leading-tight">
-                Misión y Visión Institucional
+                Misión y visión
               </h2>
               
               <p className="text-gray-600 mb-10 text-lg leading-relaxed font-light border-l-4 border-[#990000] pl-6">
-                Descubre los principios fundamentales que guían nuestro compromiso con la excelencia académica y la formación de líderes en ciencia y tecnología. Forjamos el futuro a través de la educación.
+                Conoce la misión de la Escuela de Matemática y Física y la visión del sector educación que recoge su Diseño Curricular 2024.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 mb-8">
+              <div className="flex flex-col sm:flex-row gap-4 mb-8" role="group" aria-label="Consultar misión o visión">
                 <button 
+                  type="button"
+                  aria-pressed={activeTab === 'mission'}
+                  aria-controls="mision-vision-contenido"
                   onClick={() => setActiveTab('mission')}
                   className={`flex items-center justify-center gap-3 px-8 py-4 rounded-sm border-2 transition-all duration-300 font-bold uppercase tracking-wide text-sm ${
                     activeTab === 'mission' 
@@ -39,10 +43,13 @@ export function About() {
                   }`}
                 >
                   <Target className="w-5 h-5" />
-                  Nuestra Misión
+                  Misión de la Escuela
                 </button>
                 
                 <button 
+                  type="button"
+                  aria-pressed={activeTab === 'vision'}
+                  aria-controls="mision-vision-contenido"
                   onClick={() => setActiveTab('vision')}
                   className={`flex items-center justify-center gap-3 px-8 py-4 rounded-sm border-2 transition-all duration-300 font-bold uppercase tracking-wide text-sm ${
                     activeTab === 'vision' 
@@ -51,11 +58,11 @@ export function About() {
                   }`}
                 >
                   <Lightbulb className="w-5 h-5" />
-                  Nuestra Visión
+                  Visión del sector educación
                 </button>
               </div>
 
-              <div className="min-h-[160px]">
+              <div id="mision-vision-contenido" className="min-h-[160px]" aria-live="polite">
                 <AnimatePresence mode="wait">
                   {activeTab === 'mission' && (
                     <motion.div
@@ -67,8 +74,11 @@ export function About() {
                       className="p-8 bg-gray-50 border border-gray-200 rounded-sm shadow-inner"
                     >
                       <p className="text-gray-700 leading-relaxed text-lg">
-                        Nuestra misión es formar profesionales y científicos altamente competitivos en Matemáticas y Física, con un sólido compromiso ético y social. Buscamos liderar la investigación científica y tecnológica a nivel internacional, aportando soluciones innovadoras a los desafíos de la sociedad.
+                        Brindar formación profesional a los estudiantes de Matemática y Física con competencia, transparencia y responsabilidad social, y generar y compartir conocimientos en ciencia, tecnología y humanidades.
                       </p>
+                      <a href="https://webs.unheval.edu.pe/pagp?pag=336" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center mt-2 text-sm font-bold text-[#00205B] underline underline-offset-4">
+                        Leer la misión oficial de la Escuela
+                      </a>
                     </motion.div>
                   )}
                   {activeTab === 'vision' && (
@@ -81,8 +91,11 @@ export function About() {
                       className="p-8 bg-gray-50 border border-gray-200 rounded-sm shadow-inner"
                     >
                       <p className="text-gray-700 leading-relaxed text-lg">
-                        Visualizamos un futuro donde nuestras investigaciones sean el pilar del desarrollo tecnológico, siendo reconocidos mundialmente por nuestra excelencia académica, la calidad de nuestros egresados y nuestras contribuciones fundamentales a la ciencia universal.
+                        Que las personas en el Perú tengan acceso desde la primera infancia a una educación que desarrolle su potencial y sus talentos. La visión promueve que valoren su cultura, conozcan sus derechos y responsabilidades y participen con innovación, competitividad y compromiso en el desarrollo de sus comunidades y del país.
                       </p>
+                      <a href={curriculumPdf + '#page=37'} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center mt-2 text-sm font-bold text-[#00205B] underline underline-offset-4">
+                        Leer la visión en el Diseño Curricular 2024
+                      </a>
                     </motion.div>
                   )}
                 </AnimatePresence>

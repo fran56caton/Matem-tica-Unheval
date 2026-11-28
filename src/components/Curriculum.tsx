@@ -4,15 +4,23 @@ import { curriculumPdf } from '../lib/academicDocuments';
 import { curriculum2024 } from '../lib/curriculum2024';
 import { AcademicSection } from './AcademicSection';
 
+const requiredCourseTitles = new Map(
+  curriculum2024.flatMap(({ required }) => required.map(({ code, title }) => [code, title] as const)),
+);
+
 function CourseList({ courses }: { courses: (typeof curriculum2024)[number]['required'] }) {
   return (
     <ul className="academic__courses">
-      {courses.map(({ code, title, area, credits, prerequisite }) => (
+      {courses.map(({ code, title, area, credits, prerequisites }) => (
         <li key={code} className="academic__course">
           <span className="academic__code">{code}</span>
           <div>
             <h4>{title}</h4>
-            <p>{area}{prerequisite && <span> · Requisito {prerequisite}</span>}</p>
+            <p>
+              {area} · {prerequisites
+                ? 'Requisito ' + prerequisites.map((code) => `${code} · ${requiredCourseTitles.get(code)}`).join(' o ')
+                : 'Sin requisito'}
+            </p>
           </div>
           <span className="academic__credits">{credits} <span>créditos</span></span>
         </li>
@@ -29,7 +37,7 @@ export function Curriculum() {
   return (
     <AcademicSection
       title="Malla curricular"
-      description="Explora los ciclos I al V del Diseño Curricular 2024, con los créditos y requisitos de cada asignatura."
+      description="Explora los diez ciclos del Diseño Curricular 2024. El plan comprende 202 créditos e indica los requisitos y electivos de cada ciclo."
     >
       <div className="academic__cycles" role="group" aria-label="Seleccionar ciclo">
         {curriculum2024.map(({ label }, index) => (
