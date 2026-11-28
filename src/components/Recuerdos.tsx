@@ -2,17 +2,20 @@ import { ArrowUpRight, Play } from 'lucide-react';
 import { useState } from 'react';
 import { museumMedia, museumPath } from './MuseumEntrance';
 
-type DanceClip = {
+type MuseumClip = {
   id: string;
   title: string;
   description: string;
   poster: string;
 } & (
   | { source: 'archivo' }
-  | { source: 'facebook'; facebookId: string; year: number }
+  | { source: 'facebook'; url: string; year: number; eventDate?: string }
 );
 
-const clips: DanceClip[] = [
+const recentMedia = `${museumPath}recientes/`;
+const dateFormat = new Intl.DateTimeFormat('es-PE', { dateStyle: 'long', timeZone: 'UTC' });
+
+const clips: MuseumClip[] = [
   {
     id: 'danza-qeswachaka-2026-parte-1',
     title: 'Q’eswachaka Ruway · Primera parte',
@@ -40,7 +43,7 @@ const clips: DanceClip[] = [
     description: 'Presentación con la que Matemática y Física ganó el concurso de danzas en el 62.º aniversario institucional de la UNHEVAL.',
     poster: `${museumPath}recientes/danza-qeswachaka-2026-parte-1`,
     source: 'facebook',
-    facebookId: '1734852528012170',
+    url: 'https://www.facebook.com/reel/1734852528012170/',
     year: 2026,
   },
   {
@@ -49,8 +52,48 @@ const clips: DanceClip[] = [
     description: 'La danza con la que la carrera obtuvo el segundo puesto en el Concurso de Danzas de la UNHEVAL en 2025.',
     poster: `${museumMedia}comparsa-premiada-2025`,
     source: 'facebook',
-    facebookId: '892918886890965',
+    url: 'https://www.facebook.com/reel/892918886890965/',
     year: 2025,
+  },
+  {
+    id: 'fb-pillco-mozo-baileton',
+    title: "Pillco Mozo · Bailetón",
+    description: "Video del bailetón de Matemática y Física durante el encuentro en el cerro Pillco Mozo.",
+    poster: `${museumPath}recientes/fb-pillco-mozo-encuentro`,
+    source: 'facebook',
+    url: 'https://www.facebook.com/61586416705231/videos/pcb.122131640685213890/1870853267701941',
+    year: 2026,
+    eventDate: '2026-11-27',
+  },
+  {
+    id: 'fb-pillco-mozo-promocion-2029',
+    title: "Pillco Mozo · Promoción 2029",
+    description: "La promoción 2029 de Matemática y Física en el encuentro en Pillco Mozo.",
+    poster: `${museumPath}recientes/fb-pillco-mozo-encuentro`,
+    source: 'facebook',
+    url: 'https://www.facebook.com/reel/1803781217545755/',
+    year: 2026,
+    eventDate: '2026-11-27',
+  },
+  {
+    id: 'fb-pillco-mozo-promocion-2027',
+    title: "Pillco Mozo · Promoción 2027",
+    description: "Uno de los videos que la carrera publicó de la promoción 2027 durante la visita al cerro.",
+    poster: `${museumPath}recientes/fb-pillco-mozo-cima`,
+    source: 'facebook',
+    url: 'https://www.facebook.com/61586416705231/videos/pcb.122131638243213890/1194513642910564',
+    year: 2026,
+    eventDate: '2026-11-27',
+  },
+  {
+    id: 'fb-pillco-mozo-encuentro-video',
+    title: "Pillco Mozo · Encuentro entre carreras",
+    description: "Video de la jornada en la que participaron Matemática y Física y Biología, Química y Ciencia del Ambiente.",
+    poster: `${museumPath}recientes/fb-pillco-mozo-cima`,
+    source: 'facebook',
+    url: 'https://www.facebook.com/reel/3100747326933594/',
+    year: 2026,
+    eventDate: '2026-11-27',
   },
 ];
 
@@ -91,12 +134,27 @@ const photographs = [
     caption: 'Integrantes de la comunidad de la carrera posan en una plaza de Huánuco.',
     dimensions: [600, 450],
   },
+  { id: 'fb-pillco-mozo-encuentro', title: "Pillco Mozo · Retrato de grupo", caption: "Estudiantes y acompañantes posan sobre las rocas durante la jornada de la Facultad de Ciencias de la Educación.", dimensions: [680, 306], folder: recentMedia },
+  { id: 'fb-pillco-mozo-cima', title: "Pillco Mozo · En la cima", caption: "Un grupo celebra su llegada a la cima mientras la neblina cubre el valle.", dimensions: [680, 306], folder: recentMedia },
+  { id: 'fb-qeswachaka-previa', title: "Q’eswachaka · Antes del concurso", caption: "El elenco se reúne con sus trajes y accesorios antes de salir al concurso de danzas.", dimensions: [680, 306], folder: recentMedia },
+  { id: 'fb-qeswachaka-celebracion', title: "Q’eswachaka · Celebración del primer puesto", caption: "La delegación de Matemática y Física celebra el triunfo de Q’eswachaka en el concurso de danzas 2026.", dimensions: [680, 306], folder: recentMedia },
+  { id: 'fb-qeswachaka-elenco-en-la-plaza', title: "Q’eswachaka · El elenco en la plaza", caption: "La comparsa se reúne en la plaza antes de la presentación.", dimensions: [680, 306], folder: recentMedia },
+  { id: 'fb-qeswachaka-premio-del-elenco', title: "Q’eswachaka · El elenco con el premio", caption: "Integrantes de la delegación muestran el reconocimiento de primer puesto en el festival de danzas.", dimensions: [680, 306], folder: recentMedia },
+  { id: 'fb-qeswachaka-trofeo', title: "Q’eswachaka · El trofeo del concurso", caption: "Un grupo posa junto al trofeo y el cartel del primer puesto durante la celebración.", dimensions: [680, 306], folder: recentMedia },
+  { id: 'fb-pillco-mozo-huanuco-amanecer', title: "Pillco Mozo · Huánuco al amanecer", caption: "Las luces de la ciudad todavía se veían desde la ladera al inicio del recorrido.", dimensions: [680, 306], folder: recentMedia },
+  { id: 'fb-pillco-mozo-inicio-de-la-ruta', title: "Pillco Mozo · Inicio de la caminata", caption: "La delegación se reúne en el camino mientras amanece sobre Huánuco.", dimensions: [680, 306], folder: recentMedia },
+  { id: 'fb-pillco-mozo-sendero', title: "Pillco Mozo · Por el sendero", caption: "Una toma vertical muestra la fila de caminantes en la ladera.", dimensions: [306, 680], folder: recentMedia },
+  { id: 'fb-pillco-mozo-valle-en-el-ascenso', title: "Pillco Mozo · El valle durante el ascenso", caption: "Desde la ladera se ven los barrios de Huánuco y las montañas que rodean el valle.", dimensions: [680, 306], folder: recentMedia },
+  { id: 'fb-pillco-mozo-subida-en-grupo', title: "Pillco Mozo · Subida en grupo", caption: "Los participantes siguen la ruta por una ladera cubierta de neblina.", dimensions: [680, 306], folder: recentMedia },
+  { id: 'fb-pillco-mozo-entre-las-rocas', title: "Pillco Mozo · Entre las rocas", caption: "Una pausa para la foto en un tramo rocoso de la caminata.", dimensions: [306, 680], folder: recentMedia },
+  { id: 'fb-pillco-mozo-delegacion-valle', title: "Pillco Mozo · La delegación frente al valle", caption: "Otro grupo de delegados posa en la cima, con Huánuco al fondo.", dimensions: [680, 306], folder: recentMedia },
+  { id: 'fb-pillco-mozo-delegacion-ingles', title: "Pillco Mozo · Delegación de Inglés", caption: "Retrato de integrantes de la carrera de Inglés, una de las delegaciones que participó en el encuentro.", dimensions: [306, 680], folder: recentMedia },
 ];
 
 export function Recuerdos() {
   const [selected, setSelected] = useState(0);
   const clip = clips[selected];
-  const facebookUrl = clip.source === 'facebook' ? `https://www.facebook.com/reel/${clip.facebookId}/` : null;
+  const facebookUrl = clip.source === 'facebook' ? clip.url : null;
 
   return (
     <section className="school-memories" id="recuerdos" aria-labelledby="recuerdos-title">
@@ -123,14 +181,14 @@ export function Recuerdos() {
             )}
             <figcaption aria-live="polite">
               {clip.source === 'facebook'
-                ? <time dateTime={String(clip.year)}>{clip.year} · Facebook de la carrera</time>
+                ? <time dateTime={clip.eventDate ?? String(clip.year)}>{clip.eventDate ? dateFormat.format(new Date(clip.eventDate)) : clip.year} · Facebook de la carrera</time>
                 : <time dateTime="2026-11-25">25 de noviembre de 2026 · Archivo del museo</time>}
               <h3>{clip.title}</h3>
               <p>{clip.description}</p>
               {facebookUrl && <a className="school-memories__source" href={facebookUrl} target="_blank" rel="noopener noreferrer">Ver publicación original <ArrowUpRight size={15} aria-hidden="true" /></a>}
             </figcaption>
           </figure>
-          <div className="school-memories__playlist" role="group" aria-label="Elegir video de danza">
+          <div className="school-memories__playlist" role="group" aria-label="Elegir video de la carrera">
             {clips.map(({ id, title, poster, source }, index) => (
               <button key={id} type="button" aria-pressed={selected === index} aria-controls="recuerdos-reproductor" onClick={() => setSelected(index)}>
                 <img src={`${poster}-mini.webp`} alt="" loading="lazy" width="96" height="64" />
@@ -140,12 +198,12 @@ export function Recuerdos() {
             ))}
           </div>
         </div>
-        <h3 className="school-memories__photo-title">Fotografías de la carrera</h3>
-        <div className="school-memories__photos">
-          {photographs.map(({ id, title, caption, dimensions: [width, height] }) => (
+        <h3 className="school-memories__photo-title" id="fotografias">Fotografías de la carrera</h3>
+        <div className="school-memories__photos" role="group" aria-labelledby="fotografias">
+          {photographs.map(({ id, title, caption, folder = museumMedia, dimensions: [width, height] }) => (
             <figure key={id}>
               <a href={`${museumPath}#pieza=${id}`} aria-label={`Abrir foto: ${title}`}>
-                <img src={`${museumMedia}${id}-mini.webp`} alt="" width={width} height={height} loading="lazy" decoding="async" />
+                <img src={`${folder}${id}-mini.webp`} alt="" width={width} height={height} loading="lazy" decoding="async" />
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>
               <figcaption><strong>{title}</strong><p>{caption}</p></figcaption>

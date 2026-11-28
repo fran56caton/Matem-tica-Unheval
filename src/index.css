@@ -192,7 +192,7 @@
 .intranet__status:empty { margin: 0; }
 .intranet :focus-visible { outline: 2px solid #205a8d; outline-offset: 3px; }
 
-#recuerdos, #pasacalle-aniversario { scroll-margin-top: 140px; }
+#recuerdos, #fotografias, #pasacalle-aniversario { scroll-margin-top: 140px; }
 .school-memories {
   padding: clamp(52px, 8vw, 104px) clamp(24px, 6vw, 90px);
   background: var(--school-navy);
@@ -251,33 +251,6 @@
 .school-memories__photos p { font-size: .88rem; margin-top: 4px; }
 .school-memories :focus-visible { outline: 2px solid var(--school-gold); outline-offset: 3px; }
 
-.museum-recent { scroll-margin-top: 125px; }
-.museum-recent .school-memories__heading p { margin-top: 12px; color: #ced9dc; }
-.museum-recent__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(18px, 3vw, 36px); }
-.museum-recent__story { min-width: 0; background: #182a38; border: 1px solid #50616d; }
-.museum-recent__cover { display: block; }
-.museum-recent__cover img { display: block; width: 100%; aspect-ratio: 680 / 306; height: auto; }
-.museum-recent__content { padding: clamp(16px, 3vw, 28px); }
-.museum-recent__content time { color: var(--school-gold); font-size: .83rem; }
-.museum-recent__content h3 { margin: 8px 0; font: 400 clamp(2rem, 4vw, 3.1rem)/1 var(--school-serif); }
-.museum-recent__content p { max-width: 54ch; color: #ced9dc; line-height: 1.55; }
-.museum-recent__photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
-.museum-recent__photos a { display: grid; gap: 5px; min-height: 44px; font-size: .8rem; line-height: 1.35; }
-.museum-recent__photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; }
-.museum-recent__videos { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; padding-top: 8px; border-top: 1px solid #50616d; }
-.museum-recent__videos a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: .88rem; }
-.museum-recent__content li svg { flex-shrink: 0; color: var(--school-gold); }
-.museum-recent__content li a:hover { text-decoration: underline; text-underline-offset: .22em; }
-
-@media (max-width: 760px) {
-  .museum-recent { scroll-margin-top: 78px; }
-  .museum-recent__grid { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 425px) {
-  .museum-recent__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 .school-promotions {
   background: #fbf8f0;
   color: var(--school-navy);
@@ -332,7 +305,7 @@
   .museum-entrance__cover { grid-column: 1; min-height: 0; aspect-ratio: 1.6; }
   .museum-entrance__content { grid-row: 2; }
   #portada, #coleccion-historica, #admision, #nosotros, #recursos { scroll-margin-top: 78px; }
-  #recuerdos, #pasacalle-aniversario { scroll-margin-top: 78px; }
+  #recuerdos, #fotografias, #pasacalle-aniversario { scroll-margin-top: 78px; }
   .school-memories__screen { grid-template-columns: minmax(0, 1fr); }
   .school-memories__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
