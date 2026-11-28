@@ -91,22 +91,25 @@ export function About() {
           </div>
           
           <div className="w-full lg:w-1/2 relative mt-12 lg:mt-0">
-            <motion.div
+            <motion.figure
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="relative z-10 w-full aspect-[4/3] rounded-sm overflow-hidden bg-gray-100 shadow-2xl group"
+              className="relative z-10 w-full overflow-hidden rounded-sm bg-[#101d29] shadow-2xl"
             >
-              <img 
-                src={`${museumMedia}clase-de-matematica-y-fisica.webp`}
-                alt="Estudiantes y docente en una clase de Matemática y Física de la UNHEVAL"
+              <img
+                src={`${museumMedia}encuentro-de-docentes.webp`}
+                srcSet={`${museumMedia}encuentro-de-docentes-mini.webp 600w, ${museumMedia}encuentro-de-docentes.webp 1920w`}
+                sizes="(min-width: 1024px) 46vw, 92vw"
+                width="1920"
+                height="700"
+                alt="Docentes de Matemática y Física de la UNHEVAL reunidos alrededor de una mesa"
                 loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                decoding="async"
+                className="block h-auto w-full"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#00205B]/80 via-transparent to-transparent opacity-80" />
-              
-              <div className="absolute bottom-0 left-0 right-0 p-8 flex justify-between items-end">
+              <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4 sm:px-8">
                 <div>
                   <h4 className="text-white font-serif font-bold text-3xl mb-2">Fundación</h4>
                   <p className="text-gray-200 text-sm tracking-widest uppercase">Más de 50 años de excelencia</p>
@@ -114,8 +117,8 @@ export function About() {
                 <div className="text-5xl font-bold text-[#ffcc00] font-serif">
                   1970
                 </div>
-              </div>
-            </motion.div>
+              </figcaption>
+            </motion.figure>
 
             {/* Decorative elements behind the image */}
             <div className="absolute -top-6 -right-6 w-3/4 h-3/4 border-4 border-[#00205B]/10 z-0 hidden lg:block rounded-sm" />
@@ -126,7 +129,7 @@ export function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="absolute -bottom-10 right-4 lg:-right-10 bg-white p-6 shadow-xl rounded-sm border-l-4 border-[#990000] z-20 max-w-[250px]"
+              className="relative z-20 mt-4 ml-auto max-w-[250px] rounded-sm border-l-4 border-[#990000] bg-white p-6 shadow-xl"
             >
               <div className="flex items-center gap-4 mb-3">
                 <div className="bg-[#00205B] text-white p-3 rounded-full">
