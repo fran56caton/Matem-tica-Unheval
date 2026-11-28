@@ -23,14 +23,15 @@
   background: var(--school-navy) url("/portada-matematica-y-fisica.webp") center / cover no-repeat;
 }
 .school-hero__video,
+.school-hero__poster,
 .school-hero::before {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.school-hero__video { z-index: -2; object-fit: cover; object-position: center; visibility: hidden; pointer-events: none; }
-.school-hero__video[data-ready="true"] { visibility: visible; }
+.school-hero__video { z-index: -3; object-fit: cover; object-position: center; pointer-events: none; }
+.school-hero__poster { z-index: -2; background: url("/portada-matematica-y-fisica.webp") center / cover no-repeat; pointer-events: none; }
 .school-hero::before {
   content: "";
   z-index: -1;
