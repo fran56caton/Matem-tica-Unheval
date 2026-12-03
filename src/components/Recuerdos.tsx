@@ -155,6 +155,7 @@ const photographs = [
 export function Recuerdos() {
   const [selected, setSelected] = useState(0);
   const [panelPhotos, setPanelPhotos] = useState<MuseumPhoto[]>([]);
+  const panelIds = new Set(panelPhotos.map(({ id }) => id));
   const clip = clips[selected];
   const facebookUrl = clip.source === 'facebook' ? clip.url : null;
 
@@ -220,7 +221,7 @@ export function Recuerdos() {
               <figcaption><strong>{title}</strong><p>{description}</p></figcaption>
             </figure>
           ))}
-          {photographs.map(({ id, title, caption, folder = museumMedia, dimensions: [width, height] }) => (
+          {photographs.filter(({ id }) => !panelIds.has(id)).map(({ id, title, caption, folder = museumMedia, dimensions: [width, height] }) => (
             <figure key={id}>
               <a href={`${museumPath}#pieza=${id}`} aria-label={`Abrir foto: ${title}`}>
                 <img src={`${folder}${id}-mini.webp`} alt="" width={width} height={height} loading="lazy" decoding="async" />

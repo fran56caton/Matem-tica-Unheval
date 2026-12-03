@@ -42,7 +42,7 @@ Abre [localhost:3000](http://localhost:3000). Para comprobar los tipos y generar
 | Museo y recorrido | [JavaScript del entorno 3D](museo-src/scene.js) y [galería pública](public/museo/recorrido/) con fotos, videos y fichas. |
 | Motor del péndulo | [C++](native/pendulum.cpp) compilado a WebAssembly con [Python y Zig](scripts/build_pendulum.py). |
 | Experimentos | [Esquema SQL](src/lab/experiments.sql) y SQLite mediante `sql.js`. Los datos se guardan en IndexedDB en el navegador. |
-| Backend externo | El panel de gestión utiliza la [API de GitHub](src/lib/museumPublisher.ts) para publicar imágenes y fichas en un commit. |
+| Publicación de fotos | La [función de Vercel](api/museum-admin.ts) autoriza al editor y utiliza la [API de GitHub](server/museumGithub.ts) para publicar imágenes y fichas en un commit. |
 | Publicación | Vite genera los archivos estáticos. Vercel aloja el sitio y despliega los cambios de `main`. |
 
 ## Mantener el proyecto
@@ -52,7 +52,9 @@ Abre [localhost:3000](http://localhost:3000). Para comprobar los tipos y generar
 
 El material público está en [`public/museo/recorrido/`](public/museo/recorrido/). `media/` contiene recursos del museo, `recientes/` las incorporaciones recientes y `aportes/` el material importado al archivo.
 
-El [panel de gestión](https://matem-tica-unheval.vercel.app/museo/gestion) carga fotos por lotes y edita fichas publicadas. Usa un token de GitHub de permisos detallados para este repositorio con **Contents: Read and write**. El panel lo mantiene en memoria durante la sesión y publica en `main` las imágenes WebP, sus miniaturas y [el catálogo del panel](public/museo/recorrido/panel-aportes.js) en un solo commit.
+El [panel de gestión](https://matem-tica-unheval.vercel.app/museo/gestion) permite a `fran56caton` iniciar sesión con GitHub, publicar fotos por lotes y editar fichas del archivo. Publica las imágenes WebP, sus miniaturas y [el catálogo del panel](public/museo/recorrido/panel-aportes.js) en un solo commit. Vercel incorpora el commit al museo público con el siguiente despliegue.
+
+El acceso se configura con una aplicación privada de GitHub instalada únicamente en este repositorio, con **Contents: Read and write** y la URL de retorno `https://matem-tica-unheval.vercel.app/api/museum-admin`. Vercel usa `MUSEUM_GITHUB_CLIENT_ID`, `MUSEUM_GITHUB_CLIENT_SECRET` y `MUSEUM_SESSION_KEY`. La clave de sesión debe contener 32 bytes aleatorios codificados en Base64 URL. Las credenciales se administran como variables sensibles en Vercel.
 
 Para incorporar una foto desde el código, agrega su versión WebP y su miniatura y registra en [`aportes.js`](public/museo/recorrido/aportes.js) un identificador único, la colección, el título, la descripción, la fecha y la fuente.
 

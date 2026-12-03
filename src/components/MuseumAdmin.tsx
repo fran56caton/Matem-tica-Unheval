@@ -1,12 +1,17 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, ArrowUpRight, ImagePlus, LogOut, X } from 'lucide-react';
 import { photoCollections, type MuseumPhoto, type PhotoDetails } from '../lib/museumPhotoData';
-import { checkMuseumAccess, getManagedPhotos, prepareMuseumPhoto, publishMuseumPhotos, type PreparedPhoto } from '../lib/museumPublisher';
+import { endMuseumSession, getMuseumSession, MuseumAccessError, museumSignIn, prepareMuseumPhoto, publishMuseumPhotos, type PreparedPhoto } from '../lib/museumPublisher';
 import './MuseumAdmin.css';
 
 const archivePath = '/museo/recorrido/';
-const tokenSetup = 'https://github.com/settings/personal-access-tokens/new?name=Museo%20UNHEVAL&target_name=fran56caton&contents=write';
 const maxBatch = 8;
+const accessMessages: Record<string, string> = {
+  'sin-permiso': 'La cuenta seleccionada no está autorizada para administrar el museo.',
+  instalacion: 'La aplicación de GitHub necesita estar instalada en el repositorio del museo.',
+  cancelado: 'No se completó el inicio de sesión. Prueba de nuevo.',
+  error: 'GitHub no pudo completar el inicio de sesión. Prueba de nuevo.',
+};
 
 type Draft = {
   id: string;
@@ -28,48 +33,58 @@ function errorText(error: unknown) {
 }
 
 export function MuseumAdmin() {
-  const tokenInput = useRef<HTMLInputElement>(null);
   const uploadInput = useRef<HTMLInputElement>(null);
   const editor = useRef<HTMLElement>(null);
-  const session = useRef('');
   const [user, setUser] = useState('');
+  const [checking, setChecking] = useState(true);
+  const [configured, setConfigured] = useState(true);
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [photos, setPhotos] = useState<MuseumPhoto[]>([]);
+  const [search, setSearch] = useState('');
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
   const [alert, setAlert] = useState('');
   const [commit, setCommit] = useState('');
+  const [updatedIds, setUpdatedIds] = useState<string[]>([]);
   const editing = Boolean(drafts[0]?.existingId);
+  const searchTerm = search.trim().toLocaleLowerCase('es');
+  const visiblePhotos = photos.filter(photo => `${photo.title} ${photo.collection} ${photo.eventDate} ${photo.year ?? ''}`
+    .toLocaleLowerCase('es').includes(searchTerm));
 
-  async function connect(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (busy) return;
-    const input = tokenInput.current;
-    const token = input?.value.trim() ?? '';
-    if (input) input.value = '';
-    setAlert('');
+  useEffect(() => {
+    let active = true;
+    const url = new URL(location.href);
+    const outcome = url.searchParams.get('acceso');
+    if (outcome) {
+      setAlert(accessMessages[outcome] ?? accessMessages.error);
+      url.searchParams.delete('acceso');
+      history.replaceState(history.state, '', url);
+    }
+    getMuseumSession().then(
+      ({ user, photos }) => { if (active) { setUser(user); setPhotos(photos); } },
+      (error) => {
+        if (!active) return;
+        if (error instanceof MuseumAccessError && error.status === 503) setConfigured(false);
+        if (!(error instanceof MuseumAccessError) || error.status !== 401) setAlert(errorText(error));
+      },
+    ).finally(() => { if (active) setChecking(false); });
+    return () => { active = false; };
+  }, []);
+
+  async function disconnect() {
     setBusy(true);
     try {
-      const actor = await checkMuseumAccess(token);
-      const items = await getManagedPhotos(token);
-      session.current = token;
-      setPhotos(items);
-      setUser(actor);
-    } catch (error) {
-      setAlert(errorText(error));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  function disconnect() {
-    session.current = '';
-    setUser('');
-    setDrafts([]);
-    setPhotos([]);
-    setNotice('');
-    setAlert('');
-    setCommit('');
+      await endMuseumSession();
+      setUser('');
+      setDrafts([]);
+      setPhotos([]);
+      setSearch('');
+      setNotice('');
+      setAlert('');
+      setCommit('');
+      setUpdatedIds([]);
+    } catch (error) { setAlert(errorText(error)); }
+    finally { setBusy(false); }
   }
 
   async function addFiles(fileList: FileList | null) {
@@ -120,6 +135,7 @@ export function MuseumAdmin() {
     setNotice('');
     setAlert('');
     setCommit('');
+    setUpdatedIds([]);
     setDrafts([{ id: photo.id, existingId: photo.id, details: photo, preview: archivePath + photo.thumb }]);
     editor.current?.scrollIntoView({ block: 'start' });
   }
@@ -131,14 +147,17 @@ export function MuseumAdmin() {
     setAlert('');
     setNotice('');
     setCommit('');
+    setUpdatedIds([]);
     try {
-      const result = await publishMuseumPhotos(session.current, drafts);
+      const result = await publishMuseumPhotos(drafts);
       setPhotos(result.photos);
       setDrafts([]);
       setCommit(result.commit);
+      setUpdatedIds(result.updatedIds);
       setNotice(editing ? 'Ficha actualizada en GitHub. Vercel actualizará el museo.'
         : `Fotos enviadas a GitHub: ${drafts.length}. Vercel actualizará el museo.`);
     } catch (error) {
+      if (error instanceof MuseumAccessError && error.status === 401) setUser('');
       setAlert(errorText(error));
     } finally {
       setBusy(false);
@@ -155,20 +174,18 @@ export function MuseumAdmin() {
         <h1>Gestión de fotos del museo</h1>
         {!user ? (
           <section className="museum-admin__access" aria-labelledby="museum-admin-access">
-            <h2 id="museum-admin-access">Acceso de edición</h2>
-            <p>Usa un token de GitHub limitado al repositorio Matem-tica-Unheval, con el permiso Contents de lectura y escritura.</p>
-            <a href={tokenSetup} rel="noreferrer" target="_blank">Crear token en GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
-            <form onSubmit={connect} className="museum-admin__login">
-              <label htmlFor="museum-editor-token">Token de GitHub</label>
-              <input id="museum-editor-token" ref={tokenInput} type="password" autoComplete="off" autoCapitalize="none"
-                spellCheck={false} required disabled={busy} />
-              <button type="submit" className="museum-admin__primary" disabled={busy}>{busy ? 'Verificando…' : 'Entrar al panel'}</button>
-            </form>
+            <h2 id="museum-admin-access">Acceso del administrador</h2>
+            <p>Usa la cuenta de GitHub autorizada para editar fichas y publicar fotografías.</p>
+            {checking ? <p role="status">Comprobando la sesión…</p> : configured && (
+              <a className="museum-admin__primary museum-admin__sign-in" href={museumSignIn}>
+                Iniciar sesión con GitHub <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            )}
             {alert && <p role="alert" className="museum-admin__alert">{alert}</p>}
           </section>
         ) : (
           <>
-            <p className="museum-admin__account">Sesión de GitHub · <strong>{user}</strong></p>
+            <p className="museum-admin__account">Administrador · <strong>{user}</strong></p>
             <section ref={editor} aria-labelledby="museum-admin-editor">
               <div className="museum-admin__editor-head">
                 <div>
@@ -200,9 +217,11 @@ export function MuseumAdmin() {
                             <select aria-labelledby={`coleccion-${draft.id}`} required value={draft.details.collection}
                             onChange={(event) => changeDetails(draft.id, { collection: event.currentTarget.value })}>
                             <option value="">Elige una colección</option>
+                            {draft.details.collection && !photoCollections.some(([name]) => name === draft.details.collection) &&
+                              <option>{draft.details.collection}</option>}
                             {photoCollections.map(([collection]) => <option key={collection}>{collection}</option>)}
                           </select></label>
-                          <label>Fecha de la actividad <input type="date" min="1900-01-01" max="9999-12-31" required value={draft.details.eventDate}
+                          <label>Fecha de la actividad <input type="date" min="1900-01-01" max="9999-12-31" required={!draft.existingId} value={draft.details.eventDate}
                             onChange={(event) => changeDetails(draft.id, { eventDate: event.currentTarget.value })} /></label>
                           <label className="museum-admin__full">Descripción <textarea rows={2} maxLength={350} value={draft.details.description}
                             onChange={(event) => changeDetails(draft.id, { description: event.currentTarget.value })} /></label>
@@ -227,20 +246,28 @@ export function MuseumAdmin() {
               {commit && <a className="museum-admin__commit" href={`https://github.com/fran56caton/Matem-tica-Unheval/commit/${commit}`} target="_blank" rel="noreferrer">
                 Ver publicación en GitHub <ArrowUpRight size={16} aria-hidden="true" />
               </a>}
+              {updatedIds.length > 0 && <a className="museum-admin__commit" href={`${archivePath}#pieza=${updatedIds[0]}`}>
+                Abrir la primera ficha en el museo <ArrowUpRight size={16} aria-hidden="true" />
+              </a>}
             </section>
             <section className="museum-admin__catalog" aria-labelledby="museum-admin-published">
-              <h2 id="museum-admin-published">Fotos publicadas desde el panel</h2>
-              {photos.length ? (
+              <h2 id="museum-admin-published">Fotos del museo</h2>
+              <label className="museum-admin__search">Buscar por título, colección o año
+                <input type="search" value={search} onChange={event => setSearch(event.currentTarget.value)} />
+              </label>
+              {visiblePhotos.length ? (
                 <ul>
-                  {photos.map((photo) => (
+                  {visiblePhotos.map((photo) => (
                     <li key={photo.id}>
-                      <div><strong>{photo.title}</strong><p>{photo.collection} · <time dateTime={photo.eventDate}>{photo.eventDate}</time></p></div>
+                      <img src={archivePath + photo.thumb} alt="" width="92" height="64" loading="lazy" decoding="async" />
+                      <div><a href={`${archivePath}#pieza=${photo.id}`}>{photo.title}</a><p>{photo.collection}
+                        {photo.eventDate ? <> · <time dateTime={photo.eventDate}>{photo.eventDate}</time></> : photo.year ? ` · ${photo.year}` : ''}</p></div>
                       <button type="button" className="museum-admin__button" disabled={busy || Boolean(drafts.length)}
                         aria-label={`Editar ${photo.title}`} onClick={() => edit(photo)}>Editar ficha</button>
                     </li>
                   ))}
                 </ul>
-              ) : <p>Las fotos que publiques desde aquí aparecerán en esta lista.</p>}
+              ) : <p>{searchTerm ? 'No se encontraron fotos con esa búsqueda.' : 'Las fotos publicadas aparecerán en esta lista.'}</p>}
             </section>
           </>
         )}

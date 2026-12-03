@@ -16,8 +16,7 @@ body { margin: 0; }
 .museum-admin h2 { margin: 0 0 12px; font-size: clamp(2.2rem, 5vw, 3.4rem); }
 .museum-admin p { margin: 0; color: #c6d2da; line-height: 1.55; }
 .museum-admin__access { max-width: 550px; padding: clamp(18px, 4vw, 34px); border: 1px solid #586c7c; background: #172935; }
-.museum-admin__login { display: grid; gap: 8px; margin-top: 12px; }
-.museum-admin__login button { justify-self: start; }
+.museum-admin__sign-in { margin-top: 16px; text-decoration: none; }
 .museum-admin label { display: grid; gap: 6px; font-size: .88rem; font-weight: 700; min-width: 0; }
 .museum-admin :is(input, textarea, select) {
   width: 100%;
@@ -62,12 +61,27 @@ body { margin: 0; }
 .museum-admin__fields button { justify-self: start; }
 .museum-admin__full { grid-column: 1 / -1; }
 .museum-admin__catalog { margin-top: clamp(40px, 7vw, 78px); }
+.museum-admin__search { max-width: 30rem; margin-block: 12px 18px; }
 .museum-admin__catalog ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #586c7c; }
-.museum-admin__catalog li { padding-block: 10px; border-bottom: 1px solid #586c7c; overflow-wrap: anywhere; }
+.museum-admin__catalog li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  align-items: center;
+  padding-block: 10px;
+  border-bottom: 1px solid #586c7c;
+  overflow-wrap: anywhere;
+}
+.museum-admin__catalog li img { width: 92px; height: 64px; object-fit: cover; }
+.museum-admin__catalog li a { font-weight: 800; }
+.museum-admin__commit + .museum-admin__commit { margin-inline-start: 14px; }
 .museum-admin .museum-admin__alert, .museum-admin .museum-admin__notice { margin-top: 15px; color: var(--school-gold); overflow-wrap: anywhere; }
 
 @media (max-width: 620px) {
   .museum-admin__draft-body { grid-template-columns: minmax(0, 1fr); }
+  .museum-admin__catalog li { grid-template-columns: 75px minmax(0, 1fr); gap: 6px 10px; }
+  .museum-admin__catalog li img { width: 75px; height: 54px; }
+  .museum-admin__catalog li button { grid-column: 2; justify-self: start; }
+  .museum-admin__commit + .museum-admin__commit { margin-inline-start: 0; display: flex; }
 }
 @media (max-width: 410px) {
   .museum-admin__fields { grid-template-columns: minmax(0, 1fr); }

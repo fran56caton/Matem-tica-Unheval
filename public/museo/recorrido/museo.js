@@ -1,9 +1,12 @@
 'use strict';
 
 const { rooms, pieces: originalPieces, pending } = window.MUSEUM;
-const contributions = [...(window.MUSEUM_PANEL_APORTES ?? []), ...(window.MUSEUM_APORTES ?? [])];
+const panelPhotos = window.MUSEUM_PANEL_APORTES ?? [];
+const panelIds = new Set(panelPhotos.map(piece => piece.id));
+const contributions = [...panelPhotos, ...(window.MUSEUM_APORTES ?? []).filter(piece => !panelIds.has(piece.id))];
 const illustratedCollections = new Set(contributions.map(piece => piece.collection));
-const pieces = [...contributions, ...originalPieces.filter(piece => !piece.reference || !illustratedCollections.has(piece.collection))];
+const pieces = [...contributions, ...originalPieces.filter(piece => !panelIds.has(piece.id) &&
+  (!piece.reference || !illustratedCollections.has(piece.collection)))];
 const referenceReplacements = new Map(originalPieces
   .filter(piece => piece.reference && illustratedCollections.has(piece.collection))
   .map(piece => [piece.id, contributions.find(item => item.collection === piece.collection)]));
@@ -19,7 +22,11 @@ promotionPieces.sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
 const campusPieces = byRoomPieces.get('universidad');
 const ceremony = campusPieces.findIndex(piece => piece.id === 'docentes-premiacion');
 const team = campusPieces.findIndex(piece => piece.id === 'docentes-equipo');
-campusPieces.splice(team + 1, 0, ...campusPieces.splice(ceremony, 1));
+if (team >= 0 && ceremony >= 0) {
+  const [photo] = campusPieces.splice(ceremony, 1);
+  const teamIndex = campusPieces.findIndex(piece => piece.id === 'docentes-equipo');
+  campusPieces.splice(teamIndex + 1, 0, photo);
+}
 const reducedPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const easeOut = 'cubic-bezier(.23,1,.32,1)';
 const easeInOut = 'cubic-bezier(.77,0,.175,1)';
