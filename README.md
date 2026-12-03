@@ -1,8 +1,8 @@
 # Matemática y Física · UNHEVAL
 
-Portal web para la Escuela Profesional de Matemática y Física de la Universidad Nacional Hermilio Valdizán, en Huánuco. Reúne la información académica de la carrera, su memoria en un museo digital y un laboratorio virtual para experimentar con el movimiento de un péndulo.
+Portal web para la Escuela Profesional de Matemática y Física de la Universidad Nacional Hermilio Valdizán, en Huánuco. Reúne la información académica de la carrera, su memoria en un museo digital y un laboratorio virtual con diez prácticas y un péndulo interactivo.
 
-**[Visitar el portal](https://matem-tica-unheval.vercel.app/)** · [Explorar el museo](https://matem-tica-unheval.vercel.app/museo/recorrido/) · [Probar el péndulo](https://matem-tica-unheval.vercel.app/laboratorios#pendulo) · [Explorar la arquitectura](https://matem-tica-unheval.vercel.app/arquitectura/)
+**[Visitar el portal](https://matem-tica-unheval.vercel.app/)** · [Explorar el museo](https://matem-tica-unheval.vercel.app/museo/recorrido/) · [Abrir el laboratorio virtual](https://matem-tica-unheval.vercel.app/simuladores/) · [Explorar la arquitectura](https://matem-tica-unheval.vercel.app/arquitectura/)
 
 [![Portada del portal de Matemática y Física de la UNHEVAL](docs/previews/portal.webp)](https://matem-tica-unheval.vercel.app/)
 
@@ -14,6 +14,12 @@ Portal web para la Escuela Profesional de Matemática y Física de la Universida
 | Recorre las salas o busca fotos y videos de promociones, danzas, desfiles y actividades universitarias en [el archivo](https://matem-tica-unheval.vercel.app/museo/recorrido/#archivo). | Cambia las condiciones de la prueba, observa la oscilación y guarda experimentos para repetirlos en el mismo navegador. |
 
 El portal también reúne la [malla curricular](https://matem-tica-unheval.vercel.app/malla-curricular), los [perfiles y objetivos académicos](https://matem-tica-unheval.vercel.app/perfil-objetivos) y los [documentos oficiales](https://matem-tica-unheval.vercel.app/documentos) de la carrera.
+
+## Laboratorio virtual
+
+Las prácticas abarcan trayectorias, osciladores, órbitas, colisiones, circuitos RC, interferencia, lentes, difusión térmica, integración y probabilidad. Cada una incluye parámetros, escenarios, gráficas, exportación CSV y un ejercicio guiado. La API de PHP valida la predicción contra una referencia independiente y genera un informe Markdown con el desarrollo, el error y las observaciones del estudiante.
+
+**[Explorar las diez prácticas](https://matem-tica-unheval.vercel.app/simuladores/)** · [Probar el péndulo](https://matem-tica-unheval.vercel.app/laboratorios#pendulo)
 
 ## Arquitectura interactiva
 
@@ -40,10 +46,13 @@ Abre [localhost:3000](http://localhost:3000). Para comprobar los tipos y generar
 | --- | --- |
 | Portal académico | React, TypeScript, Vite y CSS. Las rutas se definen en [src/App.tsx](src/App.tsx). |
 | Museo y recorrido | [JavaScript del entorno 3D](museo-src/scene.js) y [galería pública](public/museo/recorrido/) con fotos, videos y fichas. |
+| Laboratorio virtual | [Next.js App Router y React](apps/simulators/) generan la galería y cada práctica en TypeScript. |
+| Motores de simulación | [C++20 y WebAssembly](native/laboratory/) ejecutan los modelos y entregan mediciones al navegador. |
+| Evaluación e informes | [API de PHP](api/lab-report.php) con [validación, fórmulas e informes](server/laboratory/). La evaluación no requiere cuentas ni guarda las entregas. |
 | Motor del péndulo | [C++](native/pendulum.cpp) compilado a WebAssembly con [Python y Zig](scripts/build_pendulum.py). |
 | Experimentos | [Esquema SQL](src/lab/experiments.sql) y SQLite mediante `sql.js`. Los datos se guardan en IndexedDB en el navegador. |
 | Publicación de fotos | La [función de Vercel](api/museum-admin.ts) autoriza al editor y utiliza la [API de GitHub](server/museumGithub.ts) para publicar imágenes y fichas en un commit. |
-| Publicación | Vite genera los archivos estáticos. Vercel aloja el sitio y despliega los cambios de `main`. |
+| Publicación | Vite arma el portal, Next.js exporta las prácticas y Vercel sirve ambos junto con sus funciones PHP y Node.js. |
 
 ## Mantener el proyecto
 
@@ -75,6 +84,8 @@ El [binario WebAssembly](public/laboratorios-assets/pendulum.wasm) está version
 ```sh
 python scripts/build_pendulum.py
 python scripts/build_pendulum.py --check
+node scripts/build-laboratory.mjs
+node scripts/check-laboratory.mjs
 ```
 
 </details>

@@ -12,12 +12,13 @@ function publicRoutes(): Plugin {
     if (pathname === '/museo/gestion' || pathname === '/museo/gestion/') {
       request.url = '/gestion-museo.html' + (query ? `?${query}` : '');
     }
-    if (directories.includes(pathname)) {
+    const simulator = /^\/simuladores(?:\/[a-z-]+)?\/?$/.test(pathname);
+    if (directories.includes(pathname) || (simulator && !pathname.endsWith('/'))) {
       response.writeHead(308, { Location: `${pathname}/${query ? `?${query}` : ''}` });
       response.end();
       return;
     }
-    if (pathname.endsWith('/') && directories.includes(pathname.slice(0, -1))) {
+    if (pathname.endsWith('/') && (simulator || directories.includes(pathname.slice(0, -1)))) {
       request.url = `${pathname}index.html${query ? `?${query}` : ''}`;
     }
     next();

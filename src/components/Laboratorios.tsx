@@ -49,9 +49,12 @@ export function Laboratorios() {
         <div className="editorial-wrap editorial-hero__layout">
           <div className="editorial-hero__copy">
             <h1 id="lab-title">Laboratorios y <em>vida universitaria</em></h1>
-            <p>De la clase a la práctica. Encuentra recursos académicos, experimenta con el péndulo y conoce las actividades de la comunidad de Matemática y Física.</p>
+            <p>De la clase a la práctica. Explora simuladores de Matemática y Física, consulta recursos académicos y conoce las actividades de nuestra comunidad.</p>
             <div className="editorial-actions">
-              <a href="#galeria-laboratorios" className="editorial-button editorial-button--primary">
+              <a href="/simuladores/" className="editorial-button editorial-button--primary">
+                Abrir simuladores <ArrowRight size={17} aria-hidden="true" />
+              </a>
+              <a href="#galeria-laboratorios" className="editorial-link">
                 Ver laboratorios <ArrowDown size={17} aria-hidden="true" />
               </a>
             </div>
@@ -76,6 +79,9 @@ export function Laboratorios() {
 
       <section id="galeria-laboratorios" aria-labelledby="laboratory-gallery-title" className="editorial-wrap editorial-section">
         <h2 id="laboratory-gallery-title">Laboratorios y recursos</h2>
+        <p className="editorial-lab-loading">
+          <a className="editorial-link" href="/simuladores/">Explorar las diez prácticas virtuales <ArrowRight size={16} aria-hidden="true" /></a>
+        </p>
         <div className="editorial-labs">
           {resources.map((resource) => (
             <article className="editorial-lab-card" key={resource.title}>

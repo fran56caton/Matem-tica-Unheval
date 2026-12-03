@@ -3,3 +3,7 @@ dist/
 .vercel/
 .env*
 *.log
+apps/simulators/.next/
+apps/simulators/out/
+apps/simulators/next-env.d.ts
+*.tsbuildinfo

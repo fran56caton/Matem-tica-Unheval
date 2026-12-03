@@ -1,0 +1,857 @@
+[
+  {
+    "slug": "trayectoria",
+    "title": "Trayectoria con resistencia",
+    "area": "Mecánica",
+    "summary": "Compara el vuelo de una pelota con y sin resistencia del aire.",
+    "concept": "El modelo supone que la fuerza de arrastre es proporcional al cuadrado de la rapidez y se opone al movimiento. La pelota sale y aterriza al mismo nivel.",
+    "formula": "a = −g ŷ − c |v| v",
+    "activity": "Haz dos lanzamientos a 45°. Fija la primera trayectoria sin arrastre y repite con arrastre medio. Compara el alcance.",
+    "question": "¿Qué alcance tendría la pelota en el vacío para estos valores de rapidez y ángulo?",
+    "unit": "m",
+    "params": [
+      {
+        "name": "Rapidez inicial",
+        "unit": "m/s",
+        "min": 8,
+        "max": 30,
+        "step": 1,
+        "initial": 20
+      },
+      {
+        "name": "Ángulo",
+        "unit": "°",
+        "min": 15,
+        "max": 75,
+        "step": 1,
+        "initial": 45
+      },
+      {
+        "name": "Arrastre",
+        "unit": "m⁻¹",
+        "min": 0,
+        "max": 0.08,
+        "step": 0.005,
+        "initial": 0.02
+      }
+    ],
+    "metrics": [
+      {
+        "index": 0,
+        "name": "Distancia horizontal",
+        "unit": "m"
+      },
+      {
+        "index": 1,
+        "name": "Altura",
+        "unit": "m"
+      },
+      {
+        "index": 2,
+        "name": "Rapidez",
+        "unit": "m/s"
+      },
+      {
+        "index": 3,
+        "name": "Alcance sin aire",
+        "unit": "m"
+      }
+    ],
+    "chart": {
+      "x": "Distancia horizontal",
+      "xu": "m",
+      "y": "Altura",
+      "yu": "m",
+      "channel": 1
+    },
+    "duration": 7,
+    "presets": [
+      {
+        "name": "Sin aire",
+        "values": [
+          20,
+          45,
+          0
+        ]
+      },
+      {
+        "name": "Arrastre medio",
+        "values": [
+          20,
+          45,
+          0.025
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "resorte",
+    "title": "Oscilador amortiguado",
+    "area": "Mecánica",
+    "summary": "Mide cómo el rozamiento disipa la energía de un sistema masa-resorte.",
+    "concept": "La masa parte del reposo a 0,65 m del equilibrio. El amortiguamiento lineal transforma energía mecánica en calor. En ausencia de amortiguamiento, la energía mecánica se conserva.",
+    "formula": "m x″ + b x′ + k x = 0",
+    "activity": "Fija una corrida con b = 0 y luego compara el decaimiento de energía con un amortiguamiento alto.",
+    "question": "¿Cuál es el período teórico sin amortiguamiento para esta masa y rigidez?",
+    "unit": "s",
+    "params": [
+      {
+        "name": "Masa",
+        "unit": "kg",
+        "min": 0.5,
+        "max": 4,
+        "step": 0.1,
+        "initial": 1.5
+      },
+      {
+        "name": "Rigidez",
+        "unit": "N/m",
+        "min": 2,
+        "max": 30,
+        "step": 1,
+        "initial": 12
+      },
+      {
+        "name": "Amortiguamiento",
+        "unit": "N·s/m",
+        "min": 0,
+        "max": 5,
+        "step": 0.1,
+        "initial": 0.7
+      }
+    ],
+    "metrics": [
+      {
+        "index": 0,
+        "name": "Posición",
+        "unit": "m"
+      },
+      {
+        "index": 2,
+        "name": "Energía cinética",
+        "unit": "J"
+      },
+      {
+        "index": 3,
+        "name": "Energía elástica",
+        "unit": "J"
+      },
+      {
+        "index": 4,
+        "name": "Energía mecánica",
+        "unit": "J"
+      }
+    ],
+    "chart": {
+      "x": "Tiempo",
+      "xu": "s",
+      "y": "Energía mecánica",
+      "yu": "J",
+      "channel": 4
+    },
+    "duration": 12,
+    "presets": [
+      {
+        "name": "Ideal",
+        "values": [
+          1.5,
+          12,
+          0
+        ]
+      },
+      {
+        "name": "Alta disipación",
+        "values": [
+          1.5,
+          12,
+          3.5
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "orbitas",
+    "title": "Órbitas y gravitación",
+    "area": "Mecánica",
+    "summary": "Explora cuándo una órbita se cierra y cuándo el objeto escapa.",
+    "concept": "El objeto inicia a 1,3 ua. El instante de escape se identifica por energía específica no negativa. La estrella se considera fija y no se modela la interacción con otros cuerpos.",
+    "formula": "ε = v²/2 − μ/r",
+    "activity": "Compara la órbita circular con una velocidad inicial superior a √2 veces la circular. Observa el signo de la energía específica.",
+    "question": "¿Qué rapidez circular corresponde a la masa de la estrella seleccionada, a 1,3 ua?",
+    "unit": "ua/año",
+    "params": [
+      {
+        "name": "Masa de la estrella",
+        "unit": "M☉",
+        "min": 0.5,
+        "max": 2.5,
+        "step": 0.1,
+        "initial": 1
+      },
+      {
+        "name": "Factor de rapidez",
+        "unit": "× circular",
+        "min": 0.66,
+        "max": 1.65,
+        "step": 0.01,
+        "initial": 1
+      },
+      {
+        "name": "Ritmo visual",
+        "unit": "×",
+        "min": 0.25,
+        "max": 2,
+        "step": 0.25,
+        "initial": 1
+      }
+    ],
+    "metrics": [
+      {
+        "index": 2,
+        "name": "Distancia a la estrella",
+        "unit": "ua"
+      },
+      {
+        "index": 3,
+        "name": "Rapidez",
+        "unit": "ua/año"
+      },
+      {
+        "index": 4,
+        "name": "Energía específica",
+        "unit": "ua²/año²"
+      },
+      {
+        "index": 5,
+        "name": "Momento angular específico",
+        "unit": "ua²/año"
+      }
+    ],
+    "chart": {
+      "x": "Tiempo",
+      "xu": "años",
+      "y": "Distancia a la estrella",
+      "yu": "ua",
+      "channel": 2
+    },
+    "duration": 8,
+    "presets": [
+      {
+        "name": "Órbita circular",
+        "values": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Escape",
+        "values": [
+          1,
+          1.5,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "choques",
+    "title": "Choques en un carril",
+    "area": "Mecánica",
+    "summary": "Distingue cantidad de movimiento y energía al cambiar la elasticidad.",
+    "concept": "El carrito A tiene masa de 1 kg y B parte en reposo. Al colisionar conservan el momento; la energía cinética se conserva si el coeficiente de restitución es uno.",
+    "formula": "e = (vᴮ − vᴬ) / (uᴬ − uᴮ)",
+    "activity": "Observa el momento inicial y final en un choque elástico y en uno completamente inelástico.",
+    "question": "¿Cuál es la rapidez de B inmediatamente después del choque?",
+    "unit": "m/s",
+    "params": [
+      {
+        "name": "Masa de B",
+        "unit": "kg",
+        "min": 0.5,
+        "max": 4,
+        "step": 0.1,
+        "initial": 1.5
+      },
+      {
+        "name": "Restitución",
+        "unit": "",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "initial": 0.75
+      },
+      {
+        "name": "Rapidez inicial de A",
+        "unit": "m/s",
+        "min": 1,
+        "max": 5,
+        "step": 0.2,
+        "initial": 2.4
+      }
+    ],
+    "metrics": [
+      {
+        "index": 2,
+        "name": "Velocidad A",
+        "unit": "m/s"
+      },
+      {
+        "index": 3,
+        "name": "Velocidad B",
+        "unit": "m/s"
+      },
+      {
+        "index": 4,
+        "name": "Momento total",
+        "unit": "kg·m/s"
+      },
+      {
+        "index": 5,
+        "name": "Energía cinética",
+        "unit": "J"
+      }
+    ],
+    "chart": {
+      "x": "Tiempo",
+      "xu": "s",
+      "y": "Energía cinética",
+      "yu": "J",
+      "channel": 5
+    },
+    "duration": 4,
+    "presets": [
+      {
+        "name": "Elástico",
+        "values": [
+          1.5,
+          1,
+          2.4
+        ]
+      },
+      {
+        "name": "Inelástico",
+        "values": [
+          1.5,
+          0,
+          2.4
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "circuito-rc",
+    "title": "Carga de un capacitor",
+    "area": "Electricidad y ondas",
+    "summary": "Visualiza la relación entre resistencia, capacitancia y tiempo de carga.",
+    "concept": "Un capacitor descargado se conecta a una fuente de tensión continua mediante una resistencia. Al transcurrir una constante de tiempo alcanza aproximadamente el 63,2 % de la tensión de la fuente.",
+    "formula": "V(t) = V₀(1 − e⁻ᵗ⁄ᴿᶜ)",
+    "activity": "Duplica R manteniendo C y V₀. Registra cuánto cambia el tiempo para alcanzar el 63,2 %.",
+    "question": "¿Cuál es la constante de tiempo del circuito? Convierte kΩ y µF antes de multiplicar.",
+    "unit": "s",
+    "params": [
+      {
+        "name": "Resistencia",
+        "unit": "kΩ",
+        "min": 1,
+        "max": 15,
+        "step": 1,
+        "initial": 5
+      },
+      {
+        "name": "Capacitancia",
+        "unit": "µF",
+        "min": 50,
+        "max": 500,
+        "step": 25,
+        "initial": 200
+      },
+      {
+        "name": "Fuente",
+        "unit": "V",
+        "min": 2,
+        "max": 12,
+        "step": 0.5,
+        "initial": 6
+      }
+    ],
+    "metrics": [
+      {
+        "index": 0,
+        "name": "Tensión del capacitor",
+        "unit": "V"
+      },
+      {
+        "index": 1,
+        "name": "Corriente",
+        "unit": "mA"
+      },
+      {
+        "index": 2,
+        "name": "Constante τ",
+        "unit": "s"
+      },
+      {
+        "index": 4,
+        "name": "Carga relativa",
+        "unit": "%"
+      }
+    ],
+    "chart": {
+      "x": "Tiempo",
+      "xu": "s",
+      "y": "Tensión del capacitor",
+      "yu": "V",
+      "channel": 0
+    },
+    "duration": 8,
+    "presets": [
+      {
+        "name": "Carga rápida",
+        "values": [
+          3,
+          100,
+          6
+        ]
+      },
+      {
+        "name": "Carga lenta",
+        "values": [
+          12,
+          350,
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "interferencia",
+    "title": "Interferencia de ondas",
+    "area": "Electricidad y ondas",
+    "summary": "Varía la fase y observa la superposición de dos ondas armónicas.",
+    "concept": "Se suman dos ondas que viajan en el mismo sentido y tienen la misma longitud de onda y frecuencia. La amplitud de la segunda se expresa en relación con la primera.",
+    "formula": "A = √(1 + B² + 2B cos φ)",
+    "activity": "Mantén B = 1 y compara una fase de 0° con una de 180°. Luego baja B y observa por qué desaparece la cancelación total.",
+    "question": "¿Cuál es la amplitud de la onda resultante para estos parámetros?",
+    "unit": "u. rel.",
+    "params": [
+      {
+        "name": "Longitud de onda",
+        "unit": "m",
+        "min": 0.6,
+        "max": 3,
+        "step": 0.1,
+        "initial": 1.8
+      },
+      {
+        "name": "Desfase",
+        "unit": "°",
+        "min": 0,
+        "max": 360,
+        "step": 5,
+        "initial": 90
+      },
+      {
+        "name": "Amplitud de la segunda",
+        "unit": "u. rel.",
+        "min": 0.2,
+        "max": 1.8,
+        "step": 0.1,
+        "initial": 1
+      }
+    ],
+    "metrics": [
+      {
+        "index": 0,
+        "name": "Onda 1 en la sonda",
+        "unit": "u. rel."
+      },
+      {
+        "index": 1,
+        "name": "Onda 2 en la sonda",
+        "unit": "u. rel."
+      },
+      {
+        "index": 2,
+        "name": "Suma en la sonda",
+        "unit": "u. rel."
+      },
+      {
+        "index": 3,
+        "name": "Amplitud resultante",
+        "unit": "u. rel."
+      }
+    ],
+    "chart": {
+      "x": "Distancia",
+      "xu": "m",
+      "y": "Desplazamiento",
+      "yu": "u. rel.",
+      "channel": 2
+    },
+    "duration": 6,
+    "presets": [
+      {
+        "name": "En fase",
+        "values": [
+          1.8,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "Cancelación",
+        "values": [
+          1.8,
+          180,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "lentes",
+    "title": "Óptica de lentes delgadas",
+    "area": "Electricidad y ondas",
+    "summary": "Traza rayos y distingue imágenes reales e imágenes virtuales.",
+    "concept": "La lente es convergente. Una distancia imagen positiva indica que los rayos se reúnen al otro lado. Una distancia negativa indica que se intersectan sus prolongaciones.",
+    "formula": "1/f = 1/dₒ + 1/dᵢ",
+    "activity": "Desplaza el objeto desde más allá de dos focos hasta dentro del foco. Compara el signo del aumento y la orientación.",
+    "question": "Con el objeto en la distancia base indicada, ¿cuál es la distancia imagen con su signo?",
+    "unit": "cm",
+    "params": [
+      {
+        "name": "Distancia focal",
+        "unit": "cm",
+        "min": 3,
+        "max": 12,
+        "step": 0.5,
+        "initial": 6
+      },
+      {
+        "name": "Distancia base del objeto",
+        "unit": "cm",
+        "min": 2,
+        "max": 24,
+        "step": 0.5,
+        "initial": 14
+      },
+      {
+        "name": "Excursión durante la animación",
+        "unit": "cm",
+        "min": 0,
+        "max": 1.5,
+        "step": 0.25,
+        "initial": 0
+      }
+    ],
+    "metrics": [
+      {
+        "index": 0,
+        "name": "Distancia objeto",
+        "unit": "cm"
+      },
+      {
+        "index": 1,
+        "name": "Distancia imagen",
+        "unit": "cm"
+      },
+      {
+        "index": 2,
+        "name": "Aumento",
+        "unit": "×"
+      },
+      {
+        "index": 3,
+        "name": "Altura imagen",
+        "unit": "cm"
+      }
+    ],
+    "chart": {
+      "x": "Distancia objeto",
+      "xu": "cm",
+      "y": "Distancia imagen",
+      "yu": "cm",
+      "channel": 1
+    },
+    "duration": 6,
+    "presets": [
+      {
+        "name": "Imagen real",
+        "values": [
+          6,
+          14,
+          0
+        ]
+      },
+      {
+        "name": "Imagen virtual",
+        "values": [
+          6,
+          4,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "difusion",
+    "title": "Difusión térmica",
+    "area": "Modelación",
+    "summary": "Observa cómo una barra inicialmente uniforme llega al equilibrio.",
+    "concept": "Barra unidimensional de un metro, inicialmente a 20 °C. Los extremos tienen temperaturas fijas y el modelo desprecia pérdidas laterales.",
+    "formula": "∂T/∂t = α ∂²T/∂x²",
+    "activity": "Repite la práctica con dos difusividades. Compara cómo cambia el perfil temporal y qué ocurre con el perfil de equilibrio.",
+    "question": "¿A qué temperatura tiende el punto medio de la barra?",
+    "unit": "°C",
+    "params": [
+      {
+        "name": "Difusividad del modelo",
+        "unit": "m²/s",
+        "min": 0.01,
+        "max": 0.2,
+        "step": 0.01,
+        "initial": 0.06
+      },
+      {
+        "name": "Extremo izquierdo",
+        "unit": "°C",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "initial": 80
+      },
+      {
+        "name": "Extremo derecho",
+        "unit": "°C",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "initial": 10
+      }
+    ],
+    "metrics": [
+      {
+        "index": 0,
+        "name": "Temperatura en la sonda",
+        "unit": "°C"
+      },
+      {
+        "index": 1,
+        "name": "Equilibrio en la sonda",
+        "unit": "°C"
+      },
+      {
+        "index": 3,
+        "name": "Posición de la sonda",
+        "unit": "m"
+      }
+    ],
+    "chart": {
+      "x": "Posición",
+      "xu": "m",
+      "y": "Temperatura",
+      "yu": "°C",
+      "channel": 0
+    },
+    "duration": 14,
+    "presets": [
+      {
+        "name": "Difusión lenta",
+        "values": [
+          0.02,
+          80,
+          10
+        ]
+      },
+      {
+        "name": "Difusión rápida",
+        "values": [
+          0.16,
+          80,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "integracion",
+    "title": "Integración por sumas de Riemann",
+    "area": "Matemática",
+    "summary": "Compara rectángulos de izquierda, punto medio y derecha.",
+    "concept": "El área se mide entre x = 0 y x = 3. El motor calcula el área exacta con una primitiva y la aproximación con rectángulos de igual ancho.",
+    "formula": "Sₙ = ∑ f(xᵢ*) Δx",
+    "activity": "Con la función cuadrática, compara izquierda y derecha. Multiplica por cuatro el número de divisiones y mide la reducción del error.",
+    "question": "¿Cuál es el área exacta bajo la función elegida en el intervalo [0, 3]?",
+    "unit": "u²",
+    "params": [
+      {
+        "name": "Rectángulos",
+        "unit": "",
+        "min": 2,
+        "max": 48,
+        "step": 1,
+        "initial": 8
+      },
+      {
+        "name": "Función",
+        "unit": "",
+        "min": 1,
+        "max": 3,
+        "step": 1,
+        "initial": 1,
+        "choices": [
+          "x²",
+          "1 + sen x",
+          "e^(x/2)"
+        ]
+      },
+      {
+        "name": "Punto de muestra",
+        "unit": "",
+        "min": 0,
+        "max": 2,
+        "step": 1,
+        "initial": 1,
+        "choices": [
+          "Izquierda",
+          "Punto medio",
+          "Derecha"
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "index": 2,
+        "name": "Área aproximada",
+        "unit": "u²"
+      },
+      {
+        "index": 3,
+        "name": "Área exacta",
+        "unit": "u²"
+      },
+      {
+        "index": 4,
+        "name": "Error con signo",
+        "unit": "u²"
+      },
+      {
+        "index": 5,
+        "name": "Ancho de intervalo",
+        "unit": "u"
+      }
+    ],
+    "chart": {
+      "x": "x",
+      "xu": "u",
+      "y": "f(x)",
+      "yu": "u",
+      "channel": 0
+    },
+    "duration": 0,
+    "presets": [
+      {
+        "name": "Ocho rectángulos",
+        "values": [
+          8,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Malla fina",
+        "values": [
+          32,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "probabilidad",
+    "title": "Distribución binomial",
+    "area": "Matemática",
+    "summary": "Investiga cómo cambian el centro, la forma y las probabilidades de cola.",
+    "concept": "El conteo se obtiene de n ensayos de Bernoulli independientes e idénticos. Cada barra representa la probabilidad de un número específico de éxitos.",
+    "formula": "P(X = k) = C(n, k) pᵏ(1 − p)ⁿ⁻ᵏ",
+    "activity": "Compara p = 0,5 con p = 0,25 para un mismo n. Cambia el umbral y observa cómo responde la probabilidad acumulada.",
+    "question": "¿Cuál es la probabilidad de obtener al menos el número de éxitos indicado? Escríbela entre 0 y 1.",
+    "unit": "",
+    "params": [
+      {
+        "name": "Ensayos (n)",
+        "unit": "",
+        "min": 5,
+        "max": 40,
+        "step": 1,
+        "initial": 20
+      },
+      {
+        "name": "Probabilidad de éxito (p)",
+        "unit": "",
+        "min": 0.05,
+        "max": 0.95,
+        "step": 0.05,
+        "initial": 0.5
+      },
+      {
+        "name": "Umbral de éxitos",
+        "unit": "",
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "initial": 12
+      }
+    ],
+    "metrics": [
+      {
+        "index": 1,
+        "name": "Media",
+        "unit": "éxitos"
+      },
+      {
+        "index": 2,
+        "name": "Desviación típica",
+        "unit": "éxitos"
+      },
+      {
+        "index": 3,
+        "name": "Probabilidad de cola",
+        "unit": ""
+      },
+      {
+        "index": 4,
+        "name": "Umbral",
+        "unit": "éxitos"
+      }
+    ],
+    "chart": {
+      "x": "Número de éxitos",
+      "xu": "",
+      "y": "Probabilidad",
+      "yu": "",
+      "channel": 0
+    },
+    "duration": 0,
+    "presets": [
+      {
+        "name": "Simétrica",
+        "values": [
+          20,
+          0.5,
+          12
+        ]
+      },
+      {
+        "name": "Asimétrica",
+        "values": [
+          20,
+          0.25,
+          8
+        ]
+      }
+    ]
+  }
+]
