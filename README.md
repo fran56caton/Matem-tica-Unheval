@@ -1,75 +1,71 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Matemática y Física · UNHEVAL
 
-# Run and deploy your AI Studio app
+Portal web para la Escuela Profesional de Matemática y Física de la Universidad Nacional Hermilio Valdizán, en Huánuco. Reúne la información académica de la carrera, su memoria en un museo digital y un laboratorio virtual para experimentar con el movimiento de un péndulo.
 
-This contains everything you need to run your app locally.
+**[Visitar el portal](https://matem-tica-unheval.vercel.app/)** · [Explorar el museo](https://matem-tica-unheval.vercel.app/museo/recorrido/) · [Probar el péndulo](https://matem-tica-unheval.vercel.app/laboratorios#pendulo)
 
-View your app in AI Studio: https://ai.studio/apps/851b1781-823a-4cdd-b1a5-993b56ebe960
+[![Portada del portal de Matemática y Física de la UNHEVAL](docs/previews/portal.webp)](https://matem-tica-unheval.vercel.app/)
 
-## Run Locally
+## Qué puedes explorar
 
-**Prerequisites:**  Node.js
+| Museo digital | Laboratorio del péndulo |
+| --- | --- |
+| [![Sala 3D del museo con fotografías enmarcadas y mapa lateral](docs/previews/museo.webp)](https://matem-tica-unheval.vercel.app/museo/recorrido/) | [![Simulador del péndulo con mediciones y controles de longitud, gravedad y ángulo](docs/previews/pendulo.webp)](https://matem-tica-unheval.vercel.app/laboratorios#pendulo) |
+| Recorre las salas o busca fotos y videos de promociones, danzas, desfiles y actividades universitarias en [el archivo](https://matem-tica-unheval.vercel.app/museo/recorrido/#archivo). | Cambia las condiciones de la prueba, observa la oscilación y guarda experimentos para repetirlos en el mismo navegador. |
 
+El portal también reúne la [malla curricular](https://matem-tica-unheval.vercel.app/malla-curricular), los [perfiles y objetivos académicos](https://matem-tica-unheval.vercel.app/perfil-objetivos) y los [documentos oficiales](https://matem-tica-unheval.vercel.app/documentos) de la carrera.
 
-1. Install dependencies:
-   `npm install`
-2. Run the app:
-   `npm run dev`
+## Ejecutar en local
 
-## Museo de Matemática y Física
+Necesitas Node.js 22.12 o posterior en una rama LTS y npm. El portal, el museo y el laboratorio se pueden explorar sin credenciales.
 
-La portada institucional sigue en `/`. La entrada del museo está en `/museo`
-y el recorrido público en `/museo/recorrido/`. El archivo se abre en
-`/museo/recorrido/#archivo` y cada ficha se puede enlazar con `#pieza=<id>`.
+```sh
+git clone https://github.com/fran56caton/Matem-tica-Unheval.git
+cd Matem-tica-Unheval
+npm ci
+npm run dev
+```
 
-Las fichas, fotografías, miniaturas y videos están en
-`public/museo/recorrido/`. El sitio los sirve como recursos estáticos.
-`recientes/` contiene las incorporaciones recientes, `media/` aloja recursos
-del museo y `aportes/` contiene material importado al archivo. Para incorporar
-una foto al recorrido, agrega la imagen y su miniatura en WebP y registra la
-ficha en [aportes.js](public/museo/recorrido/aportes.js), con un identificador
-único, colección, título, descripción, fecha y fuente.
-`npm run build` los incluye en `dist`. El museo funciona sin iniciar sesión,
-sin claves y sin servicios externos para cargar el álbum.
+Abre [localhost:3000](http://localhost:3000). Para comprobar los tipos y generar la versión de producción, ejecuta `npm run lint` y `npm run build`. La salida queda en `dist/` y las rutas de producción se configuran en [vercel.json](vercel.json).
 
-El panel `/museo/gestion` prepara lotes de fotos y edita fichas publicadas
-desde el panel. Se accede con un token de GitHub de permisos detallados para
-`fran56caton/Matem-tica-Unheval` y permiso **Contents: Read and write**.
-El panel conserva la credencial en memoria durante la sesión y envía las
-operaciones directamente a GitHub. Publicar crea un único commit en `main`
-con las imágenes WebP, sus miniaturas y
-[el catálogo del panel](public/museo/recorrido/panel-aportes.js). La integración
-de GitHub con Vercel publica el commit. Los archivos y las fichas son públicos.
+## Cómo está construido
 
-El código fuente del entorno 3D está en [museo-src/scene.js](museo-src/scene.js).
-El navegador usa el paquete preparado `public/museo/recorrido/spatial.js`.
-La portada y el recorrido comparten las fuentes y la paleta de
-`public/museo/recorrido/identidad.css`.
+| Parte | Implementación |
+| --- | --- |
+| Portal académico | React, TypeScript, Vite y CSS. Las rutas se definen en [src/App.tsx](src/App.tsx). |
+| Museo y recorrido | [JavaScript del entorno 3D](museo-src/scene.js) y [galería pública](public/museo/recorrido/) con fotos, videos y fichas. |
+| Motor del péndulo | [C++](native/pendulum.cpp) compilado a WebAssembly con [Python y Zig](scripts/build_pendulum.py). |
+| Experimentos | [Esquema SQL](src/lab/experiments.sql) y SQLite mediante `sql.js`. Los datos se guardan en IndexedDB en el navegador. |
+| Publicación | GitHub aloja el código y el material del museo. Vercel compila y publica `main`. |
 
-Para integrarlo al campus desde otro proyecto, apunta al recorrido o monta
-el iframe con el módulo [campus-portal.js](public/museo/recorrido/campus-portal.js).
-El módulo solicita el modo campus, envía la sala o pieza inicial y devuelve el
-foco al punto de entrada al cerrar. Para abrirlo como página independiente,
-usa la URL del recorrido.
+## Mantener el proyecto
 
-## Laboratorio del péndulo
+<details>
+<summary>Publicar fotos y editar el catálogo del museo</summary>
 
-El simulador está en `/laboratorios#pendulo`. El motor de física vive en
-[native/pendulum.cpp](native/pendulum.cpp) y la aplicación ejecuta su binario
-WebAssembly en el navegador. Para regenerarlo, usa Python y Zig 0.15.2 desde
-la raíz del repositorio.
+El material público está en [`public/museo/recorrido/`](public/museo/recorrido/). `media/` contiene recursos del museo, `recientes/` las incorporaciones recientes y `aportes/` el material importado al archivo.
+
+El [panel de gestión](https://matem-tica-unheval.vercel.app/museo/gestion) carga fotos por lotes y edita fichas publicadas. Usa un token de GitHub de permisos detallados para este repositorio con **Contents: Read and write**. El panel lo mantiene en memoria durante la sesión y publica en `main` las imágenes WebP, sus miniaturas y [el catálogo del panel](public/museo/recorrido/panel-aportes.js) en un solo commit.
+
+Para incorporar una foto desde el código, agrega su versión WebP y su miniatura y registra en [`aportes.js`](public/museo/recorrido/aportes.js) un identificador único, la colección, el título, la descripción, la fecha y la fuente.
+
+</details>
+
+<details>
+<summary>Integrar el recorrido en otro campus virtual</summary>
+
+Usa el [enlace al recorrido](https://matem-tica-unheval.vercel.app/museo/recorrido/) o monta el iframe desde tu proyecto con [`campus-portal.js`](public/museo/recorrido/campus-portal.js). El módulo abre el modo campus, permite indicar la sala o pieza inicial y devuelve el foco al punto de entrada al cerrar. Las piezas también admiten enlaces directos con `#pieza=<id>`.
+
+</details>
+
+<details>
+<summary>Regenerar el motor WebAssembly</summary>
+
+El [binario WebAssembly](public/laboratorios-assets/pendulum.wasm) está versionado y el build de Vite lo incluye. Para regenerarlo después de modificar el motor, usa Python y Zig 0.15.2 desde la raíz del repositorio.
 
 ```sh
 python scripts/build_pendulum.py
 python scripts/build_pendulum.py --check
-npm run lint
-npm run build
 ```
 
-El binario compilado está versionado. El despliegue estándar con Vite usa
-ese archivo, así que instalar Zig se requiere al modificar el motor, no al
-compilar el sitio. El esquema de SQLite se encuentra en
-[experiments.sql](src/lab/experiments.sql). Los experimentos se guardan en
-SQLite mediante sql.js y se conservan en IndexedDB en el mismo navegador.
+</details>
