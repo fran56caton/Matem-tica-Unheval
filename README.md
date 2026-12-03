@@ -26,6 +26,11 @@ y el recorrido público en `/museo/recorrido/`. El archivo se abre en
 
 Las fichas, fotografías, miniaturas y videos están en
 `public/museo/recorrido/`. El sitio los sirve como recursos estáticos.
+`recientes/` contiene las incorporaciones recientes, `media/` aloja recursos
+del museo y `aportes/` contiene material importado al archivo. Para incorporar
+una foto al recorrido, agrega la imagen y su miniatura en WebP y registra la
+ficha en [aportes.js](public/museo/recorrido/aportes.js), con un identificador
+único, colección, título, descripción, fecha y fuente.
 `npm run build` los incluye en `dist`. El museo funciona sin iniciar sesión,
 sin claves y sin servicios externos para cargar el álbum.
 
@@ -39,3 +44,23 @@ el iframe con el módulo [campus-portal.js](public/museo/recorrido/campus-portal
 El módulo solicita el modo campus, envía la sala o pieza inicial y devuelve el
 foco al punto de entrada al cerrar. Para abrirlo como página independiente,
 usa la URL del recorrido.
+
+## Laboratorio del péndulo
+
+El simulador está en `/laboratorios#pendulo`. El motor de física vive en
+[native/pendulum.cpp](native/pendulum.cpp) y la aplicación ejecuta su binario
+WebAssembly en el navegador. Para regenerarlo, usa Python y Zig 0.15.2 desde
+la raíz del repositorio.
+
+```sh
+python scripts/build_pendulum.py
+python scripts/build_pendulum.py --check
+npm run lint
+npm run build
+```
+
+El binario compilado está versionado. El despliegue estándar con Vite usa
+ese archivo, así que instalar Zig se requiere al modificar el motor, no al
+compilar el sitio. El esquema de SQLite se encuentra en
+[experiments.sql](src/lab/experiments.sql). Los experimentos se guardan en
+SQLite mediante sql.js y se conservan en IndexedDB en el mismo navegador.

@@ -1,4 +1,7 @@
 import { motion } from 'framer-motion';
+import { lazy, Suspense } from 'react';
+
+const PendulumLab = lazy(() => import('./PendulumLab').then((module) => ({ default: module.PendulumLab })));
 
 const labs = [
   {
@@ -83,8 +86,13 @@ export function Laboratorios() {
           >
             Nuestros laboratorios de vanguardia ofrecen a los estudiantes la oportunidad de participar en investigaciones pioneras. Además, fomentamos una vida estudiantil activa y saludable.
           </motion.p>
+          <a href="#pendulo" className="memory-action memory-action--primary mt-6">Abrir el péndulo interactivo</a>
         </div>
       </div>
+
+      <Suspense fallback={<p id="pendulo" role="status" className="p-8">Cargando el laboratorio virtual…</p>}>
+        <PendulumLab />
+      </Suspense>
 
       {/* Labs Grid */}
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-20">
