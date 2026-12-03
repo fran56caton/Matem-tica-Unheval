@@ -1,1 +1,3 @@
-src/lab/*.sql linguist-detectable
+native/pendulum.cpp linguist-language=C++ linguist-detectable
+scripts/build_pendulum.py linguist-language=Python linguist-detectable
+src/lab/experiments.sql linguist-language=SQL linguist-detectable
