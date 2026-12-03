@@ -16,10 +16,10 @@ const collection = [
     description: "Espacios de diálogo e intercambio de conocimientos entre estudiantes y docentes."
   },
   {
-    src: "/museo/recorrido/media/cachimbeada.webp",
-    year: "2024",
+    src: "/museo/recorrido/media/premiacion-danzas-y-barras-2025.webp",
+    year: "2025",
     title: "Vida Universitaria",
-    description: "Fomentando el desarrollo integral de los estudiantes dentro de nuestra institución."
+    description: "La delegación de Matemática y Física celebra el segundo puesto en el Concurso de Danzas 2025."
   },
   {
     src: "/museo/recorrido/media/congreso.webp",

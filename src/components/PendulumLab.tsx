@@ -139,7 +139,7 @@ export function PendulumLab() {
   }
 
   return (
-    <section className="pendulum" id="pendulo" aria-labelledby="pendulum-title">
+    <section className="pendulum" aria-labelledby="pendulum-title">
       <div className="pendulum__wrap">
         <header className="pendulum__intro">
           <h2 id="pendulum-title">Péndulo interactivo</h2>

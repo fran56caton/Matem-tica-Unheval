@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
-import { lazy, Suspense } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const PendulumLab = lazy(() => import('./PendulumLab').then((module) => ({ default: module.PendulumLab })));
 
@@ -23,6 +25,12 @@ const labs = [
     title: "Centro de Cómputo de Alto Rendimiento",
     description: "Servidores y estaciones de trabajo de última generación para modelado, simulación y análisis de datos complejos.",
     image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800"
+  },
+  {
+    title: "Laboratorio de Péndulo Interactivo",
+    description: "Ajusta la longitud, la gravedad y el ángulo de salida. Observa la oscilación y compara el período en la Tierra y en la Luna.",
+    image: "/laboratorios-assets/pendulo-galeria.webp",
+    interactive: true,
   }
 ];
 
@@ -40,7 +48,7 @@ const helpSections = [
   {
     title: "ENCUENTRA APOYO",
     description: "Cuando las cosas se pongan difíciles, tenemos las herramientas, la comunidad y el cuidado para ayudar. Explora los diferentes servicios disponibles para los estudiantes, incluyendo herramientas de estudio y apoyo.",
-    image: "/museo/recorrido/media/cachimbeada.webp"
+    image: "/museo/recorrido/media/clase-de-matematica-y-fisica.webp"
   }
 ];
 
@@ -66,6 +74,13 @@ const sportsAchievements = [
 ];
 
 export function Laboratorios() {
+  const { hash } = useLocation();
+  const [pendulumOpen, setPendulumOpen] = useState(hash === '#pendulo');
+
+  useEffect(() => {
+    if (hash === '#pendulo') setPendulumOpen(true);
+  }, [hash]);
+
   return (
     <div className="bg-gray-50 min-h-screen pb-20">
       {/* Header Section */}
@@ -86,38 +101,53 @@ export function Laboratorios() {
           >
             Nuestros laboratorios de vanguardia ofrecen a los estudiantes la oportunidad de participar en investigaciones pioneras. Además, fomentamos una vida estudiantil activa y saludable.
           </motion.p>
-          <a href="#pendulo" className="memory-action memory-action--primary mt-6">Abrir el péndulo interactivo</a>
         </div>
       </div>
 
-      <Suspense fallback={<p id="pendulo" role="status" className="p-8">Cargando el laboratorio virtual…</p>}>
-        <PendulumLab />
-      </Suspense>
-
       {/* Labs Grid */}
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-20">
-        <h2 className="text-3xl font-serif text-[#00205B] mb-12 border-b pb-4">Nuestros Laboratorios</h2>
+      <section aria-labelledby="laboratory-gallery-title" className="max-w-[1400px] mx-auto px-6 lg:px-12 py-20">
+        <h2 id="laboratory-gallery-title" className="text-3xl font-serif text-[#00205B] mb-12 border-b pb-4">Nuestros Laboratorios</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {labs.map((lab, i) => (
-            <motion.div 
-              key={i}
+            <motion.article
+              key={lab.title}
+              id={lab.interactive ? 'pendulo' : undefined}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-100"
+              className="scroll-mt-24 md:scroll-mt-36 bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-100"
             >
               <div className="aspect-video overflow-hidden">
-                <img src={lab.image} alt={lab.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                <img src={lab.image} alt={lab.interactive ? 'Diagrama del simulador con el péndulo desviado de la vertical' : lab.title} loading="lazy" decoding="async" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 motion-reduce:transform-none" />
               </div>
               <div className="p-8">
                 <h3 className="text-xl font-bold text-[#00205B] mb-4">{lab.title}</h3>
                 <p className="text-gray-600 leading-relaxed">{lab.description}</p>
+                {lab.interactive && (
+                  <button
+                    type="button"
+                    aria-expanded={pendulumOpen}
+                    aria-controls="pendulum-simulator"
+                    onClick={() => setPendulumOpen(!pendulumOpen)}
+                    className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-sm bg-[#00205B] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#16396f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00205B]"
+                  >
+                    {pendulumOpen ? 'Cerrar simulador' : 'Abrir simulador'}
+                    <ChevronDown aria-hidden="true" size={18} className={pendulumOpen ? 'rotate-180' : undefined} />
+                  </button>
+                )}
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
-      </div>
+        <div id="pendulum-simulator" hidden={!pendulumOpen} className="mt-8 overflow-hidden rounded-lg">
+          {pendulumOpen && (
+            <Suspense fallback={<p role="status" className="bg-[#00205B] p-6 text-white">Cargando el simulador…</p>}>
+              <PendulumLab />
+            </Suspense>
+          )}
+        </div>
+      </section>
 
       {/* Wellness & Sports Section (How can we help?) */}
       <div className="bg-white py-20">

@@ -16,8 +16,9 @@ const slides = [
   },
   {
     id: 2,
-    image: "/museo/recorrido/media/cachimbeada.webp",
+    image: "/museo/recorrido/media/elenco-danza-en-el-campus.webp",
     title: "Estudiantes en Acción",
+    alt: "Elenco de danza de Matemática y Física con trajes tradicionales en el campus",
   },
   {
     id: 3,
@@ -167,7 +168,16 @@ export function Gallery() {
                 if (position === 'right') nextSlide();
               }}
             >
-              <img src={slide.image} alt={slide.title} loading="lazy" decoding="async" className="w-full h-full object-cover shadow-2xl" />
+              <img
+                src={slide.image}
+                alt={slide.alt ?? slide.title}
+                loading="lazy"
+                decoding="async"
+                className={cn(
+                  'w-full h-full object-cover shadow-2xl',
+                  slide.alt && 'object-[center_63%] max-md:bg-[#00205B] max-md:object-contain max-md:object-center max-md:pb-16',
+                )}
+              />
               
               <div 
                 className={cn(
