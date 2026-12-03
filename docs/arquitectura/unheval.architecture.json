@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura de Matemática y Física · UNHEVAL",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1258,
+      694
+    ],
+    "repository": {
+      "url": "https://github.com/fran56caton/Matem-tica-Unheval",
+      "provider": "github",
+      "revision": "4d5732128da1e64ab8e96b2d8c31a194b3903414"
+    },
+    "views": [
+      {
+        "id": "navegacion",
+        "label": "Visita",
+        "focus": [
+          "visitante",
+          "portal",
+          "academia",
+          "intranet"
+        ],
+        "note": "La portada abre las páginas académicas y la intranet. El formulario de intranet existe y su autenticación sigue pendiente."
+      },
+      {
+        "id": "explorar-museo",
+        "label": "Museo 3D",
+        "focus": [
+          "portal",
+          "museo",
+          "archivo"
+        ],
+        "note": "Fotografías, videos y fichas se sirven con la web. Three.js dibuja las salas y el archivo permite buscar recuerdos."
+      },
+      {
+        "id": "simulador",
+        "label": "Experimento",
+        "focus": [
+          "portal",
+          "laboratorio",
+          "motor",
+          "experimentos"
+        ],
+        "note": "React envía longitud, gravedad y ángulo al motor. SQL.js guarda el experimento en IndexedDB en el mismo navegador."
+      },
+      {
+        "id": "publicar",
+        "label": "Publicación",
+        "focus": [
+          "gestion",
+          "github",
+          "vercel",
+          "portal"
+        ],
+        "note": "El panel remite fotos y fichas a la API de GitHub. Un commit en main activa la compilación y el despliegue en Vercel."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "gestion",
+      "type": "security",
+      "label": "Gestión del museo",
+      "sublabel": "/museo/gestion",
+      "pos": [
+        55,
+        66
+      ],
+      "size": [
+        202,
+        82
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "label": "Publicación de fotos",
+          "line": 48
+        },
+        {
+          "path": "src/components/MuseumAdmin.tsx",
+          "label": "Código del panel"
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "type": "cloud",
+      "label": "GitHub y su API",
+      "sublabel": "Código y contenido en main",
+      "pos": [
+        370,
+        66
+      ],
+      "size": [
+        202,
+        82
+      ],
+      "brand": "github",
+      "sources": [
+        {
+          "path": "src/lib/museumPublisher.ts",
+          "line": 117,
+          "label": "Git Database API"
+        },
+        {
+          "path": "public/museo/recorrido/panel-aportes.js",
+          "label": "Catálogo versionado"
+        }
+      ]
+    },
+    {
+      "id": "vercel",
+      "type": "cloud",
+      "label": "Vercel",
+      "sublabel": "Compilación y alojamiento",
+      "pos": [
+        685,
+        66
+      ],
+      "size": [
+        202,
+        82
+      ],
+      "brand": "vercel",
+      "sources": [
+        {
+          "path": "vercel.json",
+          "label": "Rutas de producción"
+        },
+        {
+          "path": "package.json",
+          "label": "Comando de compilación"
+        }
+      ]
+    },
+    {
+      "id": "visitante",
+      "type": "external",
+      "label": "Visitante",
+      "sublabel": "Celular o computadora",
+      "pos": [
+        55,
+        256
+      ],
+      "size": [
+        202,
+        82
+      ]
+    },
+    {
+      "id": "portal",
+      "type": "frontend",
+      "label": "Portal UNHEVAL",
+      "sublabel": "Portada y navegación React",
+      "pos": [
+        370,
+        256
+      ],
+      "size": [
+        202,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/App.tsx",
+          "label": "Rutas del portal",
+          "line": 165
+        },
+        {
+          "path": "src/components/Header.tsx",
+          "label": "Menú de navegación"
+        },
+        {
+          "path": "src/components/OpeningVideo.tsx",
+          "label": "Video de portada"
+        }
+      ]
+    },
+    {
+      "id": "museo",
+      "type": "frontend",
+      "label": "Museo digital",
+      "sublabel": "/museo",
+      "pos": [
+        685,
+        256
+      ],
+      "size": [
+        202,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/components/MuseumEntrance.tsx",
+          "label": "Entrada y fichas"
+        },
+        {
+          "path": "src/components/Recuerdos.tsx",
+          "label": "Fotos y videos"
+        }
+      ]
+    },
+    {
+      "id": "archivo",
+      "type": "frontend",
+      "label": "Álbum, archivo y 3D",
+      "sublabel": "/museo/recorrido/",
+      "pos": [
+        1000,
+        256
+      ],
+      "size": [
+        202,
+        82
+      ],
+      "sources": [
+        {
+          "path": "public/museo/recorrido/index.html",
+          "label": "Álbum y archivo"
+        },
+        {
+          "path": "museo-src/scene.js",
+          "label": "Escena 3D"
+        },
+        {
+          "path": "public/museo/recorrido/campus-portal.js",
+          "label": "Entrada desde el campus"
+        }
+      ]
+    },
+    {
+      "id": "intranet",
+      "type": "frontend",
+      "label": "Intranet",
+      "sublabel": "Formulario de acceso",
+      "pos": [
+        55,
+        446
+      ],
+      "size": [
+        202,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/components/IntranetLogin.tsx",
+          "label": "Acceso visible"
+        }
+      ]
+    },
+    {
+      "id": "academia",
+      "type": "frontend",
+      "label": "Páginas académicas",
+      "sublabel": "Malla, docentes y servicios",
+      "pos": [
+        370,
+        446
+      ],
+      "size": [
+        202,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/App.tsx",
+          "label": "Páginas y servicios",
+          "line": 166
+        },
+        {
+          "path": "src/components/Curriculum.tsx",
+          "label": "Malla por ciclos"
+        },
+        {
+          "path": "src/components/AcademicDocuments.tsx",
+          "label": "Documentos oficiales"
+        }
+      ]
+    },
+    {
+      "id": "laboratorio",
+      "type": "frontend",
+      "label": "Laboratorios",
+      "sublabel": "Controles y gráfico en React",
+      "pos": [
+        685,
+        446
+      ],
+      "size": [
+        202,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/components/Laboratorios.tsx",
+          "label": "Recursos y simulador"
+        },
+        {
+          "path": "native/pendulum.cpp",
+          "label": "Motor de física"
+        },
+        {
+          "path": "src/lab/pendulum.ts",
+          "label": "Carga de WebAssembly",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "id": "experimentos",
+      "type": "database",
+      "label": "Experimentos",
+      "sublabel": "SQLite en IndexedDB",
+      "pos": [
+        685,
+        577
+      ],
+      "size": [
+        202,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/lab/experiments.ts",
+          "label": "Archivo local de pruebas",
+          "line": 16
+        },
+        {
+          "path": "src/lab/experiments.sql",
+          "label": "Esquema SQL"
+        }
+      ]
+    },
+    {
+      "id": "motor",
+      "type": "frontend",
+      "label": "Motor del péndulo",
+      "sublabel": "C++ compilado a WebAssembly",
+      "pos": [
+        1000,
+        446
+      ],
+      "size": [
+        202,
+        82
+      ],
+      "sources": [
+        {
+          "path": "native/pendulum.cpp",
+          "label": "Ecuaciones del péndulo"
+        },
+        {
+          "path": "scripts/build_pendulum.py",
+          "label": "Compilación con Python y Zig"
+        },
+        {
+          "path": "src/lab/pendulum.ts",
+          "line": 35,
+          "label": "Instancia WebAssembly"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "publica-fotos",
+      "from": "gestion",
+      "to": "github",
+      "label": "API autenticada",
+      "variant": "security"
+    },
+    {
+      "id": "despliega",
+      "from": "github",
+      "to": "vercel",
+      "label": "Publica main"
+    },
+    {
+      "id": "sirve",
+      "from": "vercel",
+      "to": "portal",
+      "label": "Sirve la web"
+    },
+    {
+      "id": "visita",
+      "from": "visitante",
+      "to": "portal",
+      "label": "Navega por HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "visita-museo",
+      "from": "portal",
+      "to": "museo",
+      "label": "Abre el museo",
+      "labelDy": 14
+    },
+    {
+      "id": "ver-archivo",
+      "from": "museo",
+      "to": "archivo",
+      "label": "Abre el recorrido"
+    },
+    {
+      "id": "ingreso",
+      "from": "portal",
+      "to": "intranet",
+      "label": "Acceso de intranet"
+    },
+    {
+      "id": "consulta",
+      "from": "portal",
+      "to": "academia",
+      "label": "Consulta recursos",
+      "labelDy": 42
+    },
+    {
+      "id": "practica",
+      "from": "portal",
+      "to": "laboratorio",
+      "label": "Abre Laboratorios"
+    },
+    {
+      "id": "guarda",
+      "from": "laboratorio",
+      "to": "experimentos",
+      "label": "Guarda pruebas",
+      "labelAt": [
+        786,
+        550
+      ]
+    },
+    {
+      "id": "simula",
+      "from": "laboratorio",
+      "to": "motor",
+      "label": "Calcula el movimiento"
+    }
+  ]
+}

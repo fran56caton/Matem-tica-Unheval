@@ -4,26 +4,27 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import type { Connect, Plugin } from 'vite';
 
-function museumDirectory(): Plugin {
+function publicRoutes(): Plugin {
+  const directories = ['/museo/recorrido', '/arquitectura'];
   const serveIndex: Connect.NextHandleFunction = (request, response, next) => {
     const url = request.url || '';
     const [pathname, query] = url.split(/\?(.*)/s, 2);
     if (pathname === '/museo/gestion' || pathname === '/museo/gestion/') {
       request.url = '/gestion-museo.html' + (query ? `?${query}` : '');
     }
-    if (pathname === '/museo/recorrido') {
-      response.writeHead(308, { Location: `/museo/recorrido/${query ? `?${query}` : ''}` });
+    if (directories.includes(pathname)) {
+      response.writeHead(308, { Location: `${pathname}/${query ? `?${query}` : ''}` });
       response.end();
       return;
     }
-    if (pathname === '/museo/recorrido/') {
-      request.url = url.replace('/museo/recorrido/', '/museo/recorrido/index.html');
+    if (pathname.endsWith('/') && directories.includes(pathname.slice(0, -1))) {
+      request.url = `${pathname}index.html${query ? `?${query}` : ''}`;
     }
     next();
   };
 
   return {
-    name: 'museum-directory',
+    name: 'public-routes',
     configureServer(server) { server.middlewares.use(serveIndex); },
     configurePreviewServer(server) { server.middlewares.use(serveIndex); },
   };
@@ -31,7 +32,7 @@ function museumDirectory(): Plugin {
 
 export default defineConfig(() => {
   return {
-    plugins: [museumDirectory(), react(), tailwindcss()],
+    plugins: [publicRoutes(), react(), tailwindcss()],
     build: {
       rollupOptions: {
         input: {

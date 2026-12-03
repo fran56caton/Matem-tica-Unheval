@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explora la arquitectura del portal de Matemática y Física de la UNHEVAL. Del museo 3D y el simulador del péndulo a la publicación con GitHub y Vercel.">
+  <meta name="theme-color" content="#101d29">
+  <title>Arquitectura del portal · Matemática y Física UNHEVAL</title>
+  <link rel="icon" href="/museo/recorrido/media/logo-escuela.webp" type="image/webp">
+  <link rel="stylesheet" href="/museo/recorrido/identidad.css">
+  <link rel="stylesheet" href="/arquitectura/presentacion.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="masthead">
+    <div class="wrap masthead__inner">
+      <a class="brand" href="/">
+        <img src="/museo/recorrido/media/logo-escuela.webp" width="38" height="44" alt="">
+        <span>Matemática y Física <small>UNHEVAL · Huánuco</small></span>
+      </a>
+      <nav aria-label="Enlaces del proyecto">
+        <a href="/">Volver al portal</a>
+        <a href="https://github.com/fran56caton/Matem-tica-Unheval">Código en GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero__inner">
+        <div>
+          <h1 id="title">Cómo funciona <em>el portal</em></h1>
+          <p>Arquitectura de Matemática y Física de la UNHEVAL. Desde el navegador que abre el museo y ejecuta el péndulo hasta la actualización de fotos con GitHub y Vercel.</p>
+          <div class="actions">
+            <a class="button button--primary" href="#diagrama">Explorar el diagrama</a>
+            <a class="button" href="#capas">Ver tecnologías</a>
+          </div>
+        </div>
+        <nav class="hero__index" aria-label="Recorridos de la presentación">
+          <a href="#visita"><strong>Visita pública</strong><span>Del portal al museo 3D</span></a>
+          <a href="#pendulo"><strong>Experimento</strong><span>De los controles al cálculo y al guardado</span></a>
+          <a href="#publicacion"><strong>Publicación</strong><span>De una foto del museo al sitio en producción</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="wrap section" id="diagrama" aria-labelledby="diagram-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="diagram-title">Diagrama interactivo</h2>
+          <p>Elige una vista o abre los enlaces <strong>SRC</strong> de los bloques para consultar el código. Los controles de Archify están en inglés.</p>
+        </div>
+        <a class="button" href="/arquitectura/diagrama.html">Abrir visor completo</a>
+      </div>
+      <div class="diagram">
+        <iframe src="/arquitectura/diagrama.html" title="Diagrama interactivo de la arquitectura UNHEVAL" loading="lazy"></iframe>
+        <a class="diagram__preview" href="/arquitectura/diagrama.html" aria-label="Abrir el diagrama interactivo en pantalla completa">
+          <img src="/arquitectura/diagrama.webp" alt="Vista de la arquitectura con el visitante, el portal, el museo, el laboratorio y la publicación" width="1440" height="900" loading="lazy" decoding="async">
+        </a>
+      </div>
+    </section>
+
+    <section class="walkthrough" aria-labelledby="walkthrough-title">
+      <div class="wrap section">
+        <h2 id="walkthrough-title">Tres recorridos para demostrarlo</h2>
+        <div class="walkthrough__list">
+          <article id="visita">
+            <h3>Visita pública</h3>
+            <p>Vercel entrega los archivos del sitio. React abre la malla, los documentos, docentes y otras secciones. En el museo, JavaScript filtra el archivo y Three.js dibuja las salas 3D.</p>
+            <a href="/museo/recorrido/">Recorrer el museo 3D</a>
+          </article>
+          <article id="pendulo">
+            <h3>Experimento</h3>
+            <p>React pasa la longitud, la gravedad y el ángulo al motor C++ compilado a WebAssembly. La interfaz grafica el movimiento. Al guardar, la base SQLite se conserva en IndexedDB del navegador.</p>
+            <a href="/laboratorios#pendulo">Probar el péndulo</a>
+          </article>
+          <article id="publicacion">
+            <h3>Publicación</h3>
+            <p>El panel prepara la foto y su miniatura. La API de GitHub registra los archivos y la ficha del catálogo en un commit. Vercel construye y publica el contenido de <code>main</code>.</p>
+            <a href="https://github.com/fran56caton/Matem-tica-Unheval/blob/main/src/lib/museumPublisher.ts">Ver cómo se publica una foto</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="capas" aria-labelledby="layers-title">
+      <h2 id="layers-title">Capas y lenguajes</h2>
+      <div class="technical">
+        <dl class="responsibilities">
+          <div><dt>Frontend</dt><dd>React, TypeScript y JavaScript ejecutan la navegación, el panel de fotos y las interfaces de museo y Laboratorios.</dd></div>
+          <div><dt>Backend externo</dt><dd>GitHub recibe las escrituras autorizadas y guarda el catálogo con el historial de cambios.</dd></div>
+          <div><dt>Datos del experimento</dt><dd>SQL define el esquema de SQLite. IndexedDB conserva las pruebas en el dispositivo donde se guardaron.</dd></div>
+          <div><dt>Compilación y alojamiento</dt><dd>Vite prepara los archivos estáticos. Python y Zig construyen el motor de física. Vercel entrega el sitio.</dd></div>
+        </dl>
+
+        <table class="languages" aria-label="Lenguajes del repositorio y su función">
+          <thead><tr><th scope="col">Lenguaje</th><th scope="col">Uso en el proyecto</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">TypeScript</th><td>Portal, controles del laboratorio y panel de fotos.</td></tr>
+            <tr><th scope="row">JavaScript</th><td>Álbum, buscador y recorrido 3D.</td></tr>
+            <tr><th scope="row">HTML</th><td>Entradas del portal, del museo y de la presentación.</td></tr>
+            <tr><th scope="row">CSS</th><td>Identidad visual y adaptación a pantallas.</td></tr>
+            <tr><th scope="row">C++</th><td>Cálculo del movimiento del péndulo en WebAssembly.</td></tr>
+            <tr><th scope="row">Python</th><td>Preparación y verificación del binario WebAssembly.</td></tr>
+            <tr><th scope="row">SQL</th><td>Esquema y operaciones de los experimentos guardados.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">La intranet ya muestra su formulario. La autenticación institucional sigue pendiente de habilitación.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>Matemática y Física · UNHEVAL</span>
+      <a href="https://github.com/fran56caton/Matem-tica-Unheval/blob/main/docs/arquitectura/unheval.architecture.json">Especificación del diagrama</a>
+    </div>
+  </footer>
+</body>
+</html>

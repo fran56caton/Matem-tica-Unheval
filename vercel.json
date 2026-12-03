@@ -3,11 +3,13 @@
   "redirects": [
     { "source": "/museo/gestion/", "destination": "/museo/gestion", "permanent": true },
     { "source": "/museo/recorrido", "destination": "/museo/recorrido/", "permanent": true },
+    { "source": "/arquitectura", "destination": "/arquitectura/", "permanent": true },
     { "source": "/admin/:path*", "destination": "/intranet", "permanent": false }
   ],
   "rewrites": [
     { "source": "/museo/gestion", "destination": "/gestion-museo.html" },
     { "source": "/museo/recorrido/", "destination": "/museo/recorrido/index.html" },
+    { "source": "/arquitectura/", "destination": "/arquitectura/index.html" },
     { "source": "/:page(malla-curricular|documentos|plana-docente|investigacion|museo|laboratorios|biblioteca|autoridades-estudiantiles|perfil-objetivos|promociones|intranet)/", "destination": "/index.html" },
     { "source": "/:page(malla-curricular|documentos|plana-docente|investigacion|museo|laboratorios|biblioteca|autoridades-estudiantiles|perfil-objetivos|promociones|intranet)", "destination": "/index.html" }
   ],

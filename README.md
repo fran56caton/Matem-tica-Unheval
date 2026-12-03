@@ -2,7 +2,7 @@
 
 Portal web para la Escuela Profesional de Matemática y Física de la Universidad Nacional Hermilio Valdizán, en Huánuco. Reúne la información académica de la carrera, su memoria en un museo digital y un laboratorio virtual para experimentar con el movimiento de un péndulo.
 
-**[Visitar el portal](https://matem-tica-unheval.vercel.app/)** · [Explorar el museo](https://matem-tica-unheval.vercel.app/museo/recorrido/) · [Probar el péndulo](https://matem-tica-unheval.vercel.app/laboratorios#pendulo)
+**[Visitar el portal](https://matem-tica-unheval.vercel.app/)** · [Explorar el museo](https://matem-tica-unheval.vercel.app/museo/recorrido/) · [Probar el péndulo](https://matem-tica-unheval.vercel.app/laboratorios#pendulo) · [Explorar la arquitectura](https://matem-tica-unheval.vercel.app/arquitectura/)
 
 [![Portada del portal de Matemática y Física de la UNHEVAL](docs/previews/portal.webp)](https://matem-tica-unheval.vercel.app/)
 
@@ -14,6 +14,12 @@ Portal web para la Escuela Profesional de Matemática y Física de la Universida
 | Recorre las salas o busca fotos y videos de promociones, danzas, desfiles y actividades universitarias en [el archivo](https://matem-tica-unheval.vercel.app/museo/recorrido/#archivo). | Cambia las condiciones de la prueba, observa la oscilación y guarda experimentos para repetirlos en el mismo navegador. |
 
 El portal también reúne la [malla curricular](https://matem-tica-unheval.vercel.app/malla-curricular), los [perfiles y objetivos académicos](https://matem-tica-unheval.vercel.app/perfil-objetivos) y los [documentos oficiales](https://matem-tica-unheval.vercel.app/documentos) de la carrera.
+
+## Arquitectura interactiva
+
+[![Mapa del frontend, el museo 3D, el motor WebAssembly y la publicación mediante GitHub y Vercel](public/arquitectura/diagrama.webp)](https://matem-tica-unheval.vercel.app/arquitectura/)
+
+**[Abrir la presentación técnica](https://matem-tica-unheval.vercel.app/arquitectura/)** para seguir una visita, ejecutar el recorrido del péndulo o ver cómo se publica una foto. El diagrama enlaza al código responsable de cada parte. [Abrir solo el diagrama](https://matem-tica-unheval.vercel.app/arquitectura/diagrama.html) · [Ver la especificación de Archify](docs/arquitectura/unheval.architecture.json)
 
 ## Ejecutar en local
 
@@ -36,7 +42,8 @@ Abre [localhost:3000](http://localhost:3000). Para comprobar los tipos y generar
 | Museo y recorrido | [JavaScript del entorno 3D](museo-src/scene.js) y [galería pública](public/museo/recorrido/) con fotos, videos y fichas. |
 | Motor del péndulo | [C++](native/pendulum.cpp) compilado a WebAssembly con [Python y Zig](scripts/build_pendulum.py). |
 | Experimentos | [Esquema SQL](src/lab/experiments.sql) y SQLite mediante `sql.js`. Los datos se guardan en IndexedDB en el navegador. |
-| Publicación | GitHub aloja el código y el material del museo. Vercel compila y publica `main`. |
+| Backend externo | El panel de gestión utiliza la [API de GitHub](src/lib/museumPublisher.ts) para publicar imágenes y fichas en un commit. |
+| Publicación | Vite genera los archivos estáticos. Vercel aloja el sitio y despliega los cambios de `main`. |
 
 ## Mantener el proyecto
 
