@@ -1,7 +1,7 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { adminId, managedPhotos, MuseumError, publishPhotos, stagePhoto, verifyAdministrator, type StagedPhoto } from '../server/museumGithub';
-import type { PhotoDetails } from '../src/lib/museumPhotoData';
+import { adminId, managedPhotos, MuseumError, publishPhotos, stagePhoto, verifyAdministrator, type StagedPhoto } from '../server/museumGithub.js';
+import type { PhotoDetails } from '../src/lib/museumPhotoData.js';
 
 type Request = IncomingMessage & { body?: unknown };
 type Session = { id: number; login: string; token: string; exp: number };

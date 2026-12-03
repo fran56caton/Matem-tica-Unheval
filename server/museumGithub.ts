@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import {
   panelCatalogPath, parsePanelCatalog, photoDetails, serializePanelCatalog,
   type MuseumPhoto, type PhotoDetails,
-} from '../src/lib/museumPhotoData';
+} from '../src/lib/museumPhotoData.js';
 
 const api = 'https://api.github.com';
 const repo = '/repos/fran56caton/Matem-tica-Unheval';
