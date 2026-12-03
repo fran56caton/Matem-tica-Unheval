@@ -2,3 +2,6 @@ native/pendulum.cpp linguist-language=C++ linguist-detectable
 scripts/build_pendulum.py linguist-language=Python linguist-detectable
 src/lab/experiments.sql linguist-language=SQL linguist-detectable
 public/arquitectura/diagrama.html linguist-generated
+native/laboratory/*.cpp linguist-language=C++ linguist-detectable
+native/laboratory/*.hpp linguist-language=C++ linguist-detectable
+server/laboratory/*.php linguist-language=PHP linguist-detectable
