@@ -1,0 +1,1 @@
+window.MUSEUM_PANEL_APORTES = [];

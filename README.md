@@ -34,6 +34,15 @@ ficha en [aportes.js](public/museo/recorrido/aportes.js), con un identificador
 `npm run build` los incluye en `dist`. El museo funciona sin iniciar sesión,
 sin claves y sin servicios externos para cargar el álbum.
 
+El panel `/museo/gestion` prepara lotes de fotos y edita fichas publicadas
+desde el panel. Se accede con un token de GitHub de permisos detallados para
+`fran56caton/Matem-tica-Unheval` y permiso **Contents: Read and write**.
+El panel conserva la credencial en memoria durante la sesión y envía las
+operaciones directamente a GitHub. Publicar crea un único commit en `main`
+con las imágenes WebP, sus miniaturas y
+[el catálogo del panel](public/museo/recorrido/panel-aportes.js). La integración
+de GitHub con Vercel publica el commit. Los archivos y las fichas son públicos.
+
 El código fuente del entorno 3D está en [museo-src/scene.js](museo-src/scene.js).
 El navegador usa el paquete preparado `public/museo/recorrido/spatial.js`.
 La portada y el recorrido comparten las fuentes y la paleta de

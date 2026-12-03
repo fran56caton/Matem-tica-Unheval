@@ -1,6 +1,7 @@
 import { ArrowUpRight, Play } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { museumMedia, museumPath } from './MuseumEntrance';
+import { parsePanelCatalog, type MuseumPhoto } from '../lib/museumPhotoData';
 
 type MuseumClip = {
   id: string;
@@ -153,8 +154,18 @@ const photographs = [
 
 export function Recuerdos() {
   const [selected, setSelected] = useState(0);
+  const [panelPhotos, setPanelPhotos] = useState<MuseumPhoto[]>([]);
   const clip = clips[selected];
   const facebookUrl = clip.source === 'facebook' ? clip.url : null;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${museumPath}panel-aportes.js`, { signal: controller.signal })
+      .then((response) => response.ok ? response.text() : '')
+      .then((text) => { if (text && !controller.signal.aborted) setPanelPhotos(parsePanelCatalog(text)); })
+      .catch(() => { /* The original gallery is available when the optional catalog fails. */ });
+    return () => controller.abort();
+  }, []);
 
   return (
     <section className="school-memories" id="recuerdos" aria-labelledby="recuerdos-title">
@@ -200,6 +211,15 @@ export function Recuerdos() {
         </div>
         <h3 className="school-memories__photo-title" id="fotografias">Fotografías de la carrera</h3>
         <div className="school-memories__photos" role="group" aria-labelledby="fotografias">
+          {panelPhotos.map(({ id, title, description, alt, thumb, width, height }) => (
+            <figure key={id}>
+              <a href={`${museumPath}#pieza=${id}`} aria-label={`Abrir foto: ${title}`}>
+                <img src={museumPath + thumb} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+              <figcaption><strong>{title}</strong><p>{description}</p></figcaption>
+            </figure>
+          ))}
           {photographs.map(({ id, title, caption, folder = museumMedia, dimensions: [width, height] }) => (
             <figure key={id}>
               <a href={`${museumPath}#pieza=${id}`} aria-label={`Abrir foto: ${title}`}>

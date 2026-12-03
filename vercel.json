@@ -1,12 +1,30 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
+    { "source": "/museo/gestion/", "destination": "/museo/gestion", "permanent": true },
     { "source": "/museo/recorrido", "destination": "/museo/recorrido/", "permanent": true },
     { "source": "/admin/:path*", "destination": "/intranet", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/museo/gestion", "destination": "/gestion-museo.html" },
     { "source": "/museo/recorrido/", "destination": "/museo/recorrido/index.html" },
     { "source": "/:page(malla-curricular|documentos|plana-docente|investigacion|museo|laboratorios|biblioteca|autoridades-estudiantiles|perfil-objetivos|promociones|intranet)/", "destination": "/index.html" },
     { "source": "/:page(malla-curricular|documentos|plana-docente|investigacion|museo|laboratorios|biblioteca|autoridades-estudiantiles|perfil-objetivos|promociones|intranet)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/museo/gestion",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    },
+    {
+      "source": "/gestion-museo.html",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    }
   ]
 }

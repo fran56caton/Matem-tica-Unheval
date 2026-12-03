@@ -37,6 +37,7 @@ export function IntranetLogin() {
           <button type="submit" className="intranet__submit">Ingresar</button>
           <p className="intranet__status" role="status">{status}</p>
         </form>
+        <a className="intranet__back" href="/museo/gestion">Gestión de fotos del museo</a>
       </section>
     </main>
   );

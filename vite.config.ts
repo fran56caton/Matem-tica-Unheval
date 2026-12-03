@@ -8,6 +8,9 @@ function museumDirectory(): Plugin {
   const serveIndex: Connect.NextHandleFunction = (request, response, next) => {
     const url = request.url || '';
     const [pathname, query] = url.split(/\?(.*)/s, 2);
+    if (pathname === '/museo/gestion' || pathname === '/museo/gestion/') {
+      request.url = '/gestion-museo.html' + (query ? `?${query}` : '');
+    }
     if (pathname === '/museo/recorrido') {
       response.writeHead(308, { Location: `/museo/recorrido/${query ? `?${query}` : ''}` });
       response.end();
@@ -29,6 +32,14 @@ function museumDirectory(): Plugin {
 export default defineConfig(() => {
   return {
     plugins: [museumDirectory(), react(), tailwindcss()],
+    build: {
+      rollupOptions: {
+        input: {
+          home: path.resolve(__dirname, 'index.html'),
+          museumAdmin: path.resolve(__dirname, 'gestion-museo.html'),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

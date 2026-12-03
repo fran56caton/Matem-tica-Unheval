@@ -1,7 +1,7 @@
 'use strict';
 
 const { rooms, pieces: originalPieces, pending } = window.MUSEUM;
-const contributions = window.MUSEUM_APORTES ?? [];
+const contributions = [...(window.MUSEUM_PANEL_APORTES ?? []), ...(window.MUSEUM_APORTES ?? [])];
 const illustratedCollections = new Set(contributions.map(piece => piece.collection));
 const pieces = [...contributions, ...originalPieces.filter(piece => !piece.reference || !illustratedCollections.has(piece.collection))];
 const referenceReplacements = new Map(originalPieces

@@ -1,0 +1,74 @@
+body { margin: 0; }
+.museum-admin, .museum-admin * { box-sizing: border-box; }
+.museum-admin {
+  min-height: 100svh;
+  padding: clamp(18px, 5vw, 58px);
+  background: var(--school-navy);
+  color: var(--school-ivory);
+  font-family: var(--school-sans);
+}
+.museum-admin__wrap { max-width: 1080px; margin-inline: auto; }
+.museum-admin__header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.museum-admin a { color: var(--school-gold); text-underline-offset: .24em; }
+.museum-admin__back, .museum-admin__access a, .museum-admin__commit { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.museum-admin h1, .museum-admin h2 { font-family: var(--school-serif); font-weight: 400; line-height: 1; }
+.museum-admin h1 { font-size: clamp(3rem, 8vw, 5.8rem); letter-spacing: -.02em; margin: 20px 0 24px; }
+.museum-admin h2 { margin: 0 0 12px; font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.museum-admin p { margin: 0; color: #c6d2da; line-height: 1.55; }
+.museum-admin__access { max-width: 550px; padding: clamp(18px, 4vw, 34px); border: 1px solid #586c7c; background: #172935; }
+.museum-admin__login { display: grid; gap: 8px; margin-top: 12px; }
+.museum-admin__login button { justify-self: start; }
+.museum-admin label { display: grid; gap: 6px; font-size: .88rem; font-weight: 700; min-width: 0; }
+.museum-admin :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 6px 9px;
+  border: 1px solid #697c8b;
+  border-radius: 0;
+  background: #0e1b26;
+  color: var(--school-ivory);
+  font: 400 1rem/1.35 var(--school-sans);
+  color-scheme: dark;
+}
+.museum-admin textarea { resize: vertical; }
+.museum-admin :is(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--school-gold); outline-offset: 4px; }
+.museum-admin :is(.museum-admin__primary, .museum-admin__button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid #84919b;
+  background: transparent;
+  color: inherit;
+  font: 750 .86rem/1.3 var(--school-sans);
+  cursor: pointer;
+}
+.museum-admin .museum-admin__primary { background: var(--school-gold); border-color: var(--school-gold); color: var(--school-navy); }
+.museum-admin .museum-admin__primary:hover:enabled { background: var(--school-ivory); }
+.museum-admin .museum-admin__button:hover:enabled { border-color: var(--school-gold); }
+.museum-admin button:disabled { opacity: .55; cursor: default; }
+.museum-admin .museum-admin__account { margin-bottom: 25px; }
+.museum-admin__editor-head, .museum-admin__publish, .museum-admin__catalog li { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px; }
+.museum-admin__editor-head { padding-block: 24px; border-top: 1px solid #586c7c; }
+.museum-admin__drafts { display: grid; gap: 16px; }
+.museum-admin fieldset { margin: 0; min-width: 0; padding: 15px; border: 1px solid #586c7c; background: #172935; }
+.museum-admin legend { max-width: 100%; padding-inline: 6px; font-weight: 700; overflow-wrap: anywhere; }
+.museum-admin__draft-body { display: grid; grid-template-columns: minmax(175px, 30%) minmax(0, 1fr); gap: 16px; }
+.museum-admin__draft-body > img { width: 100%; max-height: 250px; object-fit: contain; background: #0c1823; }
+.museum-admin__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.museum-admin__fields button { justify-self: start; }
+.museum-admin__full { grid-column: 1 / -1; }
+.museum-admin__catalog { margin-top: clamp(40px, 7vw, 78px); }
+.museum-admin__catalog ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #586c7c; }
+.museum-admin__catalog li { padding-block: 10px; border-bottom: 1px solid #586c7c; overflow-wrap: anywhere; }
+.museum-admin .museum-admin__alert, .museum-admin .museum-admin__notice { margin-top: 15px; color: var(--school-gold); overflow-wrap: anywhere; }
+
+@media (max-width: 620px) {
+  .museum-admin__draft-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 410px) {
+  .museum-admin__fields { grid-template-columns: minmax(0, 1fr); }
+}
