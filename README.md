@@ -32,6 +32,17 @@ El museo reúne fotografías y videos de promociones, celebraciones, actividades
 
 [Ver la arquitectura interactiva](https://matem-tica-unheval.vercel.app/arquitectura/)
 
+### Lenguajes del código
+
+| Lenguaje | Porcentaje | Lenguaje | Porcentaje |
+| --- | ---: | --- | ---: |
+| TypeScript | 47,47 % | C++ | 3,39 % |
+| CSS | 21,47 % | PHP | 2,38 % |
+| JavaScript | 19,97 % | Python | 0,30 % |
+| HTML | 4,93 % | SQL | 0,09 % |
+
+Medición con GitHub Linguist sobre el código de la rama principal. Next.js es un framework y sus archivos se contabilizan bajo TypeScript.
+
 ## Desarrollo local
 
 Requiere Node.js 24.18 o posterior dentro de la rama 24 y npm 11.16 o posterior.
