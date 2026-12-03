@@ -5,9 +5,9 @@ use Unheval\Laboratory\Practice;
 use Unheval\Laboratory\Reference;
 use Unheval\Laboratory\Report;
 
-require_once __DIR__ . '/../server/laboratory/Practice.php';
-require_once __DIR__ . '/../server/laboratory/Reference.php';
-require_once __DIR__ . '/../server/laboratory/Report.php';
+require_once __DIR__ . '/Practice.php';
+require_once __DIR__ . '/Reference.php';
+require_once __DIR__ . '/Report.php';
 
 function respond(int $status, array $payload): never
 {

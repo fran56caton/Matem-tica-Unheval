@@ -17,7 +17,7 @@ El portal también reúne la [malla curricular](https://matem-tica-unheval.verce
 
 ## Laboratorio virtual
 
-Las prácticas abarcan trayectorias, osciladores, órbitas, colisiones, circuitos RC, interferencia, lentes, difusión térmica, integración y probabilidad. Cada una incluye parámetros, escenarios, gráficas, exportación CSV y un ejercicio guiado. La API de PHP valida la predicción contra una referencia independiente y genera un informe Markdown con el desarrollo, el error y las observaciones del estudiante.
+Las prácticas abarcan trayectorias, osciladores, órbitas, colisiones, circuitos RC, interferencia, lentes, difusión térmica, integración y probabilidad. Cada una incluye parámetros, escenarios, gráficas, exportación CSV y un ejercicio guiado. La interfaz usa Arial y toma como referencia los principios de exploración de [PhET](https://phet.colorado.edu/en/research). La API de PHP valida la predicción contra una referencia independiente y genera un informe Markdown con el desarrollo, el error y las observaciones del estudiante.
 
 **[Explorar las diez prácticas](https://matem-tica-unheval.vercel.app/simuladores/)** · [Probar el péndulo](https://matem-tica-unheval.vercel.app/laboratorios#pendulo)
 
@@ -29,7 +29,7 @@ Las prácticas abarcan trayectorias, osciladores, órbitas, colisiones, circuito
 
 ## Ejecutar en local
 
-Necesitas Node.js 22.12 o posterior en una rama LTS y npm. El portal, el museo y el laboratorio se pueden explorar sin credenciales.
+Necesitas Node.js 24.18 o posterior dentro de la rama 24 y npm 11.16 o posterior. El portal, el museo y el laboratorio se pueden explorar sin credenciales.
 
 ```sh
 git clone https://github.com/fran56caton/Matem-tica-Unheval.git
@@ -48,11 +48,11 @@ Abre [localhost:3000](http://localhost:3000). Para comprobar los tipos y generar
 | Museo y recorrido | [JavaScript del entorno 3D](museo-src/scene.js) y [galería pública](public/museo/recorrido/) con fotos, videos y fichas. |
 | Laboratorio virtual | [Next.js App Router y React](apps/simulators/) generan la galería y cada práctica en TypeScript. |
 | Motores de simulación | [C++20 y WebAssembly](native/laboratory/) ejecutan los modelos y entregan mediciones al navegador. |
-| Evaluación e informes | [API de PHP](api/lab-report.php) con [validación, fórmulas e informes](server/laboratory/). La evaluación no requiere cuentas ni guarda las entregas. |
+| Evaluación e informes | [API de PHP](server/laboratory/endpoint.php) con [validación, fórmulas e informes](server/laboratory/). PHP se ejecuta en WebAssembly dentro de una función Node.js. La evaluación no requiere cuentas ni guarda las entregas. |
 | Motor del péndulo | [C++](native/pendulum.cpp) compilado a WebAssembly con [Python y Zig](scripts/build_pendulum.py). |
 | Experimentos | [Esquema SQL](src/lab/experiments.sql) y SQLite mediante `sql.js`. Los datos se guardan en IndexedDB en el navegador. |
 | Publicación de fotos | La [función de Vercel](api/museum-admin.ts) autoriza al editor y utiliza la [API de GitHub](server/museumGithub.ts) para publicar imágenes y fichas en un commit. |
-| Publicación | Vite arma el portal, Next.js exporta las prácticas y Vercel sirve ambos junto con sus funciones PHP y Node.js. |
+| Publicación | Vite arma el portal, Next.js exporta las prácticas y Vercel sirve ambos. Una función Node.js aloja el intérprete PHP de evaluación. |
 
 ## Mantener el proyecto
 
