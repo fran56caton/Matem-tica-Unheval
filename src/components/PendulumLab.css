@@ -1,37 +1,40 @@
 .pendulum {
-  --lab-line: #3b4f60;
-  --lab-muted: #c2cbd3;
-  background: var(--school-navy);
-  color: var(--school-ivory);
+  --lab-line: #dcd6c9;
+  --lab-muted: #4b5a63;
+  --lab-stage-line: #3b4f60;
+  --lab-stage-muted: #c2cbd3;
+  background: #f8f5ee;
+  color: var(--school-navy);
   font-family: var(--school-sans);
-  padding-block: clamp(42px, 7vw, 88px);
+  padding-block: clamp(26px, 4vw, 54px);
+  border: 1px solid var(--lab-line);
   scroll-margin-top: 132px;
 }
 
 .pendulum__wrap { width: min(100% - 32px, 1200px); margin-inline: auto; }
 .pendulum__intro { margin-bottom: clamp(24px, 4vw, 42px); }
-.pendulum__intro h2 { margin: 0 0 14px; font: 400 clamp(2.9rem, 7.4vw, 5.8rem)/.97 var(--school-serif); }
+.pendulum__intro h2 { margin: 0 0 10px; font: 400 clamp(2.55rem, 5vw, 4.2rem)/.97 var(--school-serif); }
 .pendulum__intro p, .pendulum__saved p { color: var(--lab-muted); line-height: 1.55; max-width: 68ch; }
 .pendulum__workbench { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); border: 1px solid var(--lab-line); }
-.pendulum__stage { min-width: 0; background: #0c1823; }
+.pendulum__stage { min-width: 0; background: #0c1823; color: var(--school-ivory); }
 .pendulum__diagram { display: block; width: 100%; height: auto; }
-.pendulum__measurements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--lab-line); }
+.pendulum__measurements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--lab-stage-line); }
 .pendulum__measurements div { padding: 10px clamp(8px, 2vw, 22px); }
-.pendulum__measurements div + div { border-inline-start: 1px solid var(--lab-line); }
-.pendulum__measurements dt { font-size: .77rem; color: var(--lab-muted); }
+.pendulum__measurements div + div { border-inline-start: 1px solid var(--lab-stage-line); }
+.pendulum__measurements dt { font-size: .77rem; color: var(--lab-stage-muted); }
 .pendulum__measurements dd { color: var(--school-gold); font-size: clamp(.98rem, 2.6vw, 1.6rem); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pendulum__measurements dd span { font-size: .7em; font-weight: 500; }
 .pendulum__transport { padding: 12px clamp(8px, 2vw, 22px); background: #0c1823; }
-.pendulum__transport p { margin-top: 8px; color: var(--lab-muted); }
+.pendulum__transport p { margin-top: 8px; color: var(--lab-stage-muted); }
 .pendulum__chart { padding: 16px 10px 6px; }
-.pendulum__chart h3 { margin-inline: 10px; font-size: .88rem; font-weight: 700; }
+.pendulum__chart h3 { margin-inline: 10px; color: var(--school-ivory); font-size: .88rem; font-weight: 700; }
 .pendulum__chart canvas { display: block; width: 100%; height: auto; }
-.pendulum__controls { min-width: 0; padding: clamp(16px, 3vw, 34px); border-inline-start: 1px solid var(--lab-line); }
-.pendulum__controls h3, .pendulum__saved h3 { font: 400 clamp(2rem, 4vw, 2.7rem)/1 var(--school-serif); margin-bottom: 15px; }
+.pendulum__controls { min-width: 0; padding: clamp(16px, 3vw, 34px); border-inline-start: 1px solid var(--lab-line); background: #fff; }
+.pendulum__controls h3, .pendulum__saved h3 { font: 400 clamp(2rem, 3.6vw, 2.7rem)/1 var(--school-serif); margin-bottom: 14px; }
 .pendulum__range { display: block; margin-top: 14px; }
 .pendulum__range-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
-.pendulum__range-label span { color: var(--school-gold); font-variant-numeric: tabular-nums; }
-.pendulum__range input { display: block; width: 100%; min-height: 44px; scroll-margin-block-start: 150px; accent-color: var(--school-gold); cursor: pointer; }
+.pendulum__range-label span { color: #825023; font-weight: 750; font-variant-numeric: tabular-nums; }
+.pendulum__range input { display: block; width: 100%; min-height: 44px; scroll-margin-block-start: 150px; accent-color: #825023; cursor: pointer; }
 .pendulum__presets, .pendulum__actions, .pendulum__save > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .pendulum button {
   display: inline-flex;
@@ -41,17 +44,21 @@
   min-height: 44px;
   min-width: 44px;
   border: 1px solid #6c7b88;
+  border-radius: 3px;
   padding: 7px 11px;
   font-size: .85rem;
   font-weight: 750;
   cursor: pointer;
 }
-.pendulum button:hover:enabled { border-color: var(--school-gold); }
+.pendulum button:hover:enabled { border-color: #825023; }
 .pendulum button:disabled { opacity: .5; cursor: default; }
-.pendulum button[aria-pressed="true"] { color: var(--school-gold); border-color: var(--school-gold); }
+.pendulum button[aria-pressed="true"] { color: #6d401d; border-color: #825023; background: #f4ebdc; }
+.pendulum__transport button, .pendulum__transport button:hover:enabled { color: var(--school-ivory); }
+.pendulum__transport button:hover:enabled { border-color: var(--school-gold); }
 .pendulum button.pendulum__primary { color: var(--school-navy); background: var(--school-gold); border-color: var(--school-gold); }
 .pendulum button.pendulum__primary:hover:enabled { background: var(--school-ivory); }
-.pendulum :is(button, input):focus-visible { outline: 2px solid var(--school-gold); outline-offset: 3px; }
+.pendulum :is(button, input):focus-visible { outline: 2px solid #96591f; outline-offset: 3px; }
+.pendulum__transport button:focus-visible { outline-color: var(--school-gold); }
 .pendulum__periods { margin-block: 20px; border-top: 1px solid var(--lab-line); }
 .pendulum__periods div { display: flex; gap: 8px 12px; justify-content: space-between; padding-block: 10px; border-bottom: 1px solid var(--lab-line); }
 .pendulum__periods dt { font-size: .86rem; color: var(--lab-muted); }
@@ -66,8 +73,8 @@
   min-height: 44px;
   padding-inline: 10px;
   border: 1px solid #6c7b88;
-  background: #0c1823;
-  color: var(--school-ivory);
+  background: #fff;
+  color: var(--school-navy);
   font-size: 1rem;
 }
 .pendulum__save input::placeholder { color: var(--lab-muted); }
@@ -84,5 +91,5 @@
   .pendulum__controls { border-inline-start: 0; border-top: 1px solid var(--lab-line); }
   .pendulum__stage { display: contents; }
   .pendulum__diagram, .pendulum__measurements, .pendulum__chart { background: #0c1823; }
-  .pendulum__chart { order: 1; border-top: 1px solid var(--lab-line); }
+  .pendulum__chart { order: 1; border-top: 1px solid var(--lab-stage-line); }
 }

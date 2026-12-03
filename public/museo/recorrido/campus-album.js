@@ -113,34 +113,10 @@ window.mountMuseumAlbum = ({
     updateLabel();
   }
 
-  function stageAction(control, action) {
-    let touch;
-    let handledAt = -Infinity;
-    control.addEventListener('pointerdown', event => {
-      if (event.pointerType === 'touch' && event.isPrimary) {
-        touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
-      }
-    });
-    control.addEventListener('pointercancel', () => { touch = undefined; });
-    control.addEventListener('pointerup', event => {
-      if (event.pointerId !== touch?.id) return;
-      const distance = Math.hypot(event.clientX - touch.x, event.clientY - touch.y);
-      touch = undefined;
-      const hit = document.elementFromPoint(event.clientX, event.clientY);
-      if (distance > 12 || !control.contains(hit)) return;
-      handledAt = performance.now();
-      action(control, false);
-    });
-    control.addEventListener('click', event => {
-      if (event.detail && event.pointerType !== 'mouse' && performance.now() - handledAt < 650) return;
-      action(control, !event.detail);
-    });
-  }
-
   byId('campus-slide-prev').addEventListener('click', event => show(requested - 1, !event.detail));
   byId('campus-slide-next').addEventListener('click', event => show(requested + 1, !event.detail));
-  stageAction(byId('campus-hero-open'), control => onOpen(chapterPieces, active, control));
-  stageAction(byId('campus-enter'), onEnter);
+  byId('campus-hero-open').addEventListener('click', event => onOpen(chapterPieces, active, event.currentTarget));
+  byId('campus-enter').addEventListener('click', event => onEnter(event.currentTarget, !event.detail));
   strip.addEventListener('click', event => {
     const choice = event.target.closest('[data-album-slide]');
     if (choice) show(Number(choice.dataset.albumSlide), !event.detail);

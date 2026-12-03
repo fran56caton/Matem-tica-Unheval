@@ -29,47 +29,40 @@ body[data-campus] .skip { color: var(--night); }
 .campus-index a { font-size: .83rem; min-height: 44px; display: inline-flex; align-items: center; }
 
 .campus-stage {
-  position: relative; isolation: isolate; overflow: hidden; touch-action: pan-y pinch-zoom;
-  background: #162027; border-block: 1px solid var(--campus-rule);
+  touch-action: pan-y pinch-zoom;
+  color: var(--ink); background: #f8f5ee;
+  border-block: 1px solid var(--campus-rule);
 }
-.campus-stage:focus-visible { outline-offset: -5px; }
-.campus-images, .campus-stage::after { position: absolute; inset: 0; pointer-events: none; }
-.campus-images { z-index: -2; }
+.campus-stage:focus-visible { outline: 2px solid #825023; outline-offset: -5px; }
+.campus-stage :focus-visible { outline-color: #825023; }
+.campus-stage-photo { min-width: 0; margin: 0; }
+.campus-images { position: relative; aspect-ratio: 1.56; overflow: hidden; background: var(--night); }
 .campus-images img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
-#campus-opening-photo { animation: campus-print-in 580ms var(--ease-out) both; }
-@keyframes campus-print-in {
-  from { transform: scale(1.035); opacity: .86; }
-  to { transform: none; opacity: 1; }
-}
-.campus-stage::after {
-  content: ''; z-index: -1;
-  background: linear-gradient(90deg,#111c23f7 0%,#111c23d9 22%,#111c2352 51%,#111c2312 77%),
-    linear-gradient(0deg,#111c23b0,transparent 31%);
-}
 .campus-stage-content {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, .62fr); gap: clamp(16px, 4vw, 61px);
-  align-items: end; min-height: clamp(475px, 65svh, 725px); padding-block: clamp(25px, 5vw, 76px);
+  display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(18px, 5vw, 76px);
+  align-items: center; padding-block: clamp(24px, 5vw, 67px);
 }
 .campus-welcome-copy { align-self: center; }
 .campus-welcome-copy h1 {
-  font-size: clamp(4.3rem, 9vw, 9.4rem); max-width: 8ch; margin: 0;
-  letter-spacing: -.038em; line-height: .8; text-wrap: initial;
+  font-size: clamp(3.85rem, 7.3vw, 6rem); margin: 0;
+  letter-spacing: -.026em; line-height: .94;
 }
-.campus-welcome-copy h1 em { display: block; font-weight: 400; color: var(--amber); }
-.campus-welcome-copy > p { margin: clamp(13px, 2.3vw, 28px) 0 0; font-size: clamp(1rem, 1.65vw, 1.38rem); color: var(--on-night); }
-.campus-welcome-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 19px; margin-top: clamp(22px, 3.7vw, 42px); }
+.campus-welcome-copy h1 em { display: block; font-weight: 400; color: #825023; }
+.campus-welcome-copy > p { margin: clamp(13px, 2vw, 22px) 0 0; font-size: clamp(1rem, 1.45vw, 1.15rem); color: #4b5a63; }
+.campus-welcome-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 16px; margin-top: clamp(16px, 3vw, 29px); }
 .campus-welcome-actions :is(button,a), .campus-caption button { touch-action: manipulation; }
-.campus-welcome-actions .primary { padding-inline: clamp(13px, 2vw, 24px); min-height: 50px; }
+.campus-welcome-actions .primary { padding-inline: clamp(13px, 2vw, 20px); min-height: 46px; background: var(--night); border-color: var(--night); color: #fff; }
+.campus-welcome-actions .primary:hover { background: #23394a; }
 .campus-text-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: .84rem; }
-.campus-text-link .icon-arrow { color: var(--amber); transform: rotate(90deg); }
+.campus-text-link .icon-arrow { color: #825023; transform: rotate(90deg); }
 .campus-caption {
-  justify-self: end; width: min(100%, 370px); border-top: 1px solid #f1cf9da1;
-  background: #111c23ed; padding: 15px clamp(13px, 2vw, 25px);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 2px 14px; border-bottom: 1px solid #dcd6c9; padding: 9px 0 7px;
 }
-.campus-caption span[id] { display: inline-block; color: var(--amber); font-size: .76rem; font-weight: 800; }
-.campus-caption h2 { margin: 4px 0 5px; font-size: clamp(1.78rem, 3vw, 2.95rem); line-height: .99; }
-.campus-caption .outline { border-color: transparent; padding-inline: 0; }
-.campus-caption .outline:hover { color: var(--amber); background: transparent; }
+.campus-caption span[id] { display: inline-block; color: #825023; font-size: .73rem; font-weight: 800; }
+.campus-caption h2 { margin: 3px 0 5px; font-size: clamp(1.65rem, 2.45vw, 2.6rem); line-height: 1; }
+.campus-caption .outline { border-color: transparent; padding-inline: 0; color: var(--ink); }
+.campus-caption .outline:hover { color: #825023; background: transparent; }
 .campus-caption .outline .icon-arrow { transform: rotate(-35deg); }
 .campus-contact {
   display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center;
@@ -177,18 +170,11 @@ body[data-campus] .skip { color: var(--night); }
   .campus-back, .campus-unheval { min-height: 48px; }
   .campus-unheval span { display: none; }
   .campus-index { grid-area: 2 / 1 / 3 / -1; min-height: 44px; gap: 18px; border-top: 1px solid var(--campus-rule); }
-  .campus-stage-content {
-    min-height: 0; grid-template-columns: minmax(0,1fr); gap: 16px; align-items: start;
-    padding-top: clamp(183px, 57vw, 325px); padding-bottom: 15px;
-  }
-  .campus-images, .campus-stage::after { inset: 0 0 auto; height: clamp(310px, 83vw, 473px); }
-  .campus-stage::after { background: linear-gradient(180deg,#111c2313 38%,#111c237a 67%,#162027 99%); }
-  .campus-welcome-copy { align-self: start; }
-  .campus-welcome-copy h1 { font-size: clamp(3.5rem, 14vw, 6.2rem); line-height: .83; max-width: 13ch; }
+  .campus-stage-content { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .campus-welcome-copy h1 { font-size: clamp(3.2rem, 11vw, 5rem); }
   .campus-welcome-copy h1 em { display: inline; }
   .campus-welcome-copy > p { margin-top: 12px; }
   .campus-welcome-actions { margin-top: 17px; gap: 4px 14px; }
-  .campus-caption { justify-self: stretch; width: auto; padding: 11px 0 0; background: transparent; }
   .campus-caption .outline { min-height: 44px; }
   .campus-caption h2 { font-size: clamp(1.7rem, 6.6vw, 2.55rem); }
   .campus-contact { grid-template-columns: 44px minmax(0,1fr) 44px; gap: 0 6px; }
@@ -206,9 +192,7 @@ body[data-campus] .skip { color: var(--night); }
 }
 @media (prefers-reduced-motion: reduce) {
   .campus-slide, .campus-activity img { transition: none; }
-  #campus-opening-photo { animation: none; }
 }
-.motion-off #campus-opening-photo { animation: none; }
 .motion-off .campus-slide, .motion-off .campus-activity img { transition: none; }
 
 .campus-teaser { display: flex; justify-content: space-between; align-items: center; gap: 12px 22px; margin-top: clamp(18px, 3.2vw, 42px); padding-top: 14px; border-top: 1px solid var(--line); }

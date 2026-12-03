@@ -1,6 +1,5 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { Camera, Maximize2, X, ChevronRight, ChevronLeft } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 
 const collection = [
   {
@@ -73,173 +72,72 @@ const collection = [
 
 export function Museum() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const reducedMotion = useReducedMotion();
+  const preview = useRef<HTMLDialogElement>(null);
+  const current = collection[currentIndex];
 
-  const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % collection.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentIndex((prev) => (prev === 0 ? collection.length - 1 : prev - 1));
-  };
-
-  useEffect(() => {
-    if (isFullscreen || reducedMotion) return;
-    const timer = setInterval(nextSlide, 6000);
-    return () => clearInterval(timer);
-  }, [isFullscreen, reducedMotion]);
-
-  useEffect(() => {
-    if (!isFullscreen) return;
-    function onKey(event: KeyboardEvent) {
-      if (event.key === 'Escape') setIsFullscreen(false);
-      if (event.key === 'ArrowLeft') prevSlide();
-      if (event.key === 'ArrowRight') nextSlide();
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [isFullscreen]);
+  function changePhoto(step: number) {
+    setCurrentIndex((index) => (index + step + collection.length) % collection.length);
+  }
 
   return (
-    <div className="bg-[var(--school-navy)] min-h-screen" id="coleccion-historica">
-      
-      {/* Museum Intro Header */}
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-16 text-center border-b border-white/10">
-        <h2 className="text-4xl md:text-6xl font-serif text-white font-medium mb-6">Colección histórica</h2>
-        <p className="text-gray-400 max-w-2xl mx-auto text-lg font-light leading-relaxed">
-          Las fichas de la colección permanente del sitio original, acompañadas por fotografías de referencia del museo.
-        </p>
+    <section className="editorial-wrap editorial-section editorial-history" id="coleccion-historica" aria-labelledby="history-title">
+      <div className="editorial-history__heading">
+        <h2 id="history-title">Colección histórica</h2>
+        <p>Fichas de la colección permanente, acompañadas por fotografías de referencia del archivo.</p>
       </div>
 
-      {/* Main Exhibition Gallery */}
-      <section className="relative overflow-hidden">
-        <div className="relative w-full h-[70vh] md:h-[80vh] bg-black">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentIndex}
-              initial={{ opacity: 0, scale: 1.05 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1.5, ease: "easeInOut" }}
-              className="absolute inset-0"
-            >
-              <img 
-                src={collection[currentIndex].src} 
-                alt={collection[currentIndex].title} 
-                className="w-full h-full object-contain md:object-cover opacity-80"
-              />
-              {/* Cinematic gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/20 to-transparent" />
-              
-              <div className="absolute inset-0 p-8 md:p-16 lg:px-24 flex flex-col justify-end max-w-7xl mx-auto">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5, duration: 0.8 }}
-                  className="max-w-2xl"
-                >
-                  <span className="text-amber-500/90 text-sm font-mono tracking-widest uppercase mb-3 block border-l-2 border-amber-500 pl-3">
-                    Año {collection[currentIndex].year}
-                  </span>
-                  <h3 className="text-4xl md:text-6xl font-serif font-medium tracking-tight text-white mb-6 leading-tight">
-                    {collection[currentIndex].title}
-                  </h3>
-                  <p className="text-lg md:text-xl text-gray-300 leading-relaxed font-light">
-                    {collection[currentIndex].description}
-                  </p>
-                </motion.div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Navigation Controls */}
-          <div className="absolute inset-y-0 left-4 md:left-8 flex items-center z-20">
-            <button onClick={prevSlide} aria-label="Ficha anterior" className="w-12 h-12 rounded-full bg-black/50 border border-white/20 text-white flex items-center justify-center hover:bg-white/10 hover:scale-110 transition-all backdrop-blur-md">
-              <ChevronLeft className="w-6 h-6" />
-            </button>
-          </div>
-          <div className="absolute inset-y-0 right-4 md:right-8 flex items-center z-20">
-            <button onClick={nextSlide} aria-label="Siguiente ficha" className="w-12 h-12 rounded-full bg-black/50 border border-white/20 text-white flex items-center justify-center hover:bg-white/10 hover:scale-110 transition-all backdrop-blur-md">
-              <ChevronRight className="w-6 h-6" />
-            </button>
-          </div>
-
-          <div className="absolute top-6 right-6 md:right-12 flex gap-2 z-20">
-            <button 
-              onClick={() => setIsFullscreen(true)}
-              aria-label="Ampliar foto de referencia"
-              className="w-12 h-12 rounded-full bg-black/50 border border-white/20 text-white flex items-center justify-center hover:bg-white/10 transition-all backdrop-blur-md"
-            >
-              <Maximize2 className="w-5 h-5" />
-            </button>
-          </div>
-          
-          {/* Progress Indicators */}
-          <div className="absolute bottom-3 left-7 right-7 flex justify-center gap-2 z-20">
-            {collection.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => setCurrentIndex(idx)}
-                className="grid h-8 w-8 place-items-center"
-                aria-label={`Ver ficha ${idx + 1}`}
-                aria-current={currentIndex === idx}
-              >
-                <span className={`h-1.5 w-full rounded-full ${currentIndex === idx ? "bg-amber-500" : "bg-white/50"}`} />
-              </button>
-            ))}
-          </div>
+      <figure className="editorial-history__exhibit">
+        <div className="editorial-history__image">
+          <img src={current.src} alt={current.title} loading="lazy" decoding="async" />
         </div>
-      </section>
-
-      {/* Grid Thumbnail View */}
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-24">
-        <h2 className="text-2xl font-serif text-white mb-8 border-b border-white/10 pb-4">Catálogo de la colección</h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-          {collection.map((item, idx) => (
-            <button
-              type="button"
-              key={idx} 
-              onClick={() => { setCurrentIndex(idx); setIsFullscreen(true); }}
-              className={`cursor-pointer group relative aspect-square overflow-hidden rounded-md border transition-all duration-300 ${currentIndex === idx ? 'border-amber-500' : 'border-white/10 hover:border-white/30'}`}
-            >
-              <img src={item.src} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-70 group-hover:opacity-100" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-4">
-                <span className="text-white text-sm font-medium leading-tight">{item.title}</span>
-              </div>
+        <figcaption>
+          <div aria-live="polite">
+            <p className="editorial-history__year">{current.year} · {currentIndex + 1} de {collection.length}</p>
+            <h3>{current.title}</h3>
+            <p>{current.description}</p>
+          </div>
+          <div className="editorial-actions editorial-history__controls">
+            <button className="editorial-button editorial-icon-button" type="button" onClick={() => changePhoto(-1)} aria-label="Ficha anterior">
+              <ChevronLeft size={20} aria-hidden="true" />
             </button>
-          ))}
+            <button className="editorial-button editorial-icon-button" type="button" onClick={() => changePhoto(1)} aria-label="Siguiente ficha">
+              <ChevronRight size={20} aria-hidden="true" />
+            </button>
+            <button className="editorial-button" type="button" onClick={() => preview.current?.showModal()}>
+              Ampliar foto <Maximize2 size={15} aria-hidden="true" />
+            </button>
+          </div>
+        </figcaption>
+      </figure>
+
+      <ul className="editorial-history__index" aria-label="Elegir ficha de la colección">
+        {collection.map((item, index) => (
+          <li key={item.title}>
+            <button type="button" onClick={() => setCurrentIndex(index)} aria-pressed={currentIndex === index}>
+              <img src={item.src} alt="" width="152" height="106" loading="lazy" decoding="async" />
+              <span>{item.title}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <dialog
+        ref={preview}
+        className="editorial-photo-dialog"
+        aria-labelledby="history-preview-title"
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowLeft') changePhoto(-1);
+          if (event.key === 'ArrowRight') changePhoto(1);
+        }}
+      >
+        <div className="editorial-photo-dialog__header">
+          <h3 id="history-preview-title">{current.title}</h3>
+          <button className="editorial-button" type="button" onClick={() => preview.current?.close()}>
+            Cerrar foto <X size={18} aria-hidden="true" />
+          </button>
         </div>
-      </div>
-
-      {/* Fullscreen Modal */}
-      <AnimatePresence>
-        {isFullscreen && (
-          <motion.div 
-            role="dialog"
-            aria-modal="true"
-            aria-label="Foto de referencia de la colección histórica"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-black flex items-center justify-center p-4"
-          >
-            <button 
-              onClick={() => setIsFullscreen(false)}
-              aria-label="Cerrar foto"
-              autoFocus
-              className="absolute top-8 right-8 text-white/50 hover:text-white p-2 z-50 transition-colors"
-            >
-              <X className="w-10 h-10" />
-            </button>
-            <img src={collection[currentIndex].src} alt={collection[currentIndex].title} className="max-w-full max-h-[90vh] object-contain" />
-            <div className="absolute bottom-8 left-8 right-8 text-center">
-              <h3 className="text-white text-2xl font-serif">{collection[currentIndex].title}</h3>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+        <img src={current.src} alt={current.title} loading="lazy" />
+      </dialog>
+    </section>
   );
 }

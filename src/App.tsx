@@ -23,6 +23,7 @@ import { AutoridadesEstudiantiles } from './components/AutoridadesEstudiantiles'
 import { PerfilObjetivos } from './components/PerfilObjetivos';
 
 import { Promociones } from './components/Promociones';
+import './components/SchoolEditorial.css';
 
 function ScrollToHash() {
   const { hash, pathname } = useLocation();
@@ -101,9 +102,9 @@ function ResearchPage() {
 
 function MuseumPage() {
   return (
-    <div className="min-h-screen bg-[#101d29] text-black overflow-x-hidden relative">
-      <Header />
-      <main>
+    <div className="min-h-screen">
+      <Header sticky />
+      <main className="school-editorial">
         <MuseumEntrance />
         <Recuerdos />
         <Museum />
@@ -115,11 +116,11 @@ function MuseumPage() {
 
 function LaboratoriosPage() {
   return (
-    <div className="min-h-screen bg-white text-black overflow-x-hidden relative">
-      <Header />
-      <div className="pt-20">
+    <div className="min-h-screen">
+      <Header sticky />
+      <main className="school-editorial">
         <Laboratorios />
-      </div>
+      </main>
       <Footer />
     </div>
   );
